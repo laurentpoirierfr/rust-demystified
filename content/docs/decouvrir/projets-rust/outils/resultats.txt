@@ -1,0 +1,9 @@
+== machine : Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, 16 fils
+== Python 3.14.4
+== uv 0.13.14 (x86_64-unknown-linux-gnu)
+== dossier temporaire : tmpfs
+
+commande                           médiane       min       max
+python3 -c pass (démarrage)         16.7ms    14.8ms    21.6ms
+python3 -m venv --without-pip       83.1ms    69.9ms    96.9ms
+uv venv                             13.0ms    11.3ms    14.0ms

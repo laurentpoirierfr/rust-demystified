@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== rustc --edition 2021 refus/gen.rs
+catalogue de génération 3
+(code de sortie : 0)
+
+== rustc --edition 2024 refus/gen.rs
+error: expected identifier, found reserved keyword `gen`
+ --> refus/gen.rs:4:9
+  |
+4 |     let gen = 3; // numéro de génération du catalogue
+  |         ^^^ expected identifier, found reserved keyword
+  |
+help: escape `gen` to use it as an identifier
+  |
+4 |     let r#gen = 3; // numéro de génération du catalogue
+  |         ++
+
+error[E0425]: cannot find value `r#gen` in this scope
+ --> refus/gen.rs:5:40
+  |
+5 |     println!("catalogue de génération {gen}");
+  |                                        ^^^ not found in this scope
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0425`.
+(code de sortie : 1)
+
+== cargo run --bin editions (paquet 2024, bibliothèque 2015)
+confirmation de la commande 1042 mise en file
+(code de sortie : 0)

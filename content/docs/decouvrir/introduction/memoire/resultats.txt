@@ -1,0 +1,19 @@
+== g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+== C++, compilé sans contrôle (g++ -O0)
+Moulin à café : 1
+(code de sortie : 0)
+
+== C++, compilé avec AddressSanitizer (g++ -fsanitize=address)
+   (lignes principales du rapport ; numéro de processus, adresses et
+   chemin masqués, car ils changent d'une exécution à l'autre)
+==…==ERROR: AddressSanitizer: heap-use-after-free on address 0x… at pc 0x… bp 0x… sp 0x…
+WRITE of size 4 at 0x… thread T0
+freed by thread T0 here:
+previously allocated by thread T0 here:
+SUMMARY: AddressSanitizer: heap-use-after-free panier.cpp:19 in main
+(code de sortie : 1)
+
+== go version go1.27.4 linux/amd64
+== Go (go run panier.go)
+Moulin à café : 1
+(code de sortie : 0)

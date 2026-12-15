@@ -42,7 +42,15 @@ make pdf        # public/rust-demystified.pdf
 
 ## Démonstrations
 
-Aucune pour l'instant ; chaque chapitre ajoutera la sienne ici.
+Chaque script s'exécute seul et écrit la sortie citée dans la page
+(`./demo.sh > resultats.txt`).
+
+| Chapitre | Script | Ce qu'il montre | Outils |
+|---|---|---|---|
+| I.1.1 | `content/docs/decouvrir/introduction/memoire/demo.sh` | le même bug de panier en C++ (avec et sans AddressSanitizer) et en Go | g++, Go |
+| I.1.2 | `content/docs/decouvrir/introduction/compilateur/demo.sh` | les erreurs E0499 de `rustc`, puis les versions corrigées | Rust |
+| I.1.3 | `content/docs/decouvrir/introduction/versions/demo.sh` | le même code en éditions 2021 et 2024, deux éditions dans un programme | Rust |
+| I.2.3 | `content/docs/decouvrir/projets-rust/outils/demo.sh` | un environnement Python créé par `python3 -m venv` et par `uv venv`, mesuré | Python, uv |
 
 ## Licence
 

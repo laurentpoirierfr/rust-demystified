@@ -1,0 +1,11 @@
+# Espace de travail des exemples du livre : un paquet par chapitre.
+[workspace]
+resolver = "3"
+members = [
+    "introduction",
+    "introduction/ancienne",
+]
+
+[workspace.package]
+rust-version = "1.100"
+license = "MIT"
