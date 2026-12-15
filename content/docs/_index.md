@@ -15,6 +15,7 @@ séparément.
   - **I.2** [Les grands projets écrits en Rust](decouvrir/projets-rust/)
   - **I.3** [Go et Rust](decouvrir/go-et-rust/)
   - **I.4** [Installation](decouvrir/installation/)
+  - **I.5** [Premier programme](decouvrir/premier-programme/)
 - **[Partie II — Le langage](langage/)**
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**

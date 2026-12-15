@@ -18,6 +18,8 @@ Pourquoi Rust existe, ce qu'il apporte, comment l'installer, et un premier progr
   programmes identiques mesurés dans les deux langages, et comment choisir.
 - **I.4** [Installation](installation/) : rustup et les chaînes d'outils,
   fixer la version d'un projet, un binaire statique, et l'éditeur.
+- **I.5** [Premier programme](premier-programme/) : un paquet, un programme,
+  un test qui échoue, et une dépendance qui le corrige.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

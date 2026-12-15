@@ -1,0 +1,105 @@
+== cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+== 4. cargo add rust_decimal@1.43.0
+    Updating crates.io index
+      Adding rust_decimal v1.43.0 to dependencies
+             Features:
+             + serde
+             + std
+             33 deactivated features
+    Updating crates.io index
+     Locking 52 packages to highest Rust 1.100.1 compatible versions
+      Adding arrayvec v0.7.9
+      Adding autocfg v1.5.2
+      Adding borsh v1.9.0
+      Adding borsh-derive v1.9.0
+      Adding bumpalo v3.20.4
+      Adding bytes v1.12.2
+      Adding cfg-if v1.0.5
+      Adding cfg_aliases v0.2.2
+      Adding equivalent v1.0.3
+      Adding getrandom v0.2.17
+      Adding getrandom v0.3.4
+      Adding hashbrown v0.17.2
+      Adding indexmap v2.15.0
+      Adding itoa v1.0.19
+      Adding libc v0.2.191
+      Adding memchr v2.8.4
+      Adding num-traits v0.2.19
+      Adding once_cell v1.21.4
+      Adding ppv-lite86 v0.2.21
+      Adding proc-macro-crate v3.5.0
+      Adding proc-macro2 v1.0.107
+      Adding quote v1.0.47
+      Adding r-efi v5.3.0
+      Adding rand v0.8.8
+      Adding rand v0.9.5
+      Adding rand_chacha v0.3.1
+      Adding rand_chacha v0.9.0
+      Adding rand_core v0.6.4
+      Adding rand_core v0.9.5
+      Adding rust_decimal v1.43.0
+      Adding rustversion v1.0.23
+      Adding serde v1.0.230
+      Adding serde_core v1.0.230
+      Adding serde_derive v1.0.230
+      Adding serde_json v1.0.157
+      Adding syn v2.0.119
+      Adding syn v3.0.10
+      Adding toml_datetime v1.1.3+spec-1.1.0
+      Adding toml_edit v0.25.21+spec-1.1.0
+      Adding toml_parser v1.1.7+spec-1.1.0
+      Adding unicode-ident v1.0.27
+      Adding wasi v0.11.1+wasi-snapshot-preview1
+      Adding wasip2 v1.0.4+wasi-0.2.12
+      Adding wasm-bindgen v0.2.130
+      Adding wasm-bindgen-macro v0.2.130
+      Adding wasm-bindgen-macro-support v0.2.130
+      Adding wasm-bindgen-shared v0.2.130
+      Adding winnow v1.0.5
+      Adding wit-bindgen v0.57.1
+      Adding zerocopy v0.8.66
+      Adding zerocopy-derive v0.8.66
+      Adding zmij v1.0.23
+-- Cargo.toml, [dependencies]
+[dependencies]
+rust_decimal = "1.43.0"
+-- cargo test -q
+
+running 2 tests
+..
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+.
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.13s; merged doctests compilation took 0.13s
+-- cargo run -q -- "Café en grains:3:10.10" "Filtre:1:0.20"
+3 × Café en grains à 10.10 €
+1 × Filtre à 0.20 €
+total : 30.50 €
+
+== 5. cargo tree
+panier v0.1.0 (~/projets/panier)
+└── rust_decimal v1.43.0
+    ├── arrayvec v0.7.9
+    ├── num-traits v0.2.19
+    │   [build-dependencies]
+    │   └── autocfg v1.5.2
+    └── serde v1.0.230
+        └── serde_core v1.0.230
+-- Cargo.lock : 53 paquets verrouillés, dont
+name = "rust_decimal"
+version = "1.43.0"

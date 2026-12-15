@@ -50,8 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.5 Premier programme** : `cargo new boutique`, un `main`, un test,
-  une dépendance, `Cargo.lock`
 - [ ] **I.6 Cargo et ses outils** : build, run, test, doc, clippy, rustfmt,
   profils, fonctionnalités (*features*), espaces de travail
 
@@ -200,4 +198,14 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] I.4.2 Fixer la version d'un projet : `rust-toolchain.toml`,
     `rust-version`, ordre de priorité
   - [x] I.4.3 Cibles et éditeur : binaire statique musl, rust-analyzer
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.5 Premier programme** (`content/docs/decouvrir/premier-programme/`,
+  `exemples/premier-programme/`)
+  - [x] Fil rouge : l'outil `panier`, qui calcule le total d'un panier
+  - [x] I.5.1 Un paquet et un programme : `cargo new`, `lib.rs` et `main.rs`,
+    le total faux en `f64`
+  - [x] I.5.2 Tester : unitaires, intégration, documentation ; le test qui
+    échoue
+  - [x] I.5.3 Une dépendance : `cargo add rust_decimal`, `Cargo.lock`,
+    `cargo tree`, le bug corrigé
   - [x] Relecture, puis fusion dans `develop`
