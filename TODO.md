@@ -38,9 +38,9 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] Livre PDF (modèle `pdf/` du skill), `Makefile`, workflow GitHub Pages
   - [x] Licence : contenu en CC BY-NC-ND 4.0, code en MIT
   - [x] Préface avec le plan prévu, sept parties vides
-  - [ ] Dépôt git, `git flow init`, dépôt GitHub
-  - [ ] Espace de travail Cargo `exemples/` au premier exemple
-    (`edition = "2024"`, `rust-version = "1.100"`)
+  - [x] Dépôt git, `git flow init`, dépôt GitHub (Pages à activer)
+  - [x] Espace de travail Cargo `exemples/` (`rust-version = "1.100"`,
+    édition choisie par paquet)
   - [ ] Intégration continue des exemples : `cargo fmt --check`,
     `cargo clippy -- -D warnings`, `cargo test`
   - [ ] `verifie.sh` du skill : vérifier aussi les exemples Rust
@@ -50,9 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.1 Introduction** : pourquoi Rust (les failles mémoire, 70 % des
-  vulnérabilités), sûreté sans ramasse-miettes, stabilité, éditions, rythme de
-  six semaines
 - [ ] **I.2 Les grands projets écrits en Rust** : noyau Linux, Firefox,
   Android, Windows, ripgrep, uv et ruff, Deno, Cloudflare, AWS Firecracker
 - [ ] **I.3 Go et Rust** : ramasse-miettes ou possession ; démonstration : le
@@ -172,3 +169,14 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 - [ ] Chapitre « Rust pour les développeurs Java, Python ou JavaScript »
 
 ## Fait
+
+- [x] **I.1 Introduction** (`content/docs/decouvrir/introduction/`,
+  `exemples/introduction/`)
+  - [x] Fil rouge : le panier qui grandit, le dernier moulin
+  - [x] I.1.1 Le bug que personne ne voit : 70 % (Microsoft, Chromium), le
+    panier en C++ (AddressSanitizer) et en Go
+  - [x] I.1.2 Le compilateur comme relecteur : E0499, la règle des emprunts,
+    le dernier moulin et `Mutex`
+  - [x] I.1.3 Stabilité, éditions et versions : `gen` en 2021 et 2024,
+    paquet 2024 et bibliothèque 2015 dans le même programme
+  - [x] Relecture, puis fusion dans `develop`

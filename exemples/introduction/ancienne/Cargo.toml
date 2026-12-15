@@ -1,0 +1,8 @@
+# Une bibliothèque restée à l'édition 2015, où `async` n'est pas un mot-clé.
+[package]
+name = "ancienne"
+version = "0.1.0"
+edition = "2015"
+rust-version.workspace = true
+license.workspace = true
+publish = false

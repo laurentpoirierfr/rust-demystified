@@ -1,0 +1,51 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== rustc --edition 2024 refus/panier.rs
+error[E0499]: cannot borrow `panier` as mutable more than once at a time
+  --> refus/panier.rs:13:5
+   |
+12 |     let premiere = &mut panier[0];
+   |                         ------ first mutable borrow occurs here
+13 |     panier.push(Ligne { produit: "Filtre".into(), quantite: 2 });
+   |     ^^^^^^ second mutable borrow occurs here
+14 |     premiere.quantite = 3;
+   |     --------------------- first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+(code de sortie : 1)
+
+== rustc --edition 2024 refus/stock.rs
+error[E0499]: cannot borrow `stock` as mutable more than once at a time
+  --> refus/stock.rs:10:17
+   |
+ 8 |     thread::scope(|s| {
+   |                    - has type `&'1 Scope<'1, '_>`
+ 9 |         s.spawn(|| stock -= 1);
+   |         ----------------------
+   |         |       |  |
+   |         |       |  first borrow occurs due to use of `stock` in closure
+   |         |       first mutable borrow occurs here
+   |         argument requires that `stock` is borrowed for `'1`
+10 |         s.spawn(|| stock -= 1);
+   |                 ^^ ----- second borrow occurs due to use of `stock` in closure
+   |                 |
+   |                 second mutable borrow occurs here
+   |
+note: requirement that the value outlives `'1` introduced here
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/scoped.rs:203:34
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+(code de sortie : 1)
+
+== cargo run --bin panier (version corrigée)
+Moulin à café : 3
+(code de sortie : 0)
+
+== cargo run --bin stock (version corrigée)
+ventes : 1
+stock restant : 0
+(code de sortie : 0)

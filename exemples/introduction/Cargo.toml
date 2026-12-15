@@ -1,0 +1,12 @@
+# Chapitre I.1 : les programmes qui compilent. Ceux que le compilateur
+# refuse sont dans refus/, hors de Cargo, et compilés par les demo.sh.
+[package]
+name = "introduction"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+ancienne = { path = "ancienne" }
