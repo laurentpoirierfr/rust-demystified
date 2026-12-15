@@ -1,0 +1,19 @@
+---
+title: Chapitres
+weight: 1
+bookFlatSection: true
+---
+
+# Chapitres
+
+Bienvenue dans **Rust Demystified**. Le livre est organisé en parties ; les
+parties I et II se lisent dans l'ordre, les suivantes peuvent se lire
+séparément.
+
+- **[Partie I — Découvrir Rust](decouvrir/)**
+- **[Partie II — Le langage](langage/)**
+- **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
+- **[Partie IV — L'évolution de Rust](evolution/)**
+- **[Partie V — Approfondissements](approfondissements/)**
+- **[Partie VI — Exercices corrigés](exercices/)**
+- **[Annexes](annexes/)**

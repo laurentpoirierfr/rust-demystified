@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-labelledby="titre">
+  <title id="titre">Couverture : Rust Demystified, le langage Rust, ses outils et son évolution</title>
+  <style>
+    .serif{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+    .sans{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    .mono{font-family:"Go Mono",ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,monospace}
+    .carapace{fill:#e8622c;stroke:#8f2f0c;stroke-width:3;stroke-linejoin:round}
+    .patte{fill:none;stroke:#c94c1c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+    .bras{fill:none;stroke:#d9561f;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+    .pince{fill:#e8622c;stroke:#8f2f0c;stroke-width:3;stroke-linejoin:round}
+    .emprunt{fill:none;stroke:#f2a65a;stroke-width:1.6;stroke-dasharray:5 5}
+  </style>
+  <defs>
+    <!-- Projecteur de scène : halo autour du crabe, cône de lumière, sol éclairé -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff1e0" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#f2b27a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f2a65a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2a65a" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#f2a65a" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="sol" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f2a65a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f2a65a" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#f2a65a" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- Fond et cadre -->
+  <rect width="600" height="900" fill="#1c1210"/>
+  <rect x="28" y="28" width="544" height="844" fill="none" stroke="#4a2c20" stroke-width="1.5"/>
+  <rect x="36" y="36" width="528" height="828" fill="none" stroke="#4a2c20" stroke-width="0.75"/>
+
+  <!-- Titre -->
+  <text x="300" y="112" text-anchor="middle" class="sans" font-size="15" letter-spacing="5" fill="#f2a65a">LE LANGAGE RUST EXPLIQUÉ</text>
+  <text x="300" y="226" text-anchor="middle" class="serif" font-size="88" fill="#faf6f2">Rust</text>
+  <text x="300" y="314" text-anchor="middle" class="serif" font-size="80" fill="#faf6f2">Demystified</text>
+  <line x1="240" y1="350" x2="360" y2="350" stroke="#e8622c" stroke-width="1.5"/>
+  <text x="300" y="392" text-anchor="middle" class="serif" font-size="22" font-style="italic" fill="#e2d5cc">Le langage, ses outils et son évolution</text>
+  <text x="300" y="428" text-anchor="middle" class="sans" font-size="12" letter-spacing="3" fill="#b59a8a">ÉDITION RUST 1.100 · ÉDITION 2024</text>
+
+  <!-- Illustration : le crabe sous le projecteur, une valeur et ses emprunts -->
+  <polygon points="270,446 330,446 480,812 120,812" fill="url(#cone)"/>
+  <ellipse cx="300" cy="792" rx="200" ry="24" fill="url(#sol)"/>
+  <circle cx="300" cy="650" r="175" fill="url(#halo)"/>
+
+  <!-- Pattes, trois de chaque côté -->
+  <path class="patte" d="M222,700 L188,722 L176,760"/>
+  <path class="patte" d="M234,716 L210,746 L206,782"/>
+  <path class="patte" d="M252,726 L240,758 L244,790"/>
+  <path class="patte" d="M378,700 L412,722 L424,760"/>
+  <path class="patte" d="M366,716 L390,746 L394,782"/>
+  <path class="patte" d="M348,726 L360,758 L356,790"/>
+
+  <!-- Bras et pinces, levés -->
+  <path class="bras" d="M214,664 L170,640 L154,594"/>
+  <path class="bras" d="M386,664 L430,640 L446,594"/>
+  <path class="pince" d="M154,598 C118,590 112,548 138,526 C146,544 156,556 170,560 C176,546 174,532 166,518 C192,528 196,584 154,598 Z"/>
+  <path class="pince" d="M446,598 C482,590 488,548 462,526 C454,544 444,556 430,560 C424,546 426,532 434,518 C408,528 404,584 446,598 Z"/>
+
+  <!-- Pédoncules des yeux, derrière la carapace -->
+  <line x1="276" y1="632" x2="270" y2="600" stroke="#8f2f0c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="324" y1="632" x2="330" y2="600" stroke="#8f2f0c" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Carapace : bord supérieur dentelé -->
+  <path class="carapace" d="M206,690
+    C200,662 208,640 222,626 L226,606 L242,620 L254,600 L266,616 L280,594 L292,612
+    L300,590 L308,612 L320,594 L334,616 L346,600 L358,620 L374,606 L378,626
+    C392,640 400,662 394,690
+    C380,722 340,736 300,736 C260,736 220,722 206,690 Z"/>
+
+  <!-- Yeux sur pédoncules -->
+  <circle cx="270" cy="594" r="13" fill="#faf6f2" stroke="#8f2f0c" stroke-width="2.5"/>
+  <circle cx="330" cy="594" r="13" fill="#faf6f2" stroke="#8f2f0c" stroke-width="2.5"/>
+  <circle cx="273" cy="596" r="6" fill="#1c1210"/>
+  <circle cx="333" cy="596" r="6" fill="#1c1210"/>
+  <circle cx="275" cy="594" r="2" fill="#faf6f2"/>
+  <circle cx="335" cy="594" r="2" fill="#faf6f2"/>
+
+  <!-- Sourire -->
+  <path d="M276,678 C288,694 312,694 324,678" fill="none" stroke="#5c1e08" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Possession et emprunts : une valeur, un propriétaire, des références -->
+  <text x="78" y="482" class="mono" font-size="14" fill="#f2a65a">let panier</text>
+  <text x="440" y="482" class="mono" font-size="14" fill="#b59a8a">&amp;panier</text>
+  <path d="M118,490 C126,512 132,522 140,528" fill="none" stroke="#f2a65a" stroke-width="1.6" marker-end="url(#fleche)"/>
+  <path class="emprunt" d="M478,490 C474,506 468,516 462,524" marker-end="url(#fleche)"/>
+
+  <!-- Pied -->
+  <text x="300" y="844" text-anchor="middle" class="sans" font-size="12" letter-spacing="3.5" fill="#8a6a5a">LANGAGE · OUTILS · ÉCOSYSTÈME · VERSIONS</text>
+</svg>

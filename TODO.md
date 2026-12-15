@@ -1,0 +1,174 @@
+# Chapitres à rédiger
+
+Ce livre présente Rust dans son ensemble : le langage, ses outils, sa
+bibliothèque standard, son écosystème et son évolution. Il reprend le plan de
+*Golang Demystified* (`~/Projects/golang-demystified`), au format du skill
+`livre-technique` : chaque chapitre a une introduction (`_index.md` : fil
+rouge, résultats clés, plan) et **trois pages**, du problème vers la solution,
+la dernière se terminant par « Ce qu'il faut retenir du chapitre ».
+
+Parties : `content/docs/decouvrir/` (I), `langage/` (II), `bibliotheque/`
+(III), `evolution/` (IV), `approfondissements/` (V), `exercices/` (VI) et
+`annexes/`. Numérotation par partie, stable : chapitres II.3, pages II.3.2,
+annexes A, B… Un nouveau chapitre prend le numéro suivant dans sa partie ;
+aucun autre ne change.
+
+**Fil rouge** : la boutique en ligne (client, panier, commande, lignes,
+produit, stock, paiement, entrepôt, e-mails), écrite en Rust. Chaque chapitre
+choisit une situation de la boutique et la suit du problème à la solution.
+
+**Démonstrations** : un paquet Cargo par chapitre dans `exemples/<sujet>/`,
+membre de l'espace de travail `exemples/Cargo.toml`, lancé par le `demo.sh` de
+la page ; sortie recopiée dans `resultats.txt`. Graine fixe pour tout tirage
+aléatoire. Un programme qui **ne compile pas** est une démonstration à part
+entière : publier le message d'erreur de `rustc` tel quel.
+
+Ce fichier n'est pas publié (il est hors de `content/`). Cocher un chapitre
+quand il est fusionné dans `develop`. Schémas en SVG, à côté de la page qui les
+utilise, avec un style clair et un style sombre.
+
+Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
+
+## En cours
+
+- [~] **Mise en place du livre**
+  - [x] Site Hugo et thème hugo-book au style de basic-knowledge
+  - [x] Couverture SVG (`static/couverture.svg`) : le crabe sous le projecteur,
+    une valeur, son propriétaire et un emprunt
+  - [x] Livre PDF (modèle `pdf/` du skill), `Makefile`, workflow GitHub Pages
+  - [x] Licence : contenu en CC BY-NC-ND 4.0, code en MIT
+  - [x] Préface avec le plan prévu, sept parties vides
+  - [ ] Dépôt git, `git flow init`, dépôt GitHub
+  - [ ] Espace de travail Cargo `exemples/` au premier exemple
+    (`edition = "2024"`, `rust-version = "1.100"`)
+  - [ ] Intégration continue des exemples : `cargo fmt --check`,
+    `cargo clippy -- -D warnings`, `cargo test`
+  - [ ] `verifie.sh` du skill : vérifier aussi les exemples Rust
+    (aujourd'hui, seul `go vet` sur `go.work`) ; en attendant, `make exemples`
+
+## À faire
+
+### Partie I — Découvrir Rust
+
+- [ ] **I.1 Introduction** : pourquoi Rust (les failles mémoire, 70 % des
+  vulnérabilités), sûreté sans ramasse-miettes, stabilité, éditions, rythme de
+  six semaines
+- [ ] **I.2 Les grands projets écrits en Rust** : noyau Linux, Firefox,
+  Android, Windows, ripgrep, uv et ruff, Deno, Cloudflare, AWS Firecracker
+- [ ] **I.3 Go et Rust** : ramasse-miettes ou possession ; démonstration : le
+  même calcul sur les commandes, mesuré dans les deux langages (temps, mémoire,
+  latence de queue)
+- [ ] **I.4 Installation** : rustup, chaînes stable et nightly,
+  `rust-toolchain.toml`, rust-analyzer, éditeur
+- [ ] **I.5 Premier programme** : `cargo new boutique`, un `main`, un test,
+  une dépendance, `Cargo.lock`
+- [ ] **I.6 Cargo et ses outils** : build, run, test, doc, clippy, rustfmt,
+  profils, fonctionnalités (*features*), espaces de travail
+
+### Partie II — Le langage
+
+- [ ] **II.1 Variables, mutabilité et types** : le prix d'un produit,
+  immuable par défaut ; entiers et débordement (débogage ou release)
+- [ ] **II.2 Expressions et contrôle de flux** : calculer les frais de port,
+  `if` et `match` qui rendent une valeur, `loop` avec `break` valeur
+- [ ] **II.3 La possession** : le panier transmis à la commande, puis utilisé
+  après le déplacement (erreur E0382) ; `Clone`, `Copy`, `Drop`
+- [ ] **II.4 Les emprunts** : deux fonctions lisent le panier, une le
+  modifie ; E0499 et E0502 ; ce que le data race aurait donné en Go
+- [ ] **II.5 Les durées de vie** : une référence vers une ligne de commande
+  qui survit à la commande ; élision, `'static`
+- [ ] **II.6 Structures, énumérations et filtrage par motif** : l'état d'une
+  commande (`EnAttente`, `Payee`, `Expediee`, `Annulee`), états impossibles
+  rendus irreprésentables, exhaustivité de `match`
+- [ ] **II.7 Gestion des erreurs** : le paiement refusé, le produit
+  introuvable ; `Result`, `?`, `From`, thiserror pour une bibliothèque, anyhow
+  pour un programme
+- [ ] **II.8 Les traits** : plusieurs moyens de paiement (carte, virement,
+  bon d'achat) ; `dyn Trait` ou générique ; `Display`, `Default`, `PartialEq`
+- [ ] **II.9 Les génériques** : un dépôt générique pour produits et clients ;
+  contraintes, `where`, monomorphisation et taille du binaire
+- [ ] **II.10 Closures et itérateurs** : le chiffre d'affaires par catégorie ;
+  boucle ou chaîne d'itérateurs, assembleur identique (démonstration)
+- [ ] **II.11 Les collections** : catalogue en `HashMap`, tri des commandes,
+  `String` ou `&str`, l'indexation d'une chaîne UTF-8 qui ne compile pas
+- [ ] **II.12 Les pointeurs intelligents** : la catégorie et ses produits,
+  l'arbre des catégories, `Rc<RefCell<…>>` et le cycle qui fuit, `Weak`
+- [ ] **II.13 La concurrence sans crainte** : le dernier moulin en stock vendu
+  deux fois ; le code qui ne compile pas, puis `Arc<Mutex<…>>`, canaux
+- [ ] **II.14 La programmation asynchrone** : envoyer mille e-mails de
+  confirmation ; futures paresseuses, `join!`, `select!`, ce qu'est un
+  exécuteur ; fils ou tâches, mesurés
+- [ ] **II.15 Modules, crates et visibilité** : découper la boutique en
+  modules puis en crates ; `pub(crate)`, publication
+- [ ] **II.16 Les macros** : `macro_rules!` pour un catalogue de test,
+  `derive` procédurale, `cargo expand`
+- [ ] **II.17 `unsafe` et l'interface avec le C** : appeler une bibliothèque C
+  de calcul de taxe ; ce que promet un bloc `unsafe`, Miri
+
+### Partie III — La bibliothèque standard et l'écosystème
+
+- [ ] **III.1 Texte** : libellés de produits accentués, `chars()` et octets,
+  `format!`, `Display`
+- [ ] **III.2 Fichiers et flux** : importer un catalogue CSV, `BufReader`,
+  lecture ligne à ligne, chemins
+- [ ] **III.3 Le temps** : date de livraison, fuseaux et heure d'été, `Instant`
+  et `SystemTime`, jiff
+- [ ] **III.4 Sérialisation** : la commande en JSON, `#[serde(rename)]`,
+  énumérations étiquetées, montants exacts
+- [ ] **III.5 Tokio** : tâches, canaux, `timeout`, annulation et arrêt propre
+- [ ] **III.6 HTTP** : appeler le service de paiement avec reqwest, exposer le
+  catalogue avec axum
+- [ ] **III.7 Journalisation et traces** : tracing, spans d'une commande,
+  champs structurés, sans données sensibles
+- [ ] **III.8 Les tests** : tests de table, doctests, proptest sur le calcul
+  du total, criterion, PostgreSQL avec testcontainers
+- [ ] **III.9 Tour d'horizon** : uuid, rand, regex, clap, sqlx, rayon
+
+### Partie IV — L'évolution de Rust
+
+- [ ] **IV.1 De Rust 1.0 à l'édition 2018**
+- [ ] **IV.2 L'édition 2018**
+- [ ] **IV.3 L'édition 2021**
+- [ ] **IV.4 L'édition 2024**
+- [ ] **IV.5 De Rust 1.86 à Rust 1.100**
+
+### Partie V — Approfondissements
+
+- [ ] **V.1 Rust idiomatique** (nouveau type, constructeur, état dans le type,
+  anti-motifs, grille de relecture)
+- [ ] **V.2 Concurrence en pratique** (rayon, crossbeam, Tokio, sémaphore)
+- [ ] **V.3 Une API web complète** (axum, OpenAPI, validation, erreurs)
+- [ ] **V.4 Accès aux données** (sqlx, migrations, testcontainers)
+- [ ] **V.5 Architecture hexagonale** (ports en traits, adaptateurs)
+- [ ] **V.6 Sécurité** (OIDC et JWT, rustls, secrets, cargo-audit)
+- [ ] **V.7 Observabilité** (OpenTelemetry, traces, métriques)
+- [ ] **V.8 Profilage et performance** (criterion, flamegraph, allocations)
+- [ ] **V.9 Les coulisses de Rust** (représentation mémoire, niches, vtables,
+  MIR, vérificateur d'emprunts)
+- [ ] **V.10 gRPC** (tonic, prost)
+- [ ] **V.11 Temps réel** (SSE, WebSocket avec axum)
+- [ ] **V.12 Architecture événementielle** (saga de commande sur NATS)
+- [ ] **V.13 CI/CD** (clippy, cargo-deny, compilation croisée, images)
+- [ ] **V.14 Kubernetes** (opérateur kube-rs)
+- [ ] **V.15 WebAssembly et embarqué** (wasm-bindgen, wasmtime, Embassy)
+- [ ] **V.16 Rust et l'IA** (modèle de langage, serveur MCP)
+- [ ] **V.17 Rust et les autres langages** (PyO3, C et C++, Go)
+
+### Partie VI — Exercices corrigés
+
+- [ ] Trois exercices par chapitre des parties II et III, solutions testées
+  dans `exemples/exercices/`, sommaire dans la partie VI
+
+### Annexes
+
+- [ ] **A Aide-mémoire** : syntaxe, idiomes, commandes `cargo`
+- [ ] **B Glossaire français-anglais** : possession (*ownership*), emprunt
+  (*borrow*), durée de vie (*lifetime*), trait, crate…
+
+### Plus tard
+
+- [ ] Diapositives Marp, comme pour *Golang Demystified*
+- [ ] Aide-mémoire en PDF séparé
+- [ ] Chapitre « Rust pour les développeurs Java, Python ou JavaScript »
+
+## Fait

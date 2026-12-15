@@ -1,0 +1,108 @@
+---
+title: Rust Demystified
+bookToC: false
+---
+
+# Rust Demystified
+
+*Le langage Rust, ses outils et son évolution. Édition Rust 1.100, édition 2024.*
+
+## Préface
+
+Ce livre présente Rust dans son ensemble : le langage, ses outils, sa
+bibliothèque standard et son écosystème, et la façon dont il a évolué depuis
+la version 1.0. Il s'adresse à des développeurs qui connaissent déjà un autre
+langage, Go, Java, Python ou JavaScript, et veulent comprendre ce que Rust fait
+autrement, et pourquoi.
+
+Un même fil rouge traverse les chapitres : **la boutique en ligne** (clients,
+paniers, commandes, stock, paiements), dont le code Rust grandit d'un chapitre
+à l'autre. Chaque notion y est montrée sur un cas concret, puis démontrée par un
+programme qui compile, s'exécute et dont la sortie est recopiée telle quelle.
+Le compilateur a souvent le dernier mot : quand il refuse un programme, le livre
+montre son message, et explique ce qu'il protège.
+
+## Table des matières
+
+Le livre est en cours de rédaction. Voici le plan prévu ; chaque chapitre
+devient un lien quand il est publié.
+
+### [Partie I — Découvrir Rust](docs/decouvrir/)
+
+- **I.1** Introduction : pourquoi Rust, la sûreté mémoire sans ramasse-miettes, la stabilité, les éditions et le rythme des versions.
+- **I.2** Les grands projets écrits en Rust : du noyau Linux aux navigateurs, des outils en ligne de commande à l'infrastructure.
+- **I.3** Go et Rust : ramasse-miettes ou possession, la même mesure dans les deux langages, et comment choisir.
+- **I.4** Installation : rustup, les chaînes d'outils, rust-analyzer et l'éditeur.
+- **I.5** Premier programme : un paquet, un programme, un test et une dépendance, de bout en bout.
+- **I.6** Cargo et ses outils : construire, tester, documenter, clippy, rustfmt, les espaces de travail.
+
+### [Partie II — Le langage](docs/langage/)
+
+- **II.1** Variables, mutabilité et types : liaisons immuables par défaut, types scalaires et composés, inférence, masquage.
+- **II.2** Expressions et contrôle de flux : tout est expression, `if`, `loop`, `while`, `for`, et les blocs qui rendent une valeur.
+- **II.3** La possession : un seul propriétaire, le déplacement, la copie, et `Drop`.
+- **II.4** Les emprunts : références partagées ou exclusives, et la règle qui empêche les accès concurrents.
+- **II.5** Les durées de vie : ce que le compilateur vérifie, les annotations, et quand les écrire.
+- **II.6** Structures, énumérations et filtrage par motif : types algébriques, `match`, `if let`, `let else`.
+- **II.7** Gestion des erreurs : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.
+- **II.8** Les traits : comportements partagés, implémentations par défaut, traits standard et objets traits.
+- **II.9** Les génériques : fonctions et types génériques, contraintes, monomorphisation, types associés.
+- **II.10** Closures et itérateurs : capture, `Fn`, `FnMut`, `FnOnce`, adaptateurs paresseux, coût nul.
+- **II.11** Les collections : `Vec`, `String` et `&str`, `HashMap`, `BTreeMap`, et leurs pièges.
+- **II.12** Les pointeurs intelligents : `Box`, `Rc`, `RefCell`, `Arc`, `Weak`, et la mutabilité intérieure.
+- **II.13** La concurrence sans crainte : fils d'exécution, canaux, `Mutex`, `Send` et `Sync`.
+- **II.14** La programmation asynchrone : `async` et `await`, les futures, l'exécuteur, et ce qu'ils coûtent.
+- **II.15** Modules, crates et visibilité : l'arborescence d'un paquet, `pub`, la publication sur crates.io.
+- **II.16** Les macros : déclaratives avec `macro_rules!`, procédurales, `derive`.
+- **II.17** `unsafe` et l'interface avec le C : ce que `unsafe` permet, ce qu'il promet, et la FFI.
+
+### [Partie III — La bibliothèque standard et l'écosystème](docs/bibliotheque/)
+
+- **III.1** Texte : `String` et `&str`, UTF-8, formatage, `Display` et `Debug`.
+- **III.2** Fichiers et flux : `Read`, `Write`, `BufRead`, `std::fs` et `std::path`.
+- **III.3** Le temps : `std::time`, et les dates et fuseaux avec jiff ou chrono.
+- **III.4** Sérialisation : serde, JSON, et les attributs qui adaptent un format.
+- **III.5** Tokio : l'exécuteur asynchrone de référence, tâches, canaux, délais et annulation.
+- **III.6** HTTP : un client avec reqwest, un serveur avec axum.
+- **III.7** Journalisation et traces : tracing, ses spans et ses abonnés.
+- **III.8** Les tests : tests unitaires, d'intégration et de documentation, proptest, criterion, testcontainers.
+- **III.9** Tour d'horizon : uuid, rand, regex, clap, sqlx, rayon.
+
+### [Partie IV — L'évolution de Rust](docs/evolution/)
+
+- **IV.1** De Rust 1.0 à l'édition 2018 : la promesse de stabilité, le rythme de six semaines, l'opérateur `?`.
+- **IV.2** L'édition 2018 : le nouveau système de modules, les durées de vie non lexicales, `async` et `await`.
+- **IV.3** L'édition 2021 : les génériques constants, les types associés génériques, `let else`.
+- **IV.4** L'édition 2024 : `async` dans les closures, la capture des durées de vie, `unsafe extern`.
+- **IV.5** De Rust 1.86 à Rust 1.100 : ce qu'ont apporté les versions publiées depuis l'édition 2024.
+
+### [Partie V — Approfondissements](docs/approfondissements/)
+
+- **V.1** Rust idiomatique : nouveau type, constructeur, état encodé dans le type, `From` et `Into`, anti-motifs.
+- **V.2** Concurrence en pratique : rayon, canaux crossbeam, tâches Tokio, sémaphores, arrêt propre.
+- **V.3** Une API web complète : axum, un contrat OpenAPI, validation, erreurs, tests.
+- **V.4** Accès aux données : sqlx et ses requêtes vérifiées à la compilation, migrations, testcontainers.
+- **V.5** Architecture hexagonale : domaine, ports en traits, adaptateurs, chaque cercle testé séparément.
+- **V.6** Sécurité : OpenID Connect et JWT, TLS avec rustls, secrets, mots de passe, audit des dépendances.
+- **V.7** Observabilité : traces, métriques et journaux reliés par OpenTelemetry.
+- **V.8** Profilage et performance : mesurer avec criterion, profiler, et corriger étape par étape.
+- **V.9** Les coulisses de Rust : représentation mémoire, niches, tables virtuelles, MIR et vérificateur d'emprunts.
+- **V.10** gRPC : un contrat protobuf servi par tonic.
+- **V.11** Temps réel : Server-Sent Events et WebSocket avec axum.
+- **V.12** Architecture événementielle : une saga de commande sur NATS, sans double écriture ni doublon.
+- **V.13** CI/CD : clippy, cargo-deny, cargo-audit, compilation croisée, images de conteneurs.
+- **V.14** Kubernetes : un opérateur avec kube-rs.
+- **V.15** WebAssembly et embarqué : Rust dans le navigateur, wasmtime, et Embassy sur microcontrôleur.
+- **V.16** Rust et l'IA : appeler un modèle de langage, écrire un serveur MCP.
+- **V.17** Rust et les autres langages : Python avec PyO3, C et C++, et Go.
+
+### [Partie VI — Exercices corrigés](docs/exercices/)
+
+### [Annexes](docs/annexes/)
+
+- **A** Aide-mémoire : la syntaxe et les commandes de Rust sur quelques pages.
+- **B** Glossaire : les termes anglais de l'écosystème Rust et leur traduction dans ce livre.
+
+Le sommaire est toujours visible dans la marge de gauche : un clic sur une
+partie l'ouvre, et les liens en bas de page mènent au chapitre précédent ou
+suivant.
