@@ -31,7 +31,7 @@ devient un lien quand il est publié.
 
 - **I.1** [Introduction](docs/decouvrir/introduction/) : pourquoi Rust, la sûreté mémoire sans ramasse-miettes, la stabilité, les éditions et le rythme des versions.
 - **I.2** [Les grands projets écrits en Rust](docs/decouvrir/projets-rust/) : du noyau Linux aux navigateurs, des outils en ligne de commande à l'infrastructure.
-- **I.3** Go et Rust : ramasse-miettes ou possession, la même mesure dans les deux langages, et comment choisir.
+- **I.3** [Go et Rust](docs/decouvrir/go-et-rust/) : ramasse-miettes ou possession, la même mesure dans les deux langages, et comment choisir.
 - **I.4** Installation : rustup, les chaînes d'outils, rust-analyzer et l'éditeur.
 - **I.5** Premier programme : un paquet, un programme, un test et une dépendance, de bout en bout.
 - **I.6** Cargo et ses outils : construire, tester, documenter, clippy, rustfmt, les espaces de travail.

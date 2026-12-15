@@ -1,0 +1,50 @@
+== machine : Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, 16 fils
+== go version go1.27.4 linux/amd64
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== compilation (programme seul, bibliothèque standard déjà compilée)
+Go   : 0.2 s
+Rust : 0.4 s
+
+== taille des binaires
+agregation  Go  2334 Kio   Rust   467 Kio
+cache       Go  2349 Kio   Rust   462 Kio
+
+== agregation, Go
+lignes : 5000000, produits : 50000
+P20755 : 250918.42 €
+P41362 : 237503.90 €
+P12848 : 234898.49 €
+essai 1 : durée 1.09 s, mémoire max 244440 Kio
+essai 2 : durée 1.13 s, mémoire max 244568 Kio
+essai 3 : durée 1.26 s, mémoire max 244184 Kio
+
+== agregation, Rust
+lignes : 5000000, produits : 50000
+P20755 : 250918.42 €
+P41362 : 237503.90 €
+P12848 : 234898.49 €
+essai 1 : durée 1.18 s, mémoire max 356628 Kio
+essai 2 : durée 1.18 s, mémoire max 356648 Kio
+essai 3 : durée 1.10 s, mémoire max 356540 Kio
+
+== cache, Go
+trouvés : 4692617 sur 10000000, contrôle : 18762804595334
+essai 1 : durée 4.90 s, mémoire max 390596 Kio
+          latence (ns) : p50 298  p99 834  p99.9 22045  p99.99 31227  max 299381
+          ramasse-miettes : 7 passages, pause totale 0.5 ms
+essai 2 : durée 4.90 s, mémoire max 388760 Kio
+          latence (ns) : p50 299  p99 839  p99.9 22131  p99.99 31325  max 410105
+          ramasse-miettes : 7 passages, pause totale 0.3 ms
+essai 3 : durée 5.14 s, mémoire max 389060 Kio
+          latence (ns) : p50 311  p99 888  p99.9 22514  p99.99 32389  max 490860
+          ramasse-miettes : 7 passages, pause totale 0.4 ms
+
+== cache, Rust
+trouvés : 4692617 sur 10000000, contrôle : 18762804595334
+essai 1 : durée 3.99 s, mémoire max 163624 Kio
+          latence (ns) : p50 259  p99 772  p99.9 21100  p99.99 30452  max 255449
+essai 2 : durée 3.69 s, mémoire max 163240 Kio
+          latence (ns) : p50 236  p99 701  p99.9 20518  p99.99 29677  max 197936
+essai 3 : durée 3.57 s, mémoire max 163496 Kio
+          latence (ns) : p50 228  p99 657  p99.9 20747  p99.99 30099  max 226067

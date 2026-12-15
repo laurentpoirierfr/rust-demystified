@@ -4,6 +4,7 @@ resolver = "3"
 members = [
     "introduction",
     "introduction/ancienne",
+    "go-et-rust",
 ]
 
 [workspace.package]

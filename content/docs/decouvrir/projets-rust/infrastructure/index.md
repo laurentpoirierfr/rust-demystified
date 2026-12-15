@@ -69,7 +69,8 @@ latence, en processeur et en mémoire, et Discord a pu agrandir le cache à
 > Il dit quelque chose de plus précis. Un ramasse-miettes coûte cher quand le
 > tas est gros et vit longtemps, comme un grand cache en mémoire. Le Go de
 > 2020 n'est pas celui d'aujourd'hui, et la plupart des services n'ont pas ce
-> profil. Le chapitre I.3 compare les deux langages sur une même mesure.
+> profil. Le [chapitre I.3](../../go-et-rust/mesure/) compare les deux
+> langages sur une même mesure.
 
 ## Et les données
 

@@ -50,9 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.3 Go et Rust** : ramasse-miettes ou possession ; démonstration : le
-  même calcul sur les commandes, mesuré dans les deux langages (temps, mémoire,
-  latence de queue)
 - [ ] **I.4 Installation** : rustup, chaînes stable et nightly,
   `rust-toolchain.toml`, rust-analyzer, éditeur
 - [ ] **I.5 Premier programme** : `cargo new boutique`, un `main`, un test,
@@ -187,4 +184,13 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
     données ; la part de l'architecture dans les gains
   - [x] I.2.3 Les outils du développeur : uv et ruff ; démonstration
     `uv venv` contre `python3 -m venv`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.3 Go et Rust** (`content/docs/decouvrir/go-et-rust/`,
+  `exemples/go-et-rust/`)
+  - [x] Fil rouge : le cache de paniers, l'agrégation du soir
+  - [x] I.3.1 Deux façons de rendre la mémoire : `delete` et `GOGC`, `remove`
+    et `Drop`
+  - [x] I.3.2 La même mesure : compilation, taille, agrégation, cache (trois
+    essais chacun)
+  - [x] I.3.3 Comment choisir : grille de critères, grille par service
   - [x] Relecture, puis fusion dans `develop`

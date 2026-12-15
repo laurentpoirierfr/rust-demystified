@@ -7,6 +7,10 @@ name = "ancienne"
 version = "0.1.0"
 
 [[package]]
+name = "go-et-rust"
+version = "0.1.0"
+
+[[package]]
 name = "introduction"
 version = "0.1.0"
 dependencies = [

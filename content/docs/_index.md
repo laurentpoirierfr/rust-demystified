@@ -13,6 +13,7 @@ séparément.
 - **[Partie I — Découvrir Rust](decouvrir/)**
   - **I.1** [Introduction](decouvrir/introduction/)
   - **I.2** [Les grands projets écrits en Rust](decouvrir/projets-rust/)
+  - **I.3** [Go et Rust](decouvrir/go-et-rust/)
 - **[Partie II — Le langage](langage/)**
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**

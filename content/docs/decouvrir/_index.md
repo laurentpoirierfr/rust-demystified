@@ -14,6 +14,8 @@ Pourquoi Rust existe, ce qu'il apporte, comment l'installer, et un premier progr
 - **I.2** [Les grands projets écrits en Rust](projets-rust/) : Android,
   Linux, Windows, les navigateurs, Cloudflare, Firecracker, Discord, et les
   outils du développeur, avec ce que chaque équipe a mesuré.
+- **I.3** [Go et Rust](go-et-rust/) : ramasse-miettes ou possession, deux
+  programmes identiques mesurés dans les deux langages, et comment choisir.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
