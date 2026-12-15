@@ -29,10 +29,16 @@
   {{- if and (ne . $section) (ne .Params.pdf false) }}{{ $pages = $pages | append . }}{{ end -}}
 {{- end }}
 
-<section class="couverture">
+{{- /* Le fond de la page de couverture reprend celui du SVG (le fill du
+       premier <rect>) : le format 2:3 de la couverture laisse une bande
+       autour d'elle sur une page A4. Sinon, la couleur de livre.css. */ -}}
+{{- $couverture := readFile "static/couverture.svg" -}}
+{{- $fond := "" -}}
+{{- with findRESubmatch `<rect[^>]*\bfill="(#[0-9a-fA-F]{3,8})"` $couverture 1 }}{{ $fond = index (index . 0) 1 }}{{ end }}
+<section class="couverture"{{ with $fond }} style="{{ printf "background: %s" . | safeCSS }}"{{ end }}>
   {{- /* Incorporée plutôt que chargée par <img> : une image SVG n'a pas
          accès aux polices de la page (@font-face de livre.css). */}}
-  {{ readFile "static/couverture.svg" | safeHTML }}
+  {{ $couverture | safeHTML }}
 </section>
 
 {{- /* La page d'accueil du site, telle quelle : titre, préface et table des
