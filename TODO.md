@@ -50,8 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.4 Installation** : rustup, chaînes stable et nightly,
-  `rust-toolchain.toml`, rust-analyzer, éditeur
 - [ ] **I.5 Premier programme** : `cargo new boutique`, un `main`, un test,
   une dépendance, `Cargo.lock`
 - [ ] **I.6 Cargo et ses outils** : build, run, test, doc, clippy, rustfmt,
@@ -193,4 +191,13 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] I.3.2 La même mesure : compilation, taille, agrégation, cache (trois
     essais chacun)
   - [x] I.3.3 Comment choisir : grille de critères, grille par service
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.4 Installation** (`content/docs/decouvrir/installation/`,
+  `exemples/installation/`)
+  - [x] Fil rouge : le poste du nouvel arrivant
+  - [x] I.4.1 rustup et les chaînes d'outils : installation minimale dans un
+    conteneur Debian, profils, composants, canaux
+  - [x] I.4.2 Fixer la version d'un projet : `rust-toolchain.toml`,
+    `rust-version`, ordre de priorité
+  - [x] I.4.3 Cibles et éditeur : binaire statique musl, rust-analyzer
   - [x] Relecture, puis fusion dans `develop`

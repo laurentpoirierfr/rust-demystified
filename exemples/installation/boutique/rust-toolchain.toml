@@ -1,0 +1,5 @@
+# La chaîne d'outils de ce projet : rustup l'installe au premier appel de
+# cargo ou de rustc dans ce dossier.
+[toolchain]
+channel = "1.85.0"
+profile = "minimal"

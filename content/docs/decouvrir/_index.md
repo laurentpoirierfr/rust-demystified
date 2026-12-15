@@ -16,6 +16,8 @@ Pourquoi Rust existe, ce qu'il apporte, comment l'installer, et un premier progr
   outils du développeur, avec ce que chaque équipe a mesuré.
 - **I.3** [Go et Rust](go-et-rust/) : ramasse-miettes ou possession, deux
   programmes identiques mesurés dans les deux langages, et comment choisir.
+- **I.4** [Installation](installation/) : rustup et les chaînes d'outils,
+  fixer la version d'un projet, un binaire statique, et l'éditeur.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

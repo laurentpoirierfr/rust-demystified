@@ -1,0 +1,22 @@
+== Debian 13.8, x86_64
+
+== 2. un projet qui fixe sa chaîne d'outils (rust-toolchain.toml : 1.85.0)
+-- cargo run (la chaîne 1.85.0 n'est pas encore installée)
+info: syncing channel updates for 1.85.0-x86_64-unknown-linux-gnu
+info: latest update on 2025-02-20 for version 1.85.0 (4d91de4e4 2025-02-17)
+info: downloading 3 components
+warn: the missing active toolchain `1.85.0-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+Boutique prête (x86_64, linux)
+-- rustc --version, dans le projet puis ailleurs
+rustc 1.85.0 (4d91de4e4 2025-02-17)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+1.85.0-x86_64-unknown-linux-gnu (overridden by '/tmp/boutique/rust-toolchain.toml')
+
+== 3. rust-version = "1.100" avec la chaîne 1.85.0
+error: rustc 1.85.0 is not supported by the following package:
+  boutique@0.1.0 requires rustc 1.100
+
+(code de sortie : 101)
+

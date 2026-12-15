@@ -1,0 +1,9 @@
+# Chapitre I.4 : un projet qui fixe sa chaîne d'outils (rust-toolchain.toml)
+# et annonce la version minimale de Rust qu'il exige (rust-version).
+[package]
+name = "boutique"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
