@@ -38,7 +38,7 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] Livre PDF (modèle `pdf/` du skill), `Makefile`, workflow GitHub Pages
   - [x] Licence : contenu en CC BY-NC-ND 4.0, code en MIT
   - [x] Préface avec le plan prévu, sept parties vides
-  - [x] Dépôt git, `git flow init`, dépôt GitHub (Pages à activer)
+  - [x] Dépôt git, `git flow init`, dépôt GitHub, GitHub Pages
   - [x] Espace de travail Cargo `exemples/` (`rust-version = "1.100"`,
     édition choisie par paquet)
   - [ ] Intégration continue des exemples : `cargo fmt --check`,
@@ -50,8 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.2 Les grands projets écrits en Rust** : noyau Linux, Firefox,
-  Android, Windows, ripgrep, uv et ruff, Deno, Cloudflare, AWS Firecracker
 - [ ] **I.3 Go et Rust** : ramasse-miettes ou possession ; démonstration : le
   même calcul sur les commandes, mesuré dans les deux langages (temps, mémoire,
   latence de queue)
@@ -179,4 +177,14 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
     le dernier moulin et `Mutex`
   - [x] I.1.3 Stabilité, éditions et versions : `gen` en 2021 et 2024,
     paquet 2024 et bibliothèque 2015 dans le même programme
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.2 Les grands projets écrits en Rust**
+  (`content/docs/decouvrir/projets-rust/`)
+  - [x] Fil rouge : une commande de bout en bout, du téléphone au serveur
+  - [x] I.2.1 Les systèmes : Android (76 % → 24 %), Linux, Windows, Chrome
+    (Skrifa), Firefox
+  - [x] I.2.2 L'infrastructure : Pingora, Firecracker, Discord, bases de
+    données ; la part de l'architecture dans les gains
+  - [x] I.2.3 Les outils du développeur : uv et ruff ; démonstration
+    `uv venv` contre `python3 -m venv`
   - [x] Relecture, puis fusion dans `develop`
