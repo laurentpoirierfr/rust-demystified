@@ -27,7 +27,7 @@ montre son message, et explique ce qu'il protège.
 Le livre est en cours de rédaction. Voici le plan prévu ; chaque chapitre
 devient un lien quand il est publié.
 
-### [Partie I — Découvrir Rust](docs/decouvrir/)
+### Partie I — Découvrir Rust
 
 - **I.1** [Introduction](docs/decouvrir/introduction/) : pourquoi Rust, la sûreté mémoire sans ramasse-miettes, la stabilité, les éditions et le rythme des versions.
 - **I.2** [Les grands projets écrits en Rust](docs/decouvrir/projets-rust/) : du noyau Linux aux navigateurs, des outils en ligne de commande à l'infrastructure.
@@ -36,7 +36,7 @@ devient un lien quand il est publié.
 - **I.5** Premier programme : un paquet, un programme, un test et une dépendance, de bout en bout.
 - **I.6** Cargo et ses outils : construire, tester, documenter, clippy, rustfmt, les espaces de travail.
 
-### [Partie II — Le langage](docs/langage/)
+### Partie II — Le langage
 
 - **II.1** Variables, mutabilité et types : liaisons immuables par défaut, types scalaires et composés, inférence, masquage.
 - **II.2** Expressions et contrôle de flux : tout est expression, `if`, `loop`, `while`, `for`, et les blocs qui rendent une valeur.
@@ -56,7 +56,7 @@ devient un lien quand il est publié.
 - **II.16** Les macros : déclaratives avec `macro_rules!`, procédurales, `derive`.
 - **II.17** `unsafe` et l'interface avec le C : ce que `unsafe` permet, ce qu'il promet, et la FFI.
 
-### [Partie III — La bibliothèque standard et l'écosystème](docs/bibliotheque/)
+### Partie III — La bibliothèque standard et l'écosystème
 
 - **III.1** Texte : `String` et `&str`, UTF-8, formatage, `Display` et `Debug`.
 - **III.2** Fichiers et flux : `Read`, `Write`, `BufRead`, `std::fs` et `std::path`.
@@ -68,7 +68,7 @@ devient un lien quand il est publié.
 - **III.8** Les tests : tests unitaires, d'intégration et de documentation, proptest, criterion, testcontainers.
 - **III.9** Tour d'horizon : uuid, rand, regex, clap, sqlx, rayon.
 
-### [Partie IV — L'évolution de Rust](docs/evolution/)
+### Partie IV — L'évolution de Rust
 
 - **IV.1** De Rust 1.0 à l'édition 2018 : la promesse de stabilité, le rythme de six semaines, l'opérateur `?`.
 - **IV.2** L'édition 2018 : le nouveau système de modules, les durées de vie non lexicales, `async` et `await`.
@@ -76,7 +76,7 @@ devient un lien quand il est publié.
 - **IV.4** L'édition 2024 : `async` dans les closures, la capture des durées de vie, `unsafe extern`.
 - **IV.5** De Rust 1.86 à Rust 1.100 : ce qu'ont apporté les versions publiées depuis l'édition 2024.
 
-### [Partie V — Approfondissements](docs/approfondissements/)
+### Partie V — Approfondissements
 
 - **V.1** Rust idiomatique : nouveau type, constructeur, état encodé dans le type, `From` et `Into`, anti-motifs.
 - **V.2** Concurrence en pratique : rayon, canaux crossbeam, tâches Tokio, sémaphores, arrêt propre.
@@ -96,13 +96,14 @@ devient un lien quand il est publié.
 - **V.16** Rust et l'IA : appeler un modèle de langage, écrire un serveur MCP.
 - **V.17** Rust et les autres langages : Python avec PyO3, C et C++, et Go.
 
-### [Partie VI — Exercices corrigés](docs/exercices/)
+### Partie VI — Exercices corrigés
 
-### [Annexes](docs/annexes/)
+### Annexes
 
 - **A** Aide-mémoire : la syntaxe et les commandes de Rust sur quelques pages.
 - **B** Glossaire : les termes anglais de l'écosystème Rust et leur traduction dans ce livre.
 
+Chaque partie s'ouvre aussi depuis la [liste des chapitres](docs/).
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une
 partie l'ouvre, et les liens en bas de page mènent au chapitre précédent ou
 suivant.
