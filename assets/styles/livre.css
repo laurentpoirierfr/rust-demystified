@@ -81,7 +81,7 @@ code, kbd, samp, pre {
 /* ==== Couverture ==== */
 .couverture {
   page: couverture;
-  background: #0b2533;
+  background: #1c1210;  /* fond de static/couverture.svg */
 }
 .couverture svg {
   display: block;
