@@ -42,11 +42,16 @@ schema: ## Capture un schéma SVG en PNG pour le relire : make schema F=chemin/s
 	$(SKILL)/capture.sh $(F)
 	$(SKILL)/capture.sh --sombre $(F)
 
-exemples: ## Formate, analyse (clippy) et teste les programmes Rust de exemples/
+exemples: ## Formate, analyse et teste les exemples Rust (Cargo) et Go (go.work)
 	@if [ ! -f exemples/Cargo.toml ]; then echo "pas de exemples/Cargo.toml : aucun exemple Rust"; else \
 		cd exemples && cargo fmt --all --check && \
 		cargo clippy --workspace --all-targets -- -D warnings && \
 		cargo test --workspace; fi
+	@for m in $$(go work edit -json 2>/dev/null | python3 -c 'import json,sys; print(" ".join(u["DiskPath"] for u in json.load(sys.stdin).get("Use") or []))'); do \
+		echo "== $$m"; \
+		test -z "$$(gofmt -l $$m)" || { gofmt -l $$m; exit 1; }; \
+		(cd $$m && go vet ./... && go test -count=1 ./...) || exit 1; \
+	done
 
 release: verifie ## Publie une version : make release V=0.2.0 T="titre court" (git flow, push)
 	@test -n "$(V)" || { echo "usage : make release V=X.Y.Z"; exit 1; }

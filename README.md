@@ -51,6 +51,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | I.1.2 | `content/docs/decouvrir/introduction/compilateur/demo.sh` | les erreurs E0499 de `rustc`, puis les versions corrigées | Rust |
 | I.1.3 | `content/docs/decouvrir/introduction/versions/demo.sh` | le même code en éditions 2021 et 2024, deux éditions dans un programme | Rust |
 | I.2.3 | `content/docs/decouvrir/projets-rust/outils/demo.sh` | un environnement Python créé par `python3 -m venv` et par `uv venv`, mesuré | Python, uv |
+| I.3.2 | `content/docs/decouvrir/go-et-rust/mesure/demo.sh` | les mêmes programmes en Go et en Rust : compilation, taille, durée, mémoire, latence | Go, Rust |
 
 ## Licence
 
