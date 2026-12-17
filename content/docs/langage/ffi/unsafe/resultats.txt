@@ -1,0 +1,14 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. écrire du code unsafe
+-- cargo run --release --bin bornes
+-- separer_mut : [3390, 790, 2450, 25]
+-- 10 000 000 de lectures à des positions aléatoires
+   montants[i]                total 49763163973 ·  17.9 ms
+   get_unchecked(i)           total 49763163973 ·  17.0 ms
+-- cargo run --release --bin bornes
+-- separer_mut : [3390, 790, 2450, 25]
+-- 10 000 000 de lectures à des positions aléatoires
+   montants[i]                total 49763163973 ·  17.7 ms
+   get_unchecked(i)           total 49763163973 ·  17.0 ms
+

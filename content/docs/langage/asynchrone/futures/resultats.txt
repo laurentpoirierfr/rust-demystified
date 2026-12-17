@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. des futures paresseuses
+-- cargo run --release --bin paresse
+-- appel de preparer_email(42)
+-- la future existe, rien n'a été préparé ; taille 8 octets
+   préparation de l'e-mail 42
+-- après bloquer_sur : « Votre commande 42 est confirmée », 1 appel à poll
+-- Attente { restant: 3 } : « réponse du serveur reçue », 4 appels à poll
+-- future jamais attendue :
+   (rien n'a été préparé)
+-- rustc --edition 2024 refus/await_hors_async.rs
+error[E0728]: `await` is only allowed inside `async` functions and blocks
+ --> refus/await_hors_async.rs:7:23
+  |
+6 | fn main() {
+  | --------- this is not `async`
+7 |     let n = envoyer().await;
+  |                       ^^^^^ only allowed inside `async` functions and blocks
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0728`.
+(code de sortie : 1)
+

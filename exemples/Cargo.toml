@@ -10,6 +10,20 @@ members = [
     "expressions",
     "possession",
     "emprunts",
+    "durees-de-vie",
+    "enumerations",
+    "erreurs",
+    "traits",
+    "generiques",
+    "iterateurs",
+    "collections",
+    "pointeurs",
+    "concurrence",
+    "asynchrone",
+    "boutique-noyau",
+    "macros",
+    "macros/derive",
+    "ffi",
 ]
 # Le projet du chapitre I.4 fixe sa propre version de Rust : il reste hors de
 # l'espace de travail, et se construit dans un conteneur (voir son demo.sh).

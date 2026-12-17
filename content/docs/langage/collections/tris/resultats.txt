@@ -1,0 +1,18 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. les ordres de tri
+-- cargo run --release --bin tris
+-- par prix croissant : ["Filtre papier", "Brésil 250 g", "Éthiopie 250 g", "Tasse", "Filtre inox", "Moulin manuel", "Moulin électrique"]
+   à 8,90 € : ["Éthiopie 250 g", "Tasse"]
+-- par catégorie, puis prix décroissant :
+   café     Éthiopie 250 g       890
+   café     Brésil 250 g         690
+   filtres  Filtre inox         1290
+   filtres  Filtre papier        290
+   moulins  Moulin électrique   7990
+   moulins  Moulin manuel       3490
+   tasses   Tasse                890
+-- par prix décroissant, puis nom : ["Moulin électrique", "Moulin manuel", "Filtre inox", "Tasse", "Éthiopie 250 g", "Brésil 250 g", "Filtre papier"]
+-- par nom, ordre des octets : ["Brésil 250 g", "Filtre inox", "Filtre papier", "Moulin manuel", "Moulin électrique", "Tasse", "Éthiopie 250 g"]
+-- par nom, accents ramenés : ["Brésil 250 g", "Éthiopie 250 g", "Filtre inox", "Filtre papier", "Moulin électrique", "Moulin manuel", "Tasse"]
+

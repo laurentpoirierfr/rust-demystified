@@ -1,0 +1,59 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Rc et RefCell : partager et modifier
+-- cargo run --release --bin partage
+-- Moulin : Rc::strong_count = 3
+   tailles : Produit 32 octets, RefCell<Produit> 40 octets, Rc<…> 8 octets
+-- vendu depuis « Café » ; vu depuis « Cadeaux » : Produit { nom: "Moulin", stock: 2 }
+-- après drop(cafe) : strong_count = 2
+-- try_borrow_mut pendant un borrow_mut :
+   Err(BorrowMutError)
+-- borrow_mut pendant un borrow :
+
+thread 'main' (…) panicked at pointeurs/src/bin/partage.rs:54:16:
+RefCell already borrowed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(code de sortie : 101)
+-- rustc --edition 2024 refus/rc_mutable.rs
+error[E0594]: cannot assign to data in an `Rc`
+  --> refus/rc_mutable.rs:11:5
+   |
+11 |     moulin.stock -= 1;
+   |     ^^^^^^^^^^^^^^^^^ cannot assign
+   |
+   = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Rc<Produit>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0594`.
+(code de sortie : 1)
+-- rustc --edition 2024 refus/rc_thread.rs
+error[E0277]: `Rc<Vec<&str>>` cannot be sent between threads safely
+   --> refus/rc_thread.rs:9:19
+    |
+  9 |     thread::spawn(move || println!("{}", copie.len())).join().unwrap();
+    |     ------------- -------^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |             |
+    |     |             `Rc<Vec<&str>>` cannot be sent between threads safely
+    |     |             within this `{closure@refus/rc_thread.rs:9:19: 9:26}`
+    |     required by a bound introduced by this call
+    |
+    = help: within `{closure@refus/rc_thread.rs:9:19: 9:26}`, the trait `Send` is not implemented for `Rc<Vec<&str>>`
+note: required because `copie` is used within this closure
+   --> refus/rc_thread.rs:9:42
+    |
+  9 |     thread::spawn(move || println!("{}", copie.len())).join().unwrap();
+    |                                          ^^^^^
+note: required by a bound in `spawn`
+   --> ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/functions.rs:128:8
+    |
+125 | pub fn spawn<F, T>(f: F) -> JoinHandle<T>
+...
+128 |     F: Send + 'static,
+    |        ^^^^ required by this bound in `spawn`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+(code de sortie : 1)
+

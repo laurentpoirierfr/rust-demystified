@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. crates, tests et fonctionnalités
+-- rustc --extern noyau=libnoyau.rlib externe/marge.rs
+error[E0616]: field `prix_achat` of struct `noyau::catalogue::Produit` is private
+ --> externe/marge.rs:7:29
+  |
+7 |     println!("{:?}", moulin.prix_achat);
+  |                             ^^^^^^^^^^ private field
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0616`.
+(code de sortie : 1)
+-- cargo test -p boutique-noyau
+running 1 test
+test tarifs::tests::pas_de_remise_sous_dix_articles ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+   Doc-tests noyau
+running 2 tests
+test boutique-noyau/src/catalogue/produit.rs - catalogue::produit::Produit::new (line 19) ... ok
+test boutique-noyau/src/lib.rs - (line 3) ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+-- cargo run --release --features promotions --bin caisse
+-- soldes : le moulin à 26,32 €
+

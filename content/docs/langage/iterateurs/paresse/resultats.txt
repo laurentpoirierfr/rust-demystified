@@ -1,0 +1,55 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. des itérateurs paresseux
+-- cargo run --release --bin paresse
+-- construction de la chaîne
+-- consommation par take(2).collect()
+   map 3490
+   map 20
+   résultat [6980, 40]
+-- chiffre d'affaires par catégorie, 1 000 000 de ventes
+   catégorie 0 :    927633100 centimes
+   catégorie 1 :    929513495 centimes
+   catégorie 2 :    928788362 centimes
+   catégorie 3 :    920356522 centimes
+   catégorie 4 :    925090540 centimes
+   catégorie 5 :    929982282 centimes
+   catégorie 6 :    927216643 centimes
+   catégorie 7 :    931354800 centimes
+   meilleure catégorie : Some(7)
+   ventes remboursées : 49802
+-- rustc --edition 2024 refus/paresseux.rs
+warning: `Iterator::map` call that discard the iterator's values
+ --> refus/paresseux.rs:5:22
+  |
+5 |     stock.iter_mut().map(|s| *s -= 1);
+  |                      ^^^^-----------^
+  |                      |   |
+  |                      |   this function returns `()`, which is likely not what you wanted
+  |                      |   called `Iterator::map` with callable that returns `()`
+  |                      after this call to map, the resulting iterator is `impl Iterator<Item = ()>`, which means the only information carried by the iterator is the number of items
+  |
+  = note: `Iterator::map`, like many of the methods on `Iterator`, gets executed lazily, meaning that its effects won't be visible until it is iterated
+  = note: `#[warn(map_unit_fn)]` (part of `#[warn(unused)]`) on by default
+help: you might have meant to use `Iterator::for_each`
+  |
+5 -     stock.iter_mut().map(|s| *s -= 1);
+5 +     stock.iter_mut().for_each(|s| *s -= 1);
+  |
+
+warning: unused `Map` that must be used
+ --> refus/paresseux.rs:5:5
+  |
+5 |     stock.iter_mut().map(|s| *s -= 1);
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: iterators are lazy and do nothing unless consumed
+  = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+  |
+5 |     let _ = stock.iter_mut().map(|s| *s -= 1);
+  |     +++++++
+
+warning: 2 warnings emitted
+
+

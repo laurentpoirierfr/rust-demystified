@@ -1,0 +1,54 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. propager avec ?
+-- cargo run --bin commandes
+   FIL-10 × 10   → accepté : 10 × Filtre, PAY-200
+   FIL-10 × dix  → refusé : quantité illisible ← invalid digit found in string
+   THE-99 × 1    → refusé : produit inconnu : THE-99
+   MOU-01 × 2    → refusé : stock insuffisant pour Moulin : 2 demandés, 1 en stock
+   CAF-03 × 3    → refusé : le paiement a échoué ← paiement refusé : provision insuffisante
+   CAF-03 × 3    → mise en attente (le paiement a échoué ← service de paiement injoignable)
+-- rustc --edition 2024 refus/main_unite.rs
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+ --> refus/main_unite.rs:3:38
+  |
+2 | fn main() {
+  | --------- this function should return `Result` or `Option` to accept `?`
+3 |     let quantite: u32 = "dix".parse()?;
+  |                                      ^ cannot use the `?` operator in a function that returns `()`
+  |
+help: consider adding return type
+  |
+2 ~ fn main() -> Result<(), Box<dyn std::error::Error>> {
+3 |     let quantite: u32 = "dix".parse()?;
+4 |     println!("{quantite}");
+5 +     Ok(())
+  |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+(code de sortie : 1)
+-- rustc --edition 2024 refus/sans_from.rs
+error[E0277]: `?` couldn't convert the error to `ErreurCommande`
+ --> refus/sans_from.rs:8:40
+  |
+7 | fn lire_quantite(texte: &str) -> Result<u32, ErreurCommande> {
+  |                                  --------------------------- expected `ErreurCommande` because of this
+8 |     let quantite = texte.parse::<u32>()?;
+  |                          --------------^ the trait `From<ParseIntError>` is not implemented for `ErreurCommande`
+  |                          |
+  |                          this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+  |
+note: `ErreurCommande` needs to implement `From<ParseIntError>`
+ --> refus/sans_from.rs:3:1
+  |
+3 | enum ErreurCommande {
+  | ^^^^^^^^^^^^^^^^^^^
+  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+(code de sortie : 1)
+

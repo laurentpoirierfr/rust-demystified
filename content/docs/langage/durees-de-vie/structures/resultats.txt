@@ -1,0 +1,44 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. les structures qui empruntent, et 'static
+-- cargo run --release --bin import
+-- texte importé : 36 Mio, 1000000 lignes
+   REF-0000003;Moulin manuel n°3;211
+   emprunté  1000000 lignes ·        19 allocations ·    79 Mio alloués ·  66.4 ms
+   copié     1000000 lignes ·   2000019 allocations ·   142 Mio alloués · 112.8 ms
+-- cargo run --release --bin import
+-- texte importé : 36 Mio, 1000000 lignes
+   REF-0000003;Moulin manuel n°3;211
+   emprunté  1000000 lignes ·        19 allocations ·    79 Mio alloués ·  63.6 ms
+   copié     1000000 lignes ·   2000019 allocations ·   142 Mio alloués · 115.5 ms
+-- cargo run --release --bin import
+-- texte importé : 36 Mio, 1000000 lignes
+   REF-0000003;Moulin manuel n°3;211
+   emprunté  1000000 lignes ·        19 allocations ·    79 Mio alloués ·  62.4 ms
+   copié     1000000 lignes ·   2000019 allocations ·   142 Mio alloués · 123.6 ms
+-- rustc --edition 2024 refus/fil_static.rs
+error[E0373]: closure may outlive the current function, but it borrows `commande`, which is owned by the current function
+ --> refus/fil_static.rs:7:29
+  |
+7 |     let fil = thread::spawn(|| {
+  |                             ^^ may outlive borrowed value `commande`
+8 |         println!("préparation de {} lignes", commande.len());
+  |                                              -------- `commande` is borrowed here
+  |
+note: function requires argument type to outlive `'static`
+ --> refus/fil_static.rs:7:15
+  |
+7 |       let fil = thread::spawn(|| {
+  |  _______________^
+8 | |         println!("préparation de {} lignes", commande.len());
+9 | |     });
+  | |______^
+help: to force the closure to take ownership of `commande` (and any other referenced variables), use the `move` keyword
+  |
+7 |     let fil = thread::spawn(move || {
+  |                             ++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0373`.
+(code de sortie : 1)

@@ -1,0 +1,10 @@
+# Chapitre II.10 : closures et itérateurs.
+[package]
+name = "iterateurs"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]

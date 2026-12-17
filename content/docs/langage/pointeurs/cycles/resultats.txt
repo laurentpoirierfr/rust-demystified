@@ -1,0 +1,17 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. les cycles et Weak
+-- cargo run --release --bin cycles
+-- avec un parent Rc
+   strong_count : Cuisine 2, Café 3
+   fin du bloc : les trois variables sont détruites
+   catégories libérées : 0 sur 3
+-- 100 000 arbres de 3 catégories, avec un parent Rc
+   catégories libérées : 0 sur 300000
+-- avec un parent Weak
+   chemin : Cuisine › Café › Moulins
+   Café : strong_count 2, weak_count 1
+   après drop(cuisine) : chemin de Moulins = Café › Moulins
+   catégories libérées : 3 sur 3
+-- 100 000 arbres de 3 catégories, avec un parent Weak
+   catégories libérées : 300000 sur 300000

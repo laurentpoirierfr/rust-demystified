@@ -1,0 +1,26 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Result ou panique
+-- cargo run --bin panique -- deux
+
+thread 'main' (…) panicked at erreurs/src/bin/panique.rs:5:40:
+la quantité doit être un entier: ParseIntError { kind: InvalidDigit }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(code de sortie : 101)
+-- rustc --edition 2024 refus/ignore.rs
+warning: unused `Result` that must be used
+ --> refus/ignore.rs:7:5
+  |
+7 |     payer(25_000);
+  |     ^^^^^^^^^^^^^
+  |
+  = note: this `Result` may be an `Err` variant, which should be handled
+  = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+  |
+7 |     let _ = payer(25_000);
+  |     +++++++
+
+warning: 1 warning emitted
+
+

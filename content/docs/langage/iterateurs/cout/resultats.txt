@@ -1,0 +1,76 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. boucle ou itérateurs : le coût
+-- cargo run --release --bin cout
+   boucle      total 74142594035 · 121.8 ms
+   itérateurs  total 74142594035 · 119.4 ms
+-- cargo run --release --bin cout
+   boucle      total 74142594035 · 119.5 ms
+   itérateurs  total 74142594035 · 119.4 ms
+-- cargo run --release --bin cout
+   boucle      total 74142594035 · 120.3 ms
+   itérateurs  total 74142594035 · 120.4 ms
+-- cargo rustc --release --lib -- --emit asm
+-- ca_boucle : 49 instructions · ca_iterateurs : 49 instructions
+-- instructions présentes d'un seul côté : 3 et 3
+   je L                               | jne L
+   cmpb $1, -12(%r9)                  | cmpb $0, -12(%r9)
+   cmpb $0, 9(%rcx)                   | cmpb $0, 9(%rdi,%rcx,4)
+-- côte à côte
+   testq %rsi, %rsi                   | testq %rsi, %rsi
+   je L1                              | je L1
+   cmpq $1, %rsi                      | cmpq $1, %rsi
+   jne L9                             | jne L4
+   xorl %eax, %eax                    | xorl %ecx, %ecx
+   xorl %ecx, %ecx                    | xorl %eax, %eax
+   jmp L5                             | jmp L13
+   L1:                                | L1:
+   xorl %eax, %eax                    | xorl %eax, %eax
+   retq                               | retq
+   L9:                                | L4:
+   movabsq $1152921504606846974, %r8  | movabsq $1152921504606846974, %r8
+   andq %rsi, %r8                     | andq %rsi, %r8
+   leaq 21(%rdi), %r9                 | leaq 21(%rdi), %r9
+   xorl %eax, %eax                    | xorl %ecx, %ecx
+   xorl %ecx, %ecx                    | xorl %eax, %eax
+   jmp L10                            | jmp L5
+   L15:                               | L11:
+   addq $2, %rcx                      | addq $2, %rcx
+   addq $24, %r9                      | addq $24, %r9
+   cmpq %rcx, %r8                     | cmpq %rcx, %r8
+   je L4                              | je L12
+   L10:                               | L5:
+   cmpb %dl, -13(%r9)                 | cmpb %dl, -13(%r9)
+   jne L12                            | jne L8
+   cmpb $1, -12(%r9)                  | cmpb $0, -12(%r9)
+   je L12                             | jne L8
+   movl -21(%r9), %r10d               | movl -21(%r9), %r10d
+   movl -17(%r9), %r11d               | movl -17(%r9), %r11d
+   imulq %r10, %r11                   | imulq %r10, %r11
+   addq %r11, %rax                    | addq %r11, %rax
+   L12:                               | L8:
+   cmpb %dl, -1(%r9)                  | cmpb %dl, -1(%r9)
+   jne L15                            | jne L11
+   cmpb $0, (%r9)                     | cmpb $0, (%r9)
+   jne L15                            | jne L11
+   movl -9(%r9), %r10d                | movl -9(%r9), %r10d
+   movl -5(%r9), %r11d                | movl -5(%r9), %r11d
+   imulq %r10, %r11                   | imulq %r10, %r11
+   addq %r11, %rax                    | addq %r11, %rax
+   jmp L15                            | jmp L11
+   L4:                                | L12:
+   testb $1, %sil                     | testb $1, %sil
+   je L8                              | je L16
+   L5:                                | L13:
+   leaq (%rcx,%rcx,2), %rcx           | leaq (%rcx,%rcx,2), %rcx
+   cmpb %dl, 8(%rdi,%rcx,4)           | cmpb %dl, 8(%rdi,%rcx,4)
+   jne L8                             | jne L16
+   leaq (%rdi,%rcx,4), %rcx           | cmpb $0, 9(%rdi,%rcx,4)
+   cmpb $0, 9(%rcx)                   | jne L16
+   jne L8                             | leaq (%rdi,%rcx,4), %rcx
+   movl (%rcx), %edx                  | movl (%rcx), %edx
+   movl 4(%rcx), %ecx                 | movl 4(%rcx), %ecx
+   imulq %rdx, %rcx                   | imulq %rdx, %rcx
+   addq %rcx, %rax                    | addq %rcx, %rax
+   L8:                                | L16:
+   retq                               | retq

@@ -1,0 +1,71 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. voir l'expansion
+-- RUSTC_BOOTSTRAP=1 cargo rustc --bin vitrine -- -Zunpretty=expanded
+   vitrine.rs : 39 lignes écrites, 93 lignes après expansion
+-- impl Client, généré par #[derive(Fiche)]
+impl Client {
+    #[doc = r" Une fiche lisible, générée par #[derive(Fiche)]."]
+    pub fn fiche(&self) -> String {
+        let mut lignes =
+
+            ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                    [::alloc::__export::must_use({
+                                    ::alloc::fmt::format(format_args!("[{0}]", "Client"))
+                                })]));
+        lignes.push(::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("{0} : {1:?}", "nom",
+                            self.nom))
+                }));
+        lignes.push(::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("{0} : {1:?}", "ville",
+                            self.ville))
+                }));
+        lignes.push(::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("{0} : ***", "carte"))
+                }));
+        lignes.push(::alloc::__export::must_use({
+                    ::alloc::fmt::format(format_args!("{0} : {1:?}",
+                            "commandes", self.commandes))
+                }));
+        lignes.join("\n")
+    }
+}
+-- catalogue!, compte! et plus_port!, développés
+fn main() {
+    let produits =
+        ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                [::macros::Produit {
+                            reference: "REF-1",
+                            nom: "Moulin",
+                            centimes: 34 * 100 + 90,
+                        },
+                        ::macros::Produit {
+                            reference: "REF-2",
+                            nom: "Filtre",
+                            centimes: 0 * 100 + 20,
+                        },
+                        ::macros::Produit {
+                            reference: "REF-3",
+                            nom: "Théière",
+                            centimes: 24 * 100 + 50,
+                        }]));
+    {
+        ::std::io::_print(format_args!("-- catalogue! : {0} produits\n",
+                produits.len()));
+    };
+    for p in &produits {
+        {
+            ::std::io::_print(format_args!("   {0} {1:<8} {2:>5} centimes\n",
+                    p.reference, p.nom, p.centimes));
+        };
+    }
+    {
+        ::std::io::_print(format_args!("-- compte!(a b c d) = {0}\n",
+                1usize + (1usize + (1usize + (1usize + 0usize)))));
+    };
+    let total = 10;
+    {
+        ::std::io::_print(format_args!("-- plus_port!(total * 2) = {0} : le total de l\'appelant ({1}), pas celui de la macro\n",
+                { let total = 490; total * 2 + total }, total));
+    };

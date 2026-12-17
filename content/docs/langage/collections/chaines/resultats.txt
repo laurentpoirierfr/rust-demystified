@@ -1,0 +1,51 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. String, &str et UTF-8
+-- cargo run --release --bin chaines
+-- « Théière en fonte »
+   len() = 18 octets, chars().count() = 16 caractères
+   octets : [84, 104, 195, 169, 105, 195]
+   caractères : ['T', 'h', 'é', 'i', 'è']
+   tailles : &str 16 octets, String 24 octets
+-- tranches
+   &nom[0..2] = "Th"
+   &nom[0..4] = "Thé"
+   nom.get(0..3) = None
+   premier mot : Some("Théière")
+-- 1000 appels
+   est_un_moulin(&String)                       0 allocations
+   est_un_moulin("littéral")                    0 allocations
+   est_un_moulin_string(n.clone())              1000 allocations
+   est_un_moulin_string("littéral".to_string()) 1000 allocations
+-- tranche coupée au milieu d'un caractère
+
+thread 'main' (…) panicked at collections/src/bin/chaines.rs:90:17:
+end byte index 3 is not a char boundary; it is inside 'é' (bytes 2..4 of string)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+(code de sortie : 101)
+-- rustc --edition 2024 refus/index_chaine.rs
+error[E0277]: the type `str` cannot be indexed by `{integer}`
+   --> refus/index_chaine.rs:4:24
+    |
+  4 |     let initiale = nom[0];
+    |                        ^ string indices are ranges of `usize`
+    |
+    = help: the trait `SliceIndex<str>` is not implemented for `{integer}`
+    = note: you can use `.chars().nth()` or `.bytes().nth()`
+            for more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>
+help: `usize` implements trait `SliceIndex<T>`
+   --> ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1
+    |
+179 | const unsafe impl<T> SliceIndex<[T]> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`
+    |
+   ::: ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1
+    |
+201 | unsafe impl SliceIndex<ByteStr> for usize {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`
+    = note: required for `String` to implement `Index<{integer}>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+(code de sortie : 1)

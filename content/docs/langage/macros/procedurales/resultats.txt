@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. une macro procédurale : #[derive(Fiche)]
+-- cargo run --release --bin vitrine
+-- #[derive(Fiche)] :
+[Client]
+nom : "Alice"
+ville : "Lyon"
+carte : ***
+commandes : 7
+-- rustc --extern boutique_derive=libboutique_derive.so refus/fiche_enum.rs
+error: Fiche : seulement pour une structure, pas une énumération ni une union
+ --> refus/fiche_enum.rs:5:6
+  |
+5 | enum Statut {
+  |      ^^^^^^
+
+error: aborting due to 1 previous error
+
+(code de sortie : 1)
+-- compilation depuis zéro, trois fois
+   syn, quote, proc-macro2 et boutique-derive : 1.82s
+   syn, quote, proc-macro2 et boutique-derive : 1.81s
+   syn, quote, proc-macro2 et boutique-derive : 1.82s
+

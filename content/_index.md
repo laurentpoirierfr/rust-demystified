@@ -42,19 +42,19 @@ devient un lien quand il est publié.
 - **II.2** [Expressions et contrôle de flux](docs/langage/expressions/) : tout est expression, `if`, `loop`, `while`, `for`, et les blocs qui rendent une valeur.
 - **II.3** [La possession](docs/langage/possession/) : un seul propriétaire, le déplacement, la copie, et `Drop`.
 - **II.4** [Les emprunts](docs/langage/emprunts/) : références partagées ou exclusives, et la règle qui empêche les accès concurrents.
-- **II.5** Les durées de vie : ce que le compilateur vérifie, les annotations, et quand les écrire.
-- **II.6** Structures, énumérations et filtrage par motif : types algébriques, `match`, `if let`, `let else`.
-- **II.7** Gestion des erreurs : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.
-- **II.8** Les traits : comportements partagés, implémentations par défaut, traits standard et objets traits.
-- **II.9** Les génériques : fonctions et types génériques, contraintes, monomorphisation, types associés.
-- **II.10** Closures et itérateurs : capture, `Fn`, `FnMut`, `FnOnce`, adaptateurs paresseux, coût nul.
-- **II.11** Les collections : `Vec`, `String` et `&str`, `HashMap`, `BTreeMap`, et leurs pièges.
-- **II.12** Les pointeurs intelligents : `Box`, `Rc`, `RefCell`, `Arc`, `Weak`, et la mutabilité intérieure.
-- **II.13** La concurrence sans crainte : fils d'exécution, canaux, `Mutex`, `Send` et `Sync`.
-- **II.14** La programmation asynchrone : `async` et `await`, les futures, l'exécuteur, et ce qu'ils coûtent.
-- **II.15** Modules, crates et visibilité : l'arborescence d'un paquet, `pub`, la publication sur crates.io.
-- **II.16** Les macros : déclaratives avec `macro_rules!`, procédurales, `derive`.
-- **II.17** `unsafe` et l'interface avec le C : ce que `unsafe` permet, ce qu'il promet, et la FFI.
+- **II.5** [Les durées de vie](docs/langage/durees-de-vie/) : ce que le compilateur vérifie, les annotations, et quand les écrire.
+- **II.6** [Structures, énumérations et filtrage par motif](docs/langage/enumerations/) : types algébriques, `match`, `if let`, `let else`.
+- **II.7** [Gestion des erreurs](docs/langage/erreurs/) : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.
+- **II.8** [Les traits](docs/langage/traits/) : comportements partagés, implémentations par défaut, traits standard et objets traits.
+- **II.9** [Les génériques](docs/langage/generiques/) : fonctions et types génériques, contraintes, monomorphisation, types associés.
+- **II.10** [Closures et itérateurs](docs/langage/iterateurs/) : capture, `Fn`, `FnMut`, `FnOnce`, adaptateurs paresseux, coût nul.
+- **II.11** [Les collections](docs/langage/collections/) : `Vec`, `String` et `&str`, `HashMap`, `BTreeMap`, et leurs pièges.
+- **II.12** [Les pointeurs intelligents](docs/langage/pointeurs/) : `Box`, `Rc`, `RefCell`, `Arc`, `Weak`, et la mutabilité intérieure.
+- **II.13** [La concurrence sans crainte](docs/langage/concurrence/) : fils d'exécution, canaux, `Mutex`, `Send` et `Sync`.
+- **II.14** [La programmation asynchrone](docs/langage/asynchrone/) : `async` et `await`, les futures, l'exécuteur, et ce qu'ils coûtent.
+- **II.15** [Modules, crates et visibilité](docs/langage/modules/) : l'arborescence d'un paquet, `pub`, la publication sur crates.io.
+- **II.16** [Les macros](docs/langage/macros/) : déclaratives avec `macro_rules!`, procédurales, `derive`.
+- **II.17** [`unsafe` et l'interface avec le C](docs/langage/ffi/) : ce que `unsafe` permet, ce qu'il promet, et la FFI.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 

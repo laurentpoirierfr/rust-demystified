@@ -22,6 +22,19 @@ séparément.
   - **II.2** [Expressions et contrôle de flux](langage/expressions/)
   - **II.3** [La possession](langage/possession/)
   - **II.4** [Les emprunts](langage/emprunts/)
+  - **II.5** [Les durées de vie](langage/durees-de-vie/)
+  - **II.6** [Structures, énumérations et filtrage par motif](langage/enumerations/)
+  - **II.7** [La gestion des erreurs](langage/erreurs/)
+  - **II.8** [Les traits](langage/traits/)
+  - **II.9** [Les génériques](langage/generiques/)
+  - **II.10** [Closures et itérateurs](langage/iterateurs/)
+  - **II.11** [Collections et chaînes](langage/collections/)
+  - **II.12** [Les pointeurs intelligents](langage/pointeurs/)
+  - **II.13** [La concurrence](langage/concurrence/)
+  - **II.14** [La programmation asynchrone](langage/asynchrone/)
+  - **II.15** [Modules et crates](langage/modules/)
+  - **II.16** [Les macros](langage/macros/)
+  - **II.17** [FFI, unsafe et Miri](langage/ffi/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

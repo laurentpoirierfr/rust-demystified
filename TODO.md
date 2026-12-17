@@ -52,35 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.5 Les durées de vie** : une référence vers une ligne de commande
-  qui survit à la commande ; élision, `'static`
-- [ ] **II.6 Structures, énumérations et filtrage par motif** : l'état d'une
-  commande (`EnAttente`, `Payee`, `Expediee`, `Annulee`), états impossibles
-  rendus irreprésentables, exhaustivité de `match`
-- [ ] **II.7 Gestion des erreurs** : le paiement refusé, le produit
-  introuvable ; `Result`, `?`, `From`, thiserror pour une bibliothèque, anyhow
-  pour un programme
-- [ ] **II.8 Les traits** : plusieurs moyens de paiement (carte, virement,
-  bon d'achat) ; `dyn Trait` ou générique ; `Display`, `Default`, `PartialEq`
-- [ ] **II.9 Les génériques** : un dépôt générique pour produits et clients ;
-  contraintes, `where`, monomorphisation et taille du binaire
-- [ ] **II.10 Closures et itérateurs** : le chiffre d'affaires par catégorie ;
-  boucle ou chaîne d'itérateurs, assembleur identique (démonstration)
-- [ ] **II.11 Les collections** : catalogue en `HashMap`, tri des commandes,
-  `String` ou `&str`, l'indexation d'une chaîne UTF-8 qui ne compile pas
-- [ ] **II.12 Les pointeurs intelligents** : la catégorie et ses produits,
-  l'arbre des catégories, `Rc<RefCell<…>>` et le cycle qui fuit, `Weak`
-- [ ] **II.13 La concurrence sans crainte** : le dernier moulin en stock vendu
-  deux fois ; le code qui ne compile pas, puis `Arc<Mutex<…>>`, canaux
-- [ ] **II.14 La programmation asynchrone** : envoyer mille e-mails de
-  confirmation ; futures paresseuses, `join!`, `select!`, ce qu'est un
-  exécuteur ; fils ou tâches, mesurés
-- [ ] **II.15 Modules, crates et visibilité** : découper la boutique en
-  modules puis en crates ; `pub(crate)`, publication
-- [ ] **II.16 Les macros** : `macro_rules!` pour un catalogue de test,
-  `derive` procédurale, `cargo expand`
-- [ ] **II.17 `unsafe` et l'interface avec le C** : appeler une bibliothèque C
-  de calcul de taxe ; ce que promet un bloc `unsafe`, Miri
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
@@ -237,4 +208,86 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.4.1 Lire et modifier sans prendre : `&T`, `&mut T`, référence rendue
   - [x] II.4.2 La règle des emprunts : E0502, E0499, fin d'un emprunt
   - [x] II.4.3 Le data race : Go (résultat faux, `-race`) et Rust (E0499, atomique)
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.5 Les durées de vie** (`content/docs/langage/durees-de-vie/`,
+  `exemples/durees-de-vie/`)
+  - [x] Fil rouge : la ligne qui survit à la commande, l'import sans copie
+  - [x] II.5.1 Une référence qui survit : E0597, E0515
+  - [x] II.5.2 Les annotations : `'a`, E0106, élision
+  - [x] II.5.3 Les structures qui empruntent, et `'static` : allocations
+    comptées, E0373
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.6 Structures, énumérations et filtrage par motif**
+  (`content/docs/langage/enumerations/`, `exemples/enumerations/`)
+  - [x] Fil rouge : l'état d'une commande, booléens contre énumération
+  - [x] II.6.1 Les structures : méthodes, nouveau type `Centimes`, E0308
+  - [x] II.6.2 Les énumérations : états impossibles (E0063), transitions,
+    tailles en mémoire
+  - [x] II.6.3 Le filtrage par motif : liaisons, `@`, `let … else`, E0004
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.7 La gestion des erreurs** (`content/docs/langage/erreurs/`)
+  - [x] Fil rouge : la commande qui échoue de quatre façons
+  - [x] II.7.1 `Result` ou panique : `expect`, `Result` ignoré
+  - [x] II.7.2 Propager avec `?` : `From`, sources, E0277
+  - [x] II.7.3 thiserror et anyhow : 48 lignes contre 15, contexte
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.8 Les traits** (`content/docs/langage/traits/`)
+  - [x] Fil rouge : carte, virement, bon d'achat, paiement en plusieurs fois
+  - [x] II.8.1 Définir et implémenter : méthodes par défaut, E0046, orphelin E0117
+  - [x] II.8.2 `dyn` ou générique : 10 millions d'appels mesurés, E0038
+  - [x] II.8.3 Les traits standard : `derive`, `Eq` et `Ord` refusés aux flottants
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.9 Les génériques** (`content/docs/langage/generiques/`)
+  - [x] Fil rouge : un dépôt pour produits et clients, identifiants typés
+  - [x] II.9.1 Fonctions et types génériques : E0369
+  - [x] II.9.2 Contraintes, `where`, types fantômes : E0277, E0308
+  - [x] II.9.3 La monomorphisation : 60 types, taille et temps de compilation mesurés
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.10 Closures et itérateurs** (`content/docs/langage/iterateurs/`)
+  - [x] Fil rouge : chiffre d'affaires par catégorie, ventes remboursées exclues
+  - [x] II.10.1 Les fermetures : `Fn`, `FnMut`, `FnOnce`, `move`, E0507
+  - [x] II.10.2 Des itérateurs paresseux : adaptateurs, consommateurs, `fold`
+  - [x] II.10.3 Boucle ou itérateurs : temps égal, 49 instructions chacun
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.11 Collections et chaînes** (`content/docs/langage/collections/`)
+  - [x] Fil rouge : le catalogue, ses références, catégories et noms accentués
+  - [x] II.11.1 Le catalogue dans une `HashMap` : `entry`, ordre, E0502, recherches mesurées
+  - [x] II.11.2 Les ordres de tri : stabilité, `then_with`, `Reverse`, octets et accents
+  - [x] II.11.3 `String`, `&str` et UTF-8 : E0277, tranche coupée, allocations comptées
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.12 Les pointeurs intelligents** (`content/docs/langage/pointeurs/`)
+  - [x] Fil rouge : l'arbre des catégories, Cuisine › Café › Moulins
+  - [x] II.12.1 `Box` et les types récursifs : E0072, tailles
+  - [x] II.12.2 `Rc` et `RefCell` : partage, E0594, emprunt qui panique, E0277
+  - [x] II.12.3 Les cycles et `Weak` : 0 puis 300 000 catégories libérées sur 300 000
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.13 La concurrence** (`content/docs/langage/concurrence/`)
+  - [x] Fil rouge : le dernier moulin, 8 clients en même temps
+  - [x] II.13.1 Lancer des threads : `move`, E0373, `scope`, `split_at_mut`
+  - [x] II.13.2 Partager l'état : `Arc`, `Mutex`, E0594, condition de course, `Send` et `Sync`
+  - [x] II.13.3 Canaux et compteurs : `mpsc`, E0382, quatre compteurs mesurés
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.14 La programmation asynchrone** (`content/docs/langage/asynchrone/`)
+  - [x] Fil rouge : mille e-mails de confirmation après une vente flash
+  - [x] II.14.1 Des futures paresseuses : `poll`, `Waker`, exécuteur minimal, E0728
+  - [x] II.14.2 Combiner les futures : boucle d'`await`, `JoinSet`, `join!`, `select!`
+  - [x] II.14.3 Threads ou tâches : 10 000 attentes mesurées, verrou à travers un `.await`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.15 Modules et crates** (`content/docs/langage/modules/`)
+  - [x] Fil rouge : le noyau de la boutique, une bibliothèque pour plusieurs équipes
+  - [x] II.15.1 Modules et visibilité : fichiers, champs privés E0616, module privé E0603
+  - [x] II.15.2 Crates, tests et fonctionnalités : `pub(crate)` depuis une autre crate, prélude, doc-tests
+  - [x] II.15.3 Publier : métadonnées, `cargo package`, SemVer
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.16 Les macros** (`content/docs/langage/macros/`)
+  - [x] Fil rouge : un catalogue de test et une fiche client qui masque la carte
+  - [x] II.16.1 Les macros déclaratives : `catalogue!`, tests générés, récursion, hygiène
+  - [x] II.16.2 Une macro procédurale : `#[derive(Fiche)]`, erreur sur mesure, coût de `syn`
+  - [x] II.16.3 Voir l'expansion : 39 lignes devenues 93, `cargo expand`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.17 FFI, unsafe et Miri** (`content/docs/langage/ffi/`)
+  - [x] Fil rouge : la bibliothèque C de taxes de la comptabilité
+  - [x] II.17.1 Appeler la bibliothèque C : `build.rs`, `unsafe extern`, E0133, coût d'un appel
+  - [x] II.17.2 Écrire du code `unsafe` : `separer_mut`, `SAFETY`, `get_unchecked` mesuré
+  - [x] II.17.3 Miri : quatre défauts, une branche supprimée par l'optimiseur
   - [x] Relecture, puis fusion dans `develop`

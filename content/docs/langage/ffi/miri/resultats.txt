@@ -1,0 +1,85 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. Miri
+-- defauts pointeur
+   release : lu 3490 par un pointeur pris avant push
+   debug   : lu 3490 par un pointeur pris avant push
+   Miri    :
+error: Undefined Behavior: memory access failed: allocN has been freed, so this pointer is dangling
+ --> ffi/src/bin/defauts.rs:9:23
+  |
+9 |     let lu = unsafe { *premier };
+  |                       ^^^^^^^^ Undefined Behavior occurred here
+  |
+  = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+  = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+help: allocN was allocated here:
+ --> ffi/src/bin/defauts.rs:6:21
+  |
+6 |     let mut stock = vec![3490_u32, 790, 2450];
+  |                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+help: allocN was deallocated here:
+ --> ffi/src/bin/defauts.rs:8:5
+  |
+8 |     stock.push(20); // peut déplacer le tableau : `premier` pointe dans le vide
+  |     ^^^^^^^^^^^^^^
+-- defauts bornes
+   release : lu 0 à la position 3 d'un tableau de 3
+   debug   : lu 0 à la position 3 d'un tableau de 3
+   Miri    :
+error: Undefined Behavior: memory access failed: attempting to access 4 bytes, but got allocN+0xc which is at or beyond the end of the allocation of size 12 bytes
+  --> ffi/src/bin/defauts.rs:15:23
+   |
+15 |     let lu = unsafe { *stock.as_ptr().add(3) };
+   |                       ^^^^^^^^^^^^^^^^^^^^^^ Undefined Behavior occurred here
+   |
+   = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+   = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+help: allocN was allocated here:
+  --> ffi/src/bin/defauts.rs:14:9
+   |
+14 |     let stock = [3490_u32, 790, 2450];
+   |         ^^^^^
+-- defauts alias
+   release : stock -1 après deux ventes par deux &mut
+   debug   : stock -1 après deux ventes par deux &mut
+   Miri    :
+error: Undefined Behavior: attempting a read access using <N> at allocN[0x0], but that tag does not exist in the borrow stack for this location
+  --> ffi/src/bin/defauts.rs:30:5
+   |
+30 |     *a -= 1;
+   |     ^^^^^^^ this error occurs as part of an access at allocN[0x0..0x4]
+   |
+   = help: this indicates a potential bug in the program: it performed an invalid operation, but the Stacked Borrows rules it violated are still experimental
+   = help: see https://github.com/rust-lang/unsafe-code-guidelines/blob/master/wip/stacked-borrows.md for further information
+help: <N> was created by a Unique retag at offsets [0x0..0x4]
+  --> ffi/src/bin/defauts.rs:28:22
+   |
+28 |     let a = unsafe { &mut *p };
+   |                      ^^^^^^^
+help: <N> was later invalidated at offsets [0x0..0x4] by a Unique retag
+  --> ffi/src/bin/defauts.rs:29:22
+   |
+29 |     let b = unsafe { &mut *p }; // deux &mut vers la même valeur
+   |                      ^^^^^^^
+-- defauts sans-verification
+   release : usage : defauts pointeur | bornes | alias | sans-verification
+   debug   : thread 'main' (…) panicked at ffi/src/bin/defauts.rs:21:30:
+   debug   : unsafe precondition(s) violated: slice::get_unchecked requires that the index is within the slice
+   Miri    :
+thread 'main' (…) panicked at ffi/src/bin/defauts.rs:21:30:
+unsafe precondition(s) violated: slice::get_unchecked requires that the index is within the slice
+This indicates a bug in the program. This Undefined Behavior check is optional, and cannot be relied on for safety.
+thread caused non-unwinding panic. aborting.
+error: abnormal termination: the program aborted execution
+   --> ~/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:843:9
+    |
+843 |         crate::process::abort();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^ abnormal termination occurred here
+    |
+-- cargo +nightly miri test --lib
+test sur::tests::separer_puis_modifier ... ok
+test sur::tests::sommes_identiques ... ok
+test tests::le_c_et_le_rust_concordent ... error: unsupported operation: can't call foreign function `taxes_total_tva` on OS `linux`
+  --> ffi/src/lib.rs:64:14
+   = help: this means the program tried to do something Miri does not support; it does not indicate a bug in the program

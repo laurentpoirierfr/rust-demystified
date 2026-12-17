@@ -1,0 +1,22 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. publier
+-- cargo package --list
+   .cargo_vcs_info.json
+   Cargo.lock
+   Cargo.toml
+   Cargo.toml.orig
+   README.md
+   src/bin/caisse.rs
+   src/catalogue/mod.rs
+   src/catalogue/produit.rs
+   src/lib.rs
+   src/panier.rs
+   src/promotions.rs
+   src/tarifs.rs
+-- cargo package
+Packaging boutique-noyau v0.3.1
+Packaged 12 files, 6.7KiB (3.0KiB compressed)
+Verifying boutique-noyau v0.3.1
+Compiling boutique-noyau v0.3.1
+Finished `dev` profile [unoptimized + debuginfo] target(s)

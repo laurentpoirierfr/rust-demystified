@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. une référence qui survit
+-- rustc --edition 2024 refus/survit.rs
+error[E0597]: `commande.lignes` does not live long enough
+  --> refus/survit.rs:10:21
+   |
+ 9 |         let commande = Commande { lignes: vec!["Moulin".to_string()] };
+   |             -------- binding `commande` declared here
+10 |         premiere = &commande.lignes[0];
+   |                     ^^^^^^^^^^^^^^^ borrowed value does not live long enough
+11 |     } // la commande est libérée ici
+   |     - `commande.lignes` dropped here while still borrowed
+12 |     println!("première ligne : {premiere}");
+   |                                 -------- borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0597`.
+(code de sortie : 1)
+-- rustc --edition 2024 refus/retour_local.rs
+error[E0515]: cannot return reference to local variable `texte`
+ --> refus/retour_local.rs:4:5
+  |
+4 |     &texte
+  |     ^^^^^^ returns a reference to data owned by the current function
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0515`.
+(code de sortie : 1)
+

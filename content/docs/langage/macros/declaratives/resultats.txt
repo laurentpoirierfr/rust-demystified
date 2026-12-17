@@ -1,0 +1,42 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. les macros déclaratives
+-- cargo run --release --bin vitrine
+-- catalogue! : 3 produits
+   REF-1 Moulin    3490 centimes
+   REF-2 Filtre      20 centimes
+   REF-3 Théière   2450 centimes
+-- compte!(a b c d) = 4
+-- plus_port!(total * 2) = 510 : le total de l'appelant (10), pas celui de la macro
+-- rustc --edition 2024 refus/motif.rs
+error: unexpected end of macro invocation
+ --> refus/motif.rs:9:59
+  |
+2 | macro_rules! catalogue {
+  | ---------------------- when calling this macro
+...
+9 |     let produits = catalogue! { "REF-1" => "Moulin", 34.90 };
+  |                                                           ^ missing tokens in macro arguments
+  |
+note: while trying to match `,`
+ --> refus/motif.rs:3:61
+  |
+3 |     ( $( $reference:literal => $nom:literal, $euros:literal , $cents:literal );* ) => {
+  |                                                             ^
+
+error: aborting due to 1 previous error
+
+(code de sortie : 1)
+-- cargo test --test remises
+test arrondi_bas ... ok
+test aucun_article ... ok
+test cent ... ok
+test cinquante ... ok
+test dix_articles ... ok
+test grand_panier ... ok
+test neuf_articles ... ok
+test onze_articles ... ok
+test quarante_neuf ... ok
+test un_article ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+

@@ -1,0 +1,43 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. dyn ou générique
+-- cargo run --release --bin appels
+-- 10000000 cartes
+   générique : Vec<Carte>                   total  825500000 ·   16.0 ms
+   dyn : Vec<Box<dyn MoyenDePaiement>>      total  825500000 ·   45.5 ms
+   énumération : Vec<Moyen>                 total  825500000 ·   21.5 ms
+-- 10000000 moyens mélangés : carte, virement, bon
+   dyn : Vec<Box<dyn MoyenDePaiement>>      total  441833372 ·   55.9 ms
+   énumération : Vec<Moyen>                 total  441833372 ·   21.3 ms
+-- cargo run --release --bin appels
+-- 10000000 cartes
+   générique : Vec<Carte>                   total  825500000 ·   19.0 ms
+   dyn : Vec<Box<dyn MoyenDePaiement>>      total  825500000 ·   43.6 ms
+   énumération : Vec<Moyen>                 total  825500000 ·   20.4 ms
+-- 10000000 moyens mélangés : carte, virement, bon
+   dyn : Vec<Box<dyn MoyenDePaiement>>      total  441833372 ·   53.3 ms
+   énumération : Vec<Moyen>                 total  441833372 ·   19.2 ms
+-- rustc --edition 2024 refus/non_dyn.rs
+error[E0038]: the trait `MoyenDePaiement` is not dyn compatible
+  --> refus/non_dyn.rs:20:29
+   |
+20 |     let moyens: Vec<Box<dyn MoyenDePaiement>> = vec![Box::new(Carte)];
+   |                             ^^^^^^^^^^^^^^^ `MoyenDePaiement` is not dyn compatible
+   |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+  --> refus/non_dyn.rs:5:28
+   |
+ 3 | trait MoyenDePaiement {
+   |       --------------- this trait is not dyn compatible...
+ 4 |     fn nom(&self) -> String;
+ 5 |     fn dupliquer(&self) -> Self;
+   |                            ^^^^ ...because method `dupliquer` references the `Self` type in its return type
+   = help: consider moving `dupliquer` to another trait
+   = help: only type `Carte` implements `MoyenDePaiement`; consider using it directly instead.
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0038`.
+(code de sortie : 1)
+

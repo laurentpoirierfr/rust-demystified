@@ -1,0 +1,24 @@
+# Chapitre II.15 : modules et crates.
+[package]
+name = "boutique-noyau"
+version = "0.3.1"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+description = "Le noyau de la boutique du livre Rust démystifié : catalogue, panier, remises."
+repository = "https://github.com/laurentpoirierfr/rust-demystified"
+readme = "README.md"
+keywords = ["exemple", "boutique", "livre"]
+categories = ["development-tools"]
+publish = false
+exclude = ["refus/", "externe/"]
+
+[lib]
+name = "noyau"
+
+[features]
+default = []
+# Les promotions saisonnières : du code compilé seulement si on le demande.
+promotions = []
+
+[dependencies]

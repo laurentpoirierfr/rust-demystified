@@ -1,0 +1,36 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. fonctions et types génériques
+-- cargo run --release --bin depot
+-- 3 produits, 2 clients
+   produit #1 : Moulin
+   client #1 : Alice
+   produit #9 introuvable
+   client #9 introuvable
+-- produits à plus de 10 € : ["Moulin", "Théière"]
+-- clients à Lyon : ["Alice"]
+-- inventaire des clients :
+   Client { id: 1, nom: "Alice", ville: "Lyon" }
+   Client { id: 2, nom: "Bruno", ville: "Lille" }
+-- plus_grand(3490, 2450) = 3490
+-- plus_grand("Moulin", "Filtre") = Moulin
+-- taille : Id<Produit> 4 octets, u32 4 octets
+-- rustc --edition 2024 refus/sans_contrainte.rs
+error[E0369]: binary operation `>=` cannot be applied to type `T`
+ --> refus/sans_contrainte.rs:3:10
+  |
+3 |     if a >= b { a } else { b }
+  |        - ^^ - T
+  |        |
+  |        T
+  |
+help: consider restricting type parameter `T` with trait `PartialOrd`
+  |
+2 | fn plus_grand<T: std::cmp::PartialOrd>(a: T, b: T) -> T {
+  |                ++++++++++++++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0369`.
+(code de sortie : 1)
+
