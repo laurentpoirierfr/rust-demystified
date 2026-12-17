@@ -12,6 +12,9 @@ De Rust 1.0 à Rust 1.100 : la stabilité sans stagnation, les éditions 2015, 2
   compilé par Rust 1.0 et par Rust 1.100, les lints qui durcissent, le train
   de six semaines mesuré, les portes de nightly, `?` refusé par 1.12 et
   accepté par 1.13, la naissance des éditions.
+- **IV.2** [L'édition 2018](edition-2018/) : une crate de 2015 migrée par
+  `cargo fix --edition`, les chemins `crate::`, les durées de vie non
+  lexicales avec Rust 1.30 et 1.31, `async` et `await` avec Rust 1.38 et 1.39.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -1,0 +1,124 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. les durées de vie non lexicales
+-- rustc +1.30.0 --edition 2015 temoins/emprunt.rs
+error[E0499]: cannot borrow `stock` as mutable more than once at a time
+  --> temoins/emprunt.rs:12:5
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- first mutable borrow occurs here
+...
+12 |     stock.insert("FIL-0007", 500);
+   |     ^^^^^ second mutable borrow occurs here
+...
+24 | }
+   | - first borrow ends here
+
+error[E0502]: cannot borrow `stock` as immutable because it is also borrowed as mutable
+  --> temoins/emprunt.rs:13:31
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- mutable borrow occurs here
+...
+13 |     println!("{} références", stock.len());
+   |                               ^^^^^ immutable borrow occurs here
+...
+24 | }
+   | - mutable borrow ends here
+
+error[E0502]: cannot borrow `stock` as immutable because it is also borrowed as mutable
+  --> temoins/emprunt.rs:16:26
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- mutable borrow occurs here
+...
+16 |     let quantite = match stock.get("THE-0001") {
+   |                          ^^^^^ immutable borrow occurs here
+...
+24 | }
+   | - mutable borrow ends here
+
+error[E0499]: cannot borrow `stock` as mutable more than once at a time
+  --> temoins/emprunt.rs:19:13
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- first mutable borrow occurs here
+...
+19 |             stock.insert("THE-0001", 0);
+   |             ^^^^^ second mutable borrow occurs here
+...
+24 | }
+   | - first borrow ends here
+
+error: aborting due to 4 previous errors
+
+Some errors occurred: E0499, E0502.
+For more information about an error, try `rustc --explain E0499`.
+(code de sortie : 1)
+-- rustc +1.30.0 --edition 2018 temoins/emprunt.rs
+error: Edition 2018 is unstable and only available for nightly builds of rustc.
+
+(code de sortie : 1)
+-- rustc +1.31.0 --edition 2015 temoins/emprunt.rs
+error[E0499]: cannot borrow `stock` as mutable more than once at a time
+  --> temoins/emprunt.rs:12:5
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- first mutable borrow occurs here
+...
+12 |     stock.insert("FIL-0007", 500);
+   |     ^^^^^ second mutable borrow occurs here
+...
+24 | }
+   | - first borrow ends here
+
+error[E0502]: cannot borrow `stock` as immutable because it is also borrowed as mutable
+  --> temoins/emprunt.rs:13:31
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- mutable borrow occurs here
+...
+13 |     println!("{} références", stock.len());
+   |                               ^^^^^ immutable borrow occurs here
+...
+24 | }
+   | - mutable borrow ends here
+
+error[E0502]: cannot borrow `stock` as immutable because it is also borrowed as mutable
+  --> temoins/emprunt.rs:16:26
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- mutable borrow occurs here
+...
+16 |     let quantite = match stock.get("THE-0001") {
+   |                          ^^^^^ immutable borrow occurs here
+...
+24 | }
+   | - mutable borrow ends here
+
+error[E0499]: cannot borrow `stock` as mutable more than once at a time
+  --> temoins/emprunt.rs:19:13
+   |
+9  |     let moulins = stock.get_mut("CAF-0042").unwrap();
+   |                   ----- first mutable borrow occurs here
+...
+19 |             stock.insert("THE-0001", 0);
+   |             ^^^^^ second mutable borrow occurs here
+...
+24 | }
+   | - first borrow ends here
+
+error: aborting due to 4 previous errors
+
+Some errors occurred: E0499, E0502.
+For more information about an error, try `rustc --explain E0499`.
+(code de sortie : 1)
+-- rustc +1.31.0 --edition 2018 temoins/emprunt.rs
+-- ./prog
+2 références
+thé : 0
+-- rustc +stable --edition 2015 temoins/emprunt.rs
+-- ./prog
+2 références
+thé : 0
+

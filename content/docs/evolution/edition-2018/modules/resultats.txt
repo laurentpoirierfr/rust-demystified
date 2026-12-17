@@ -1,0 +1,116 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. les chemins et la migration
+-- rustc +stable --edition 2015 temoins/chemins.rs
+-- ./prog
+Moulin à café
+-- rustc +stable --edition 2018 temoins/chemins.rs
+error[E0432]: unresolved import `catalogue`
+  --> temoins/chemins.rs:10:9
+   |
+10 |     use catalogue::Produit;
+   |         ^^^^^^^^^
+   |
+   = note: `use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>
+help: a similar path exists
+   |
+10 |     use crate::catalogue::Produit;
+   |         +++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0432`.
+(code de sortie : 1)
+-- cargo run (édition 2015)
+warning: anonymous parameters are deprecated and will be removed in the next edition
+  --> src/main.rs:20:25
+   |
+20 |     fn appliquer(&self, u32) -> u32;
+   |                         ^^^ help: try naming the parameter or explicitly ignoring it: `_: u32`
+   |
+   = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2018!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2018/trait-fn-parameters.html>
+   = note: `#[warn(anonymous_parameters)]` (part of `#[warn(rust_2018_compatibility)]`) on by default
+
+warning: use of deprecated macro `try`: use the `?` operator instead
+  --> src/main.rs:32:17
+   |
+32 |     let async = try!(saisie.parse::<u32>());
+   |                 ^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: trait objects without an explicit `dyn` are deprecated
+  --> src/main.rs:38:21
+   |
+38 |     let remise: Box<Remise> = Box::new(Soldes);
+   |                     ^^^^^^
+   |
+   = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+   = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+   |
+38 |     let remise: Box<dyn Remise> = Box::new(Soldes);
+   |                     +++
+
+Moulin à café : 3490 → 2792
+Ok(3)
+-- cargo fix --edition
+--- avant
++++ après
+@@ -9,7 +9,7 @@
+ }
+ 
+ mod stock {
+-    use catalogue::Produit;
++    use crate::catalogue::Produit;
+ 
+     pub fn premier() -> Produit {
+         Produit { nom: "Moulin à café", prix: 3490 }
+@@ -17,7 +17,7 @@
+ }
+ 
+ trait Remise {
+-    fn appliquer(&self, u32) -> u32;
++    fn appliquer(&self, _: u32) -> u32;
+ }
+ 
+ struct Soldes;
+@@ -29,8 +29,8 @@
+ }
+ 
+ fn quantite(saisie: &str) -> Result<u32, ParseIntError> {
+-    let async = try!(saisie.parse::<u32>());
+-    Ok(async)
++    let r#async = r#try!(saisie.parse::<u32>());
++    Ok(r#async)
+ }
+ 
+ fn main() {
+-- cargo run (édition 2018)
+warning: use of deprecated macro `r#try`: use the `?` operator instead
+  --> src/main.rs:32:19
+   |
+32 |     let r#async = r#try!(saisie.parse::<u32>());
+   |                   ^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: trait objects without an explicit `dyn` are deprecated
+  --> src/main.rs:38:21
+   |
+38 |     let remise: Box<Remise> = Box::new(Soldes);
+   |                     ^^^^^^
+   |
+   = warning: this is accepted in the current edition (Rust 2018) but is a hard error in Rust 2021!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+   = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+   |
+38 |     let remise: Box<dyn Remise> = Box::new(Soldes);
+   |                     +++
+
+Moulin à café : 3490 → 2792
+Ok(3)
+

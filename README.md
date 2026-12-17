@@ -82,6 +82,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | III.8 | `content/docs/bibliotheque/tests/unitaires/demo.sh` | tests en table et doctests, propriétés proptest (échecs de la version naïve en debug et en release), PostgreSQL 18 par testcontainers, banc criterion (un `resultats.txt` par page) | Rust, Docker ou Podman |
 | III.9 | `content/docs/bibliotheque/horizon/outils/demo.sh` | outil clap et identifiants uuid, regex comparée au moteur de Python, sqlx sur un PostgreSQL 18 jetable, rand et rayon (un `resultats.txt` par page) | Rust, python3, Podman ou Docker |
 | IV.1 | `content/docs/evolution/stabilite/promesse/demo.sh` | programmes témoins compilés par Rust 1.0.0, 1.12.0, 1.13.0, stable et nightly, et calendrier des versions (un `resultats.txt` par page) | rustup |
+| IV.2 | `content/docs/evolution/edition-2018/modules/demo.sh` | programmes témoins compilés par Rust 1.30, 1.31, 1.38, 1.39 et stable en éditions 2015 et 2018, migration par `cargo fix --edition` (un `resultats.txt` par page) | rustup |
 
 ## Licence
 

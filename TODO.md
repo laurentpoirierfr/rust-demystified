@@ -58,7 +58,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie IV — L'évolution de Rust
 
-- [ ] **IV.2 L'édition 2018**
 - [ ] **IV.3 L'édition 2021**
 - [ ] **IV.4 L'édition 2024**
 - [ ] **IV.5 De Rust 1.86 à Rust 1.100**
@@ -333,4 +332,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] IV.1.1 La promesse de stabilité : même programme avec 1.0.0 et 1.100.1, `overflowing_literals`
   - [x] IV.1.2 Le train de six semaines : 42,1 jours par version, E0554 sur stable, nightly
   - [x] IV.1.3 L'opérateur ? : 1.12 contre 1.13, `try!`, `r#try`, les éditions
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.2 L'édition 2018** (`content/docs/evolution/edition-2018/`)
+  - [x] Fil rouge : la crate de 2015 de la boutique passe en 2018
+  - [x] IV.2.1 Les chemins et la migration : E0432, `cargo fix --edition`, `r#async`
+  - [x] IV.2.2 Les durées de vie non lexicales : 4 erreurs avec Rust 1.31 en 2015, aucune en 2018
+  - [x] IV.2.3 async et await : E0658 avec 1.38, accepté par 1.39, E0670 en 2015
   - [x] Relecture, puis fusion dans `develop`
