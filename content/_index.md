@@ -66,7 +66,7 @@ devient un lien quand il est publié.
 - **III.6** [HTTP](docs/bibliotheque/http/) : un client avec reqwest, un serveur avec axum.
 - **III.7** [Journalisation et traces](docs/bibliotheque/traces/) : tracing, ses spans et ses abonnés.
 - **III.8** [Les tests](docs/bibliotheque/tests/) : tests unitaires, d'intégration et de documentation, proptest, criterion, testcontainers.
-- **III.9** Tour d'horizon : uuid, rand, regex, clap, sqlx, rayon.
+- **III.9** [Tour d'horizon](docs/bibliotheque/horizon/) : uuid, rand, regex, clap, sqlx, rayon.
 
 ### Partie IV — L'évolution de Rust
 

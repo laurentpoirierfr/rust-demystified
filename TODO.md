@@ -55,7 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.9 Tour d'horizon** : uuid, rand, regex, clap, sqlx, rayon
 
 ### Partie IV — L'évolution de Rust
 
@@ -323,4 +322,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.8.1 Tests unitaires et doctests : tables de cas, seuils des deux côtés
   - [x] III.8.2 Des propriétés plutôt que des exemples : oracle, réduction, valeurs extrêmes, debug contre release
   - [x] III.8.3 Une vraie base, et un banc d'essai : testcontainers et PostgreSQL 18, criterion
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.9 Tour d'horizon** (`content/docs/bibliotheque/horizon/`)
+  - [x] Fil rouge : l'outillage de la boutique
+  - [x] III.9.1 clap, uuid et regex : ligne de commande typée, v7 triable, ReDoS évité
+  - [x] III.9.2 sqlx et PostgreSQL : lignes typées, paramètres liés, transaction et `for update`
+  - [x] III.9.3 rand et rayon : graine fixe, `par_iter` mesuré, et quand il ne paie pas
   - [x] Relecture, puis fusion dans `develop`
