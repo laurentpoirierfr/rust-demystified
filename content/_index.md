@@ -34,7 +34,7 @@ devient un lien quand il est publié.
 - **I.3** [Go et Rust](docs/decouvrir/go-et-rust/) : ramasse-miettes ou possession, la même mesure dans les deux langages, et comment choisir.
 - **I.4** [Installation](docs/decouvrir/installation/) : rustup, les chaînes d'outils, rust-analyzer et l'éditeur.
 - **I.5** [Premier programme](docs/decouvrir/premier-programme/) : un paquet, un programme, un test et une dépendance, de bout en bout.
-- **I.6** Cargo et ses outils : construire, tester, documenter, clippy, rustfmt, les espaces de travail.
+- **I.6** [Cargo et ses outils](docs/decouvrir/outils-cargo/) : construire, tester, documenter, clippy, rustfmt, les espaces de travail.
 
 ### Partie II — Le langage
 

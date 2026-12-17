@@ -1,0 +1,49 @@
+== cargo 1.100.1 (3acc79c0c 2026-11-05), 16 fils, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 7. une fonctionnalité optionnelle : json
+-- cargo run -q --release -p rapport -- 1000 --json
+rapport a été compilé sans la fonctionnalité « json »
+(code de sortie : 2)
+-- cargo run -q --release -p rapport --features json -- 1000 --json
+{"commandes":1000,"par_categorie":{"accessoire":"5953.60","café":"14146.80","matériel":"45351.80","thé":"9626.30"},"total":"75078.50"}
+
+== 8. cargo tree, sans puis avec json
+-- cargo tree -p rapport
+rapport v0.1.0 (~/projets/outils-cargo/rapport)
+└── noyau v0.1.0 (~/projets/outils-cargo/noyau)
+    └── rust_decimal v1.43.0
+        ├── arrayvec v0.7.9
+        ├── num-traits v0.2.19
+        │   [build-dependencies]
+        │   └── autocfg v1.5.2
+        └── serde v1.0.230
+            └── serde_core v1.0.230
+-- cargo tree -p rapport --features json
+rapport v0.1.0 (~/projets/outils-cargo/rapport)
+└── noyau v0.1.0 (~/projets/outils-cargo/noyau)
+    ├── rust_decimal v1.43.0
+    │   ├── arrayvec v0.7.9
+    │   ├── num-traits v0.2.19
+    │   │   [build-dependencies]
+    │   │   └── autocfg v1.5.2
+    │   └── serde v1.0.230
+    │       └── serde_core v1.0.230
+    └── serde_json v1.0.157
+        ├── itoa v1.0.19
+        ├── memchr v2.8.4
+        ├── serde_core v1.0.230
+        └── zmij v1.0.23
+
+== 9. l'espace de travail
+-- à la racine : Cargo.lock Cargo.toml noyau rapport target 
+-- dans noyau/ et rapport/ : Cargo.toml src 
+-- Cargo.lock : 54 paquets verrouillés, un seul fichier pour les deux paquets
+-- cargo test --workspace
+     Running unittests src/lib.rs (target/debug/build/noyau/…/out/noyau-…)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/debug/build/rapport/…/out/rapport-…)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests noyau
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+-- cargo build -p noyau
+   compilés : arrayvec v0.7.9 autocfg v1.5.2 noyau v0.1.0 num-traits v0.2.19 rust_decimal v1.43.0 serde v1.0.230 serde_core v1.0.230

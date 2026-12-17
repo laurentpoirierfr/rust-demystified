@@ -1,0 +1,28 @@
+# Chapitre I.6 : un espace de travail de deux paquets, la bibliothèque noyau
+# et le programme rapport. Il a son propre Cargo.lock et son propre target/ :
+# il est exclu de l'espace de travail des exemples (voir ../Cargo.toml).
+[workspace]
+resolver = "3"
+members = ["noyau", "rapport"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+# Une version, déclarée une fois pour tous les paquets de l'espace.
+[workspace.dependencies]
+rust_decimal = "1.43.0"
+serde_json = "1.0"
+noyau = { path = "noyau" }
+
+# Un profil de plus : release, avec optimisation sur tout le programme (LTO),
+# une seule unité de génération de code, sans symboles, et l'arrêt sur panique.
+[profile.distribution]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,108 @@
+== cargo 1.100.1 (3acc79c0c 2026-11-05), 16 fils, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 4. le brouillon : cargo fmt --check
+(il compile)
+Diff in ~/projets/outils-cargo/noyau/src/lib.rs:169:
+ 
+ /// Le montant de la plus grosse ligne d'une commande (voir aussi [`Rapport::totale`]).
+ pub fn plus_grosse_ligne(commande: &Vec<Ligne>) -> Option<Decimal> {
+-    if commande.len() == 0 { return None; }
++    if commande.len() == 0 {
++        return None;
++    }
+     let mut max = commande[0].montant().clone();
+     for i in 1..commande.len() {
+-        if commande[i].montant() > max { max = commande[i].montant(); }
++        if commande[i].montant() > max {
++            max = commande[i].montant();
++        }
+     }
+     return Some(max);
+ }
+(code de sortie : 1)
+
+== 5. cargo clippy
+warning: unneeded `return` statement
+   --> noyau/src/lib.rs:177:5
+    |
+177 |     return Some(max);
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_return
+    = note: `#[warn(clippy::needless_return)]` on by default
+help: remove `return`
+    |
+177 -     return Some(max);
+177 +     Some(max)
+    |
+
+warning: writing `&Vec` instead of `&[_]` involves a new object where a slice will do
+   --> noyau/src/lib.rs:171:36
+    |
+171 | pub fn plus_grosse_ligne(commande: &Vec<Ligne>) -> Option<Decimal> {
+    |                                    ^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#ptr_arg
+    = note: `#[warn(clippy::ptr_arg)]` on by default
+help: change this to
+    |
+171 - pub fn plus_grosse_ligne(commande: &Vec<Ligne>) -> Option<Decimal> {
+171 + pub fn plus_grosse_ligne(commande: &[Ligne]) -> Option<Decimal> {
+    |
+
+warning: length comparison to zero
+   --> noyau/src/lib.rs:172:8
+    |
+172 |     if commande.len() == 0 { return None; }
+    |        ^^^^^^^^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `commande.is_empty()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
+    = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: using `clone` on type `Decimal` which implements the `Copy` trait
+   --> noyau/src/lib.rs:173:19
+    |
+173 |     let mut max = commande[0].montant().clone();
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try removing the `clone` call: `commande[0].montant()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#clone_on_copy
+    = note: `#[warn(clippy::clone_on_copy)]` on by default
+
+warning: the loop variable `i` is only used to index `commande`
+   --> noyau/src/lib.rs:174:14
+    |
+174 |     for i in 1..commande.len() {
+    |              ^^^^^^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> noyau/src/lib.rs:175:48
+    |
+175 |         if commande[i].montant() > max { max = commande[i].montant(); }
+    |                                                ^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+    = note: `#[warn(clippy::needless_range_loop)]` on by default
+help: consider using an iterator
+    |
+174 -     for i in 1..commande.len() {
+174 +     for <item> in commande.iter().skip(1) {
+    |
+
+
+== 6. cargo doc, puis le brouillon corrigé
+warning: unresolved link to `Rapport::totale`
+   --> noyau/src/lib.rs:170:69
+    |
+170 | /// Le montant de la plus grosse ligne d'une commande (voir aussi [`Rapport::totale`]).
+    |                                                                     ^^^^^^^^^^^^^^^ the struct `Rapport` has no field or associated item named `totale`
+    |
+    = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+
+warning: `noyau` (lib doc) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+   Generated ~/projets/outils-cargo/target/doc/noyau/index.html and 1 other file
+-- corrigé : cargo fmt --check, cargo clippy -- -D warnings, cargo doc, cargo test --doc
+   fmt : rien à reformater
+   clippy : aucun avertissement
+   doc : aucun avertissement
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

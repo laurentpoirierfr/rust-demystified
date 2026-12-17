@@ -54,6 +54,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | I.3.2 | `content/docs/decouvrir/go-et-rust/mesure/demo.sh` | les mêmes programmes en Go et en Rust : compilation, taille, durée, mémoire, latence | Go, Rust |
 | I.4 | `content/docs/decouvrir/installation/rustup/demo.sh` | installer Rust dans un conteneur Debian, fixer la chaîne d'un projet, un binaire statique musl (écrit un `resultats.txt` par page) | Docker ou Podman, réseau |
 | I.5 | `content/docs/decouvrir/premier-programme/programme/demo.sh` | de `cargo new` à `cargo add` : le total faux en `f64`, le test qui échoue, la correction par `rust_decimal` (un `resultats.txt` par page) | Rust, réseau |
+| I.6 | `content/docs/decouvrir/outils-cargo/construire/demo.sh` | profils dev, release et distribution mesurés, fmt, clippy et doc sur un brouillon, fonctionnalité `json`, espace de travail (un `resultats.txt` par page) | Rust, réseau |
 
 ## Licence
 

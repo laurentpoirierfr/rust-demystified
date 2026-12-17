@@ -50,9 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.6 Cargo et ses outils** : build, run, test, doc, clippy, rustfmt,
-  profils, fonctionnalités (*features*), espaces de travail
-
 ### Partie II — Le langage
 
 - [ ] **II.1 Variables, mutabilité et types** : le prix d'un produit,
@@ -208,4 +205,14 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
     échoue
   - [x] I.5.3 Une dépendance : `cargo add rust_decimal`, `Cargo.lock`,
     `cargo tree`, le bug corrigé
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.6 Cargo et ses outils** (`content/docs/decouvrir/outils-cargo/`,
+  `exemples/outils-cargo/`)
+  - [x] Fil rouge : `noyau` et `rapport`, un espace de travail, le chiffre
+    d'affaires de 2 000 000 commandes
+  - [x] I.6.1 Construire : check, dev, release, profil distribution mesurés,
+    recompilation incrémentale
+  - [x] I.6.2 La qualité du code : fmt, clippy, doc sur un brouillon
+  - [x] I.6.3 Fonctionnalités et espaces de travail : `json`, `cargo tree`,
+    `-p` et `--workspace`
   - [x] Relecture, puis fusion dans `develop`

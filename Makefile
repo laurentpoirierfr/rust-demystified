@@ -47,6 +47,13 @@ exemples: ## Formate, analyse et teste les exemples Rust (Cargo) et Go (go.work)
 		cd exemples && cargo fmt --all --check && \
 		cargo clippy --workspace --all-targets -- -D warnings && \
 		cargo test --workspace; fi
+	@# Espaces de travail à part (exclus de exemples/Cargo.toml), toutes fonctionnalités actives
+	@for w in exemples/outils-cargo; do \
+		echo "== $$w"; \
+		(cd $$w && cargo fmt --all --check && \
+		cargo clippy --workspace --all-targets --all-features -- -D warnings && \
+		cargo test --workspace --all-features) || exit 1; \
+	done
 	@for m in $$(go work edit -json 2>/dev/null | python3 -c 'import json,sys; print(" ".join(u["DiskPath"] for u in json.load(sys.stdin).get("Use") or []))'); do \
 		echo "== $$m"; \
 		test -z "$$(gofmt -l $$m)" || { gofmt -l $$m; exit 1; }; \
