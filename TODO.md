@@ -61,8 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.1 Rust idiomatique** (nouveau type, constructeur, état dans le type,
-  anti-motifs, grille de relecture)
 - [ ] **V.2 Concurrence en pratique** (rayon, crossbeam, Tokio, sémaphore)
 - [ ] **V.3 Une API web complète** (axum, OpenAPI, validation, erreurs)
 - [ ] **V.4 Accès aux données** (sqlx, migrations, testcontainers)
@@ -353,4 +351,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] IV.5.1 Quinze versions mesurées : 183 fonctionnalités de bibliothèque, 15 du langage sondées
   - [x] IV.5.2 Le langage : remontée de trait (1.86), gardes `if let` (1.95), type `!` (1.100)
   - [x] IV.5.3 La bibliothèque : absente, instable, stable ; `DropGuard`, API des allocateurs
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.1 Rust idiomatique** (`content/docs/approfondissements/idiomatique/`)
+  - [x] Fil rouge : les règles de la commande dans les types
+  - [x] V.1.1 Des nouveaux types : coût nul, `prix + quantite` refusé, `TryFrom`, conversions
+  - [x] V.1.2 L'état dans le type : `Commande<Panier>` sans `expedier`, constructeur de livraison
+  - [x] V.1.3 La relecture : 832 lints, 9 anti-motifs dont 7 corrigés par `clippy --fix`, grille de relecture
   - [x] Relecture, puis fusion dans `develop`

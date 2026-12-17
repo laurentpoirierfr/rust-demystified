@@ -52,5 +52,6 @@ séparément.
   - **IV.4** [L'édition 2024](evolution/edition-2024/)
   - **IV.5** [De Rust 1.86 à Rust 1.100](evolution/versions/)
 - **[Partie V — Approfondissements](approfondissements/)**
+  - **V.1** [Rust idiomatique](approfondissements/idiomatique/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

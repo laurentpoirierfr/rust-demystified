@@ -1,0 +1,28 @@
+# Chapitre V.1 : Rust idiomatique.
+[package]
+name = "idiomatique"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Seulement pour les démonstrations : des refus du compilateur, et du code
+# que clippy signale (cargo clippy --features demonstrations --example anti_motifs).
+demonstrations = []
+
+[[example]]
+name = "anti_motifs"
+path = "demonstrations/anti_motifs.rs"
+required-features = ["demonstrations"]
+
+[[example]]
+name = "quantite_prix"
+path = "demonstrations/quantite_prix.rs"
+required-features = ["demonstrations"]
+
+[[example]]
+name = "expedier_panier"
+path = "demonstrations/expedier_panier.rs"
+required-features = ["demonstrations"]
