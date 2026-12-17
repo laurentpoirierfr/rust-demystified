@@ -13,6 +13,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   `dev` et en `release`.
 - **II.2** [Expressions et contrôle de flux](expressions/) : blocs, `if` et
   `match` qui rendent une valeur, exhaustivité, `loop` et `break` valeur.
+- **II.3** [La possession](possession/) : un seul propriétaire, le
+  déplacement, `Copy` et `Clone` mesurés, `Drop` et les paniques.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

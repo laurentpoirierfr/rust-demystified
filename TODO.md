@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.3 La possession** : le panier transmis à la commande, puis utilisé
-  après le déplacement (erreur E0382) ; `Clone`, `Copy`, `Drop`
 - [ ] **II.4 Les emprunts** : deux fonctions lisent le panier, une le
   modifie ; E0499 et E0502 ; ce que le data race aurait donné en Go
 - [ ] **II.5 Les durées de vie** : une référence vers une ligne de commande
@@ -227,4 +225,11 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.2.1 Tout est expression : blocs, `if`, le point-virgule
   - [x] II.2.2 `match` : tuples, intervalles, gardes, exhaustivité
   - [x] II.2.3 Les boucles : `loop` et `break` valeur, étiquettes, `for`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.3 La possession** (`content/docs/langage/possession/`,
+  `exemples/possession/`)
+  - [x] Fil rouge : le panier devient une commande, la réservation de stock
+  - [x] II.3.1 Un seul propriétaire : pile et tas, déplacement, E0382
+  - [x] II.3.2 `Copy` et `Clone` : E0204, coût mesuré du clonage
+  - [x] II.3.3 `Drop` : ordre de libération, `drop()`, panique et `abort`
   - [x] Relecture, puis fusion dans `develop`

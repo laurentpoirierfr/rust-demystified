@@ -20,6 +20,7 @@ séparément.
 - **[Partie II — Le langage](langage/)**
   - **II.1** [Variables, mutabilité et types](langage/variables/)
   - **II.2** [Expressions et contrôle de flux](langage/expressions/)
+  - **II.3** [La possession](langage/possession/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

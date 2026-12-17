@@ -1,0 +1,30 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. Drop
+-- cargo run --release --bin reservation
+-- un bloc
+   + réserve 1 × Moulin
+   + réserve 10 × Filtre
+   … paiement en cours
+   - libère  10 × Filtre
+   - libère  1 × Moulin
+-- fin du bloc passée
+-- drop() explicite : le paiement a échoué
+   + réserve 2 × Tasse
+   - libère  2 × Tasse
+   (la suite ne garde pas la tasse)
+-- déplacée dans une fonction
+   + réserve 3 × Thé vert
+   + réserve 1 × Théière
+   commande 1042 : 2 réservations prises en charge
+   - libère  3 × Thé vert
+   - libère  1 × Théière
+-- retour dans main
+-- une panique
+   + réserve 5 × Café moulu
+
+thread 'main' (…) panicked at possession/src/bin/reservation.rs:38:9:
+service de paiement injoignable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+   - libère  5 × Café moulu
+   panique rattrapée : true

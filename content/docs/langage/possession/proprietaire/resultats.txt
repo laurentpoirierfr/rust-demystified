@@ -1,0 +1,71 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. un seul propriétaire : le déplacement
+-- cargo run --release --bin deplacement
+-- taille sur la pile : Panier 24 octets, String 24 octets
+   total du panier : 3050 centimes
+-- après Commande::depuis(1042, panier)
+   commande 1042 : 2 lignes
+   lignes au même endroit du tas : true
+-- let autre = nom; → autre = Moulin
+-- rustc --edition 2024 refus/apres_deplacement.rs
+error[E0382]: borrow of moved value: `panier`
+  --> refus/apres_deplacement.rs:18:42
+   |
+15 |     let panier = Panier { lignes: vec!["Moulin".to_string()] };
+   |         ------ move occurs because `panier` has type `Panier`, which does not implement the `Copy` trait
+16 |     let commande = valider(panier);
+   |                            ------ value moved here
+17 |     println!("{} lignes commandées", commande.lignes.len());
+18 |     println!("{} lignes dans le panier", panier.lignes.len());
+   |                                          ^^^^^^^^^^^^^ value borrowed here after move
+   |
+note: consider changing this parameter type in function `valider` to borrow instead if owning the value isn't necessary
+  --> refus/apres_deplacement.rs:10:20
+   |
+10 | fn valider(panier: Panier) -> Commande {
+   |    -------         ^^^^^^ this parameter takes ownership of the value
+   |    |
+   |    in this function
+note: if `Panier` implemented `Clone`, you could clone the value
+  --> refus/apres_deplacement.rs:2:1
+   |
+ 2 | struct Panier {
+   | ^^^^^^^^^^^^^ consider implementing `Clone` for this type
+...
+16 |     let commande = valider(panier);
+   |                            ------ you could clone this value
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
+(code de sortie : 1)
+-- rustc --edition 2024 refus/boucle.rs
+error[E0382]: use of moved value: `lignes`
+  --> refus/boucle.rs:10:17
+   |
+ 7 |     let lignes = vec!["Moulin".to_string(), "Filtre".to_string()];
+   |         ------ move occurs because `lignes` has type `Vec<String>`, which does not implement the `Copy` trait
+ 8 |     for entrepot in ["Lyon", "Lille"] {
+   |     --------------------------------- inside of this loop
+ 9 |         println!("{entrepot}");
+10 |         envoyer(lignes);
+   |                 ^^^^^^ value moved here, in previous iteration of loop
+   |
+note: consider changing this parameter type in function `envoyer` to borrow instead if owning the value isn't necessary
+  --> refus/boucle.rs:2:20
+   |
+ 2 | fn envoyer(lignes: Vec<String>) {
+   |    -------         ^^^^^^^^^^^ this parameter takes ownership of the value
+   |    |
+   |    in this function
+help: consider cloning the value if the performance cost is acceptable
+   |
+10 |         envoyer(lignes.clone());
+   |                       ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
+(code de sortie : 1)
+
