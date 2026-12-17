@@ -15,6 +15,10 @@ De Rust 1.0 à Rust 1.100 : la stabilité sans stagnation, les éditions 2015, 2
 - **IV.2** [L'édition 2018](edition-2018/) : une crate de 2015 migrée par
   `cargo fix --edition`, les chemins `crate::`, les durées de vie non
   lexicales avec Rust 1.30 et 1.31, `async` et `await` avec Rust 1.38 et 1.39.
+- **IV.3** [L'édition 2021](edition-2021/) : tableaux itérés par valeur,
+  closures qui capturent des champs, migration par `cargo fix`, la limite des
+  32 éléments levée par Rust 1.47, génériques constants avec 1.51, `let else`
+  et GAT avec 1.65.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

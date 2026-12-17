@@ -58,7 +58,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie IV — L'évolution de Rust
 
-- [ ] **IV.3 L'édition 2021**
 - [ ] **IV.4 L'édition 2024**
 - [ ] **IV.5 De Rust 1.86 à Rust 1.100**
 
@@ -338,4 +337,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] IV.2.1 Les chemins et la migration : E0432, `cargo fix --edition`, `r#async`
   - [x] IV.2.2 Les durées de vie non lexicales : 4 erreurs avec Rust 1.31 en 2015, aucune en 2018
   - [x] IV.2.3 async et await : E0658 avec 1.38, accepté par 1.39, E0670 en 2015
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.3 L'édition 2021** (`content/docs/evolution/edition-2021/`)
+  - [x] Fil rouge : la crate de 2018 passe en 2021, puis adopte les nouveautés
+  - [x] IV.3.1 L'édition 2021 : `Vec<&i32>` contre `Vec<i32>`, captures disjointes, `dyn` et `..=`
+  - [x] IV.3.2 Les génériques constants : 33 éléments refusés par 1.46, `Palette<const N>` avec 1.51
+  - [x] IV.3.3 let else et les types associés génériques : E0658 avec 1.64, acceptés par 1.65
   - [x] Relecture, puis fusion dans `develop`

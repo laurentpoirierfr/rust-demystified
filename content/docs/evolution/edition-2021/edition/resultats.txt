@@ -1,0 +1,121 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. l'édition 2021
+-- rustc +stable --edition 2018 temoins/tableau.rs
+warning: this method call resolves to `<&[T; N] as IntoIterator>::into_iter` (due to backwards compatibility), but will resolve to `<[T; N] as IntoIterator>::into_iter` in Rust 2021
+ --> temoins/tableau.rs:8:29
+  |
+8 |     let tous: Vec<_> = prix.into_iter().collect();
+  |                             ^^^^^^^^^
+  |
+  = warning: this changes meaning in Rust 2021
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/IntoIterator-for-arrays.html>
+  = note: `#[warn(array_into_iter)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: use `.iter()` instead of `.into_iter()` to avoid ambiguity
+  |
+8 -     let tous: Vec<_> = prix.into_iter().collect();
+8 +     let tous: Vec<_> = prix.iter().collect();
+  |
+help: or use `IntoIterator::into_iter(..)` instead of `.into_iter()` to explicitly iterate by value
+  |
+8 -     let tous: Vec<_> = prix.into_iter().collect();
+8 +     let tous: Vec<_> = IntoIterator::into_iter(prix).collect();
+  |
+
+warning: 1 warning emitted
+
+-- ./prog
+[3490, 200, 4900] : alloc::vec::Vec<&i32>
+-- rustc +stable --edition 2021 temoins/tableau.rs
+-- ./prog
+[3490, 200, 4900] : alloc::vec::Vec<i32>
+-- rustc +stable --edition 2018 temoins/capture.rs
+error[E0502]: cannot borrow `c.client` as immutable because it is also borrowed as mutable
+  --> temoins/capture.rs:10:15
+   |
+ 9 |     let mut ajouter = |prix| c.lignes.push(prix);
+   |                       ------ -------- first borrow occurs due to use of `c` in closure
+   |                       |
+   |                       mutable borrow occurs here
+10 |     let nom = &c.client;
+   |               ^^^^^^^^^ immutable borrow occurs here
+11 |     ajouter(4900);
+   |     ------- mutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.
+(code de sortie : 1)
+-- rustc +stable --edition 2021 temoins/capture.rs
+-- ./prog
+c-17 : [3490, 200, 4900]
+-- cargo run (édition 2018)
+warning: `...` range patterns are deprecated
+  --> src/main.rs:16:10
+   |
+16 |         0...9 => "détail",
+   |          ^^^ help: use `..=` for an inclusive range
+   |
+   = warning: this is accepted in the current edition (Rust 2018) but is a hard error in Rust 2021!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+   = note: `#[warn(ellipsis_inclusive_range_patterns)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+
+warning: trait objects without an explicit `dyn` are deprecated
+  --> src/main.rs:22:21
+   |
+22 |     let remise: Box<Remise> = Box::new(Soldes);
+   |                     ^^^^^^
+   |
+   = warning: this is accepted in the current edition (Rust 2018) but is a hard error in Rust 2021!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+   = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+   |
+22 |     let remise: Box<dyn Remise> = Box::new(Soldes);
+   |                     +++
+
+warning: this method call resolves to `<&[T; N] as IntoIterator>::into_iter` (due to backwards compatibility), but will resolve to `<[T; N] as IntoIterator>::into_iter` in Rust 2021
+  --> src/main.rs:24:34
+   |
+24 |     let remises: Vec<u32> = prix.into_iter().map(|p| remise.appliquer(*p)).collect();
+   |                                  ^^^^^^^^^
+   |
+   = warning: this changes meaning in Rust 2021
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/IntoIterator-for-arrays.html>
+   = note: `#[warn(array_into_iter)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: use `.iter()` instead of `.into_iter()` to avoid ambiguity
+   |
+24 -     let remises: Vec<u32> = prix.into_iter().map(|p| remise.appliquer(*p)).collect();
+24 +     let remises: Vec<u32> = prix.iter().map(|p| remise.appliquer(*p)).collect();
+   |
+help: or use `IntoIterator::into_iter(..)` instead of `.into_iter()` to explicitly iterate by value
+   |
+24 -     let remises: Vec<u32> = prix.into_iter().map(|p| remise.appliquer(*p)).collect();
+24 +     let remises: Vec<u32> = IntoIterator::into_iter(prix).map(|p| remise.appliquer(*p)).collect();
+   |
+
+[2792, 160, 3920] ; détail ; gros
+-- cargo fix --edition
+--- avant
++++ après
+@@ -13,14 +13,14 @@
+ 
+ fn tranche(quantite: u32) -> &'static str {
+     match quantite {
+-        0...9 => "détail",
++        0..=9 => "détail",
+         _ => "gros",
+     }
+ }
+ 
+ fn main() {
+-    let remise: Box<Remise> = Box::new(Soldes);
++    let remise: Box<dyn Remise> = Box::new(Soldes);
+     let prix = [3490, 200, 4900];
+-    let remises: Vec<u32> = prix.into_iter().map(|p| remise.appliquer(*p)).collect();
++    let remises: Vec<u32> = prix.iter().map(|p| remise.appliquer(*p)).collect();
+     println!("{:?} ; {} ; {}", remises, tranche(3), tranche(50));
+ }
+-- cargo run (édition 2021)
+[2792, 160, 3920] ; détail ; gros
+

@@ -48,6 +48,7 @@ séparément.
 - **[Partie IV — L'évolution de Rust](evolution/)**
   - **IV.1** [De Rust 1.0 à l'édition 2018](evolution/stabilite/)
   - **IV.2** [L'édition 2018](evolution/edition-2018/)
+  - **IV.3** [L'édition 2021](evolution/edition-2021/)
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**
