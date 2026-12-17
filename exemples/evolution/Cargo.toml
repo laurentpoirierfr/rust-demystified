@@ -1,0 +1,12 @@
+# Partie IV : l'évolution de Rust. Les programmes de temoins/ sont compilés
+# par plusieurs versions du compilateur, installées avec rustup.
+[package]
+name = "evolution"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+jiff = "0.2"

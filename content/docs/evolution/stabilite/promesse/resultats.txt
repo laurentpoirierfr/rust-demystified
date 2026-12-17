@@ -1,0 +1,35 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. la promesse de stabilité
+-- rustc 1.0.0 (a59de37e9 2015-05-13) (built 2015-05-14)
+-- rustc +1.0.0 temoins/stock.rs
+-- ./prog
+CAF-0042 : réservé, reste 0
+refusé : CAF-0042 : 0 disponibles
+refusé : référence THE-0001 inconnue
+-- rustc 1.100.1 (20ddd0171 2026-11-25)
+-- rustc +stable temoins/stock.rs
+-- ./prog
+CAF-0042 : réservé, reste 0
+refusé : CAF-0042 : 0 disponibles
+refusé : référence THE-0001 inconnue
+-- rustc +1.0.0 temoins/debord.rs
+temoins/debord.rs:3:17: 3:20 warning: literal out of range for u8, #[warn(overflowing_literals)] on by default
+temoins/debord.rs:3     let x: u8 = 256;
+                                    ^~~
+-- ./prog
+0
+-- rustc +stable temoins/debord.rs
+error: literal out of range for `u8`
+ --> temoins/debord.rs:3:17
+  |
+3 |     let x: u8 = 256;
+  |                 ^^^
+  |
+  = note: the literal `256` does not fit into the type `u8` whose range is `0..=255`
+  = note: `#[deny(overflowing_literals)]` on by default
+
+error: aborting due to 1 previous error
+
+(code de sortie : 1)
+

@@ -1,0 +1,79 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. la bibliothèque
+-- rustc +<version> --edition 2024 temoins/nouveautes.rs : ce qui manque
+   1.85.0   absents : assert_matches from_fn get_disjoint_mut push_mut std::mem::DropGuard toggle trim_prefix instables : extract_if
+   1.86.0   absents : assert_matches from_fn push_mut std::mem::DropGuard toggle trim_prefix instables : extract_if
+   1.87.0   absents : assert_matches from_fn push_mut std::mem::DropGuard toggle trim_prefix instables : -
+   1.88.0   absents : assert_matches from_fn push_mut std::mem::DropGuard toggle trim_prefix instables : -
+   1.94.0   absents : assert_matches toggle                              instables : drop_guard push_mut trim_prefix_suffix vec_from_fn
+   1.95.0   absents : toggle                                             instables : assert_matches drop_guard trim_prefix_suffix vec_from_fn
+   1.99.0   absents : -                                                  instables : bool_toggle drop_guard trim_prefix_suffix vec_from_fn
+   1.100.1  absents : -                                                  instables : -
+-- rustc +stable --edition 2024 temoins/nouveautes.rs
+-- ./prog
+1.86 get_disjoint_mut : 2 480
+1.87 extract_if : [3490, 200, 4900] restent, 2 retirées
+1.95 push_mut : [("Moulin", 2)]
+1.96 assert_matches! : vérifié
+1.100 Vec::from_fn : [0, 10, 20, 30, 40, 50, 60] ; toggle : true ; trim_prefix : CAF-0042
+1.100 traitement du panier
+1.100 DropGuard : panier-17 libéré
+-- rustc +1.99.0 --edition 2024 temoins/allocateur.rs
+error[E0658]: use of unstable library feature `allocator_api`
+ --> temoins/allocateur.rs:2:18
+  |
+2 | use std::alloc::{Allocator, Layout, System};
+  |                  ^^^^^^^^^
+  |
+  = note: see issue #32838 <https://github.com/rust-lang/rust/issues/32838> for more information
+
+error[E0658]: use of unstable library feature `allocator_api`
+ --> temoins/allocateur.rs:4:13
+  |
+4 |     let b = Box::new_in(3490u32, System);
+  |             ^^^^^^^^^^^
+  |
+  = note: see issue #32838 <https://github.com/rust-lang/rust/issues/32838> for more information
+
+error[E0658]: use of unstable library feature `allocator_api`
+ --> temoins/allocateur.rs:5:25
+  |
+5 |     let mut v: Vec<u32, System> = Vec::with_capacity_in(4, System);
+  |                    -----^^^^^^
+  |                    |
+  |                    help: consider wrapping the inner types in tuple: `(u32, System)`
+  |
+  = note: see issue #32838 <https://github.com/rust-lang/rust/issues/32838> for more information
+
+error[E0658]: use of unstable library feature `allocator_api`
+ --> temoins/allocateur.rs:5:35
+  |
+5 |     let mut v: Vec<u32, System> = Vec::with_capacity_in(4, System);
+  |                                   ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #32838 <https://github.com/rust-lang/rust/issues/32838> for more information
+
+error[E0658]: use of unstable library feature `allocator_api`
+ --> temoins/allocateur.rs:7:20
+  |
+7 |     let p = System.allocate(Layout::new::<u64>()).unwrap();
+  |                    ^^^^^^^^
+  |
+  = note: see issue #32838 <https://github.com/rust-lang/rust/issues/32838> for more information
+
+error[E0658]: use of unstable library feature `allocator_api`
+ --> temoins/allocateur.rs:9:21
+  |
+9 |     unsafe { System.deallocate(p.cast(), Layout::new::<u64>()) };
+  |                     ^^^^^^^^^^
+  |
+  = note: see issue #32838 <https://github.com/rust-lang/rust/issues/32838> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +stable --edition 2024 temoins/allocateur.rs
+-- ./prog
+[3490] 8

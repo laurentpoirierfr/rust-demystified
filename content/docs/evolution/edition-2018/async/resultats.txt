@@ -1,0 +1,91 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. async et await
+-- rustc +1.38.0 --edition 2018 temoins/attendre.rs
+error[E0658]: async fn is unstable
+  --> temoins/attendre.rs:23:1
+   |
+23 | / async fn prix(reference: &str) -> u32 {
+24 | |     if reference == "CAF-0042" { 3490 } else { 200 }
+25 | | }
+   | |_^
+   |
+   = note: for more information, see https://github.com/rust-lang/rust/issues/50547
+
+error[E0658]: async fn is unstable
+  --> temoins/attendre.rs:27:1
+   |
+27 | / async fn total() -> u32 {
+28 | |     prix("CAF-0042").await + prix("FIL-0007").await
+29 | | }
+   | |_^
+   |
+   = note: for more information, see https://github.com/rust-lang/rust/issues/50547
+
+error[E0658]: async/await is unstable
+  --> temoins/attendre.rs:28:5
+   |
+28 |     prix("CAF-0042").await + prix("FIL-0007").await
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: for more information, see https://github.com/rust-lang/rust/issues/50547
+
+error[E0658]: async/await is unstable
+  --> temoins/attendre.rs:28:30
+   |
+28 |     prix("CAF-0042").await + prix("FIL-0007").await
+   |                              ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: for more information, see https://github.com/rust-lang/rust/issues/50547
+
+error: aborting due to 4 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.39.0 --edition 2018 temoins/attendre.rs
+-- ./prog
+total : 3690
+-- rustc +stable --edition 2015 temoins/attendre.rs
+error[E0670]: `async fn` is not permitted in Rust 2015
+  --> temoins/attendre.rs:23:1
+   |
+23 | async fn prix(reference: &str) -> u32 {
+   | ^^^^^ to use `async fn`, switch to Rust 2018 or later
+   |
+   = help: pass `--edition 2024` to `rustc`
+   = note: for more on editions, read https://doc.rust-lang.org/edition-guide
+
+error[E0670]: `async fn` is not permitted in Rust 2015
+  --> temoins/attendre.rs:27:1
+   |
+27 | async fn total() -> u32 {
+   | ^^^^^ to use `async fn`, switch to Rust 2018 or later
+   |
+   = help: pass `--edition 2024` to `rustc`
+   = note: for more on editions, read https://doc.rust-lang.org/edition-guide
+
+error[E0609]: no field `await` on type `impl Future<Output = u32>`
+  --> temoins/attendre.rs:28:22
+   |
+28 |     prix("CAF-0042").await + prix("FIL-0007").await
+   |                      ^^^^^ unknown field
+   |
+   = note: to `.await` a `Future`, switch to Rust 2018 or later
+   = help: pass `--edition 2024` to `rustc`
+   = note: for more on editions, read https://doc.rust-lang.org/edition-guide
+
+error[E0609]: no field `await` on type `impl Future<Output = u32>`
+  --> temoins/attendre.rs:28:47
+   |
+28 |     prix("CAF-0042").await + prix("FIL-0007").await
+   |                                               ^^^^^ unknown field
+   |
+   = note: to `.await` a `Future`, switch to Rust 2018 or later
+   = help: pass `--edition 2024` to `rustc`
+   = note: for more on editions, read https://doc.rust-lang.org/edition-guide
+
+error: aborting due to 4 previous errors
+
+Some errors have detailed explanations: E0609, E0670.
+For more information about an error, try `rustc --explain E0609`.
+(code de sortie : 1)

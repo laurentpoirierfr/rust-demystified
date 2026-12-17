@@ -46,6 +46,11 @@ séparément.
   - **III.8** [Les tests](bibliotheque/tests/)
   - **III.9** [Tour d'horizon](bibliotheque/horizon/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
+  - **IV.1** [De Rust 1.0 à l'édition 2018](evolution/stabilite/)
+  - **IV.2** [L'édition 2018](evolution/edition-2018/)
+  - **IV.3** [L'édition 2021](evolution/edition-2021/)
+  - **IV.4** [L'édition 2024](evolution/edition-2024/)
+  - **IV.5** [De Rust 1.86 à Rust 1.100](evolution/versions/)
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

@@ -70,11 +70,11 @@ devient un lien quand il est publié.
 
 ### Partie IV — L'évolution de Rust
 
-- **IV.1** De Rust 1.0 à l'édition 2018 : la promesse de stabilité, le rythme de six semaines, l'opérateur `?`.
-- **IV.2** L'édition 2018 : le nouveau système de modules, les durées de vie non lexicales, `async` et `await`.
-- **IV.3** L'édition 2021 : les génériques constants, les types associés génériques, `let else`.
-- **IV.4** L'édition 2024 : `async` dans les closures, la capture des durées de vie, `unsafe extern`.
-- **IV.5** De Rust 1.86 à Rust 1.100 : ce qu'ont apporté les versions publiées depuis l'édition 2024.
+- **IV.1** [De Rust 1.0 à l'édition 2018](docs/evolution/stabilite/) : la promesse de stabilité, le rythme de six semaines, l'opérateur `?`.
+- **IV.2** [L'édition 2018](docs/evolution/edition-2018/) : le nouveau système de modules, les durées de vie non lexicales, `async` et `await`.
+- **IV.3** [L'édition 2021](docs/evolution/edition-2021/) : les génériques constants, les types associés génériques, `let else`.
+- **IV.4** [L'édition 2024](docs/evolution/edition-2024/) : `async` dans les closures, la capture des durées de vie, `unsafe extern`.
+- **IV.5** [De Rust 1.86 à Rust 1.100](docs/evolution/versions/) : ce qu'ont apporté les versions publiées depuis l'édition 2024.
 
 ### Partie V — Approfondissements
 

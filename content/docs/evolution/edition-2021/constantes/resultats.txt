@@ -1,0 +1,47 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. les génériques constants
+-- rustc +1.46.0 temoins/trente_trois.rs
+error[E0277]: arrays only have std trait implementations for lengths 0..=32
+ --> temoins/trente_trois.rs:4:22
+  |
+4 |     println!("{:?}", stock_par_jour);
+  |                      ^^^^^^^^^^^^^^ the trait `std::array::LengthAtMost32` is not implemented for `[u32; 33]`
+  |
+  = note: required because of the requirements on the impl of `std::fmt::Debug` for `[u32; 33]`
+  = note: required by `std::fmt::Debug::fmt`
+  = note: this error originates in a macro (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: aborting due to previous error
+
+For more information about this error, try `rustc --explain E0277`.
+(code de sortie : 1)
+-- rustc +1.47.0 temoins/trente_trois.rs
+-- ./prog
+[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+-- rustc +1.50.0 --edition 2018 temoins/constantes.rs
+error[E0658]: const generics are unstable
+ --> temoins/constantes.rs:3:22
+  |
+3 | struct Palette<const N: usize> {
+  |                      ^
+  |
+  = note: see issue #74878 <https://github.com/rust-lang/rust/issues/74878> for more information
+
+error[E0658]: const generics are unstable
+ --> temoins/constantes.rs:7:12
+  |
+7 | impl<const N: usize> Palette<N> {
+  |            ^
+  |
+  = note: see issue #74878 <https://github.com/rust-lang/rust/issues/74878> for more information
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.51.0 --edition 2018 temoins/constantes.rs
+-- ./prog
+2 cartons, 20 kg
+4 cartons, 44 kg
+

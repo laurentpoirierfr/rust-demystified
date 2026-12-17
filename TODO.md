@@ -58,11 +58,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie IV — L'évolution de Rust
 
-- [ ] **IV.1 De Rust 1.0 à l'édition 2018**
-- [ ] **IV.2 L'édition 2018**
-- [ ] **IV.3 L'édition 2021**
-- [ ] **IV.4 L'édition 2024**
-- [ ] **IV.5 De Rust 1.86 à Rust 1.100**
 
 ### Partie V — Approfondissements
 
@@ -328,4 +323,34 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.9.1 clap, uuid et regex : ligne de commande typée, v7 triable, ReDoS évité
   - [x] III.9.2 sqlx et PostgreSQL : lignes typées, paramètres liés, transaction et `for update`
   - [x] III.9.3 rand et rayon : graine fixe, `par_iter` mesuré, et quand il ne paie pas
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.1 De Rust 1.0 à l'édition 2018** (`content/docs/evolution/stabilite/`)
+  - [x] Fil rouge : le code de 2015 de la boutique, onze ans plus tard
+  - [x] IV.1.1 La promesse de stabilité : même programme avec 1.0.0 et 1.100.1, `overflowing_literals`
+  - [x] IV.1.2 Le train de six semaines : 42,1 jours par version, E0554 sur stable, nightly
+  - [x] IV.1.3 L'opérateur ? : 1.12 contre 1.13, `try!`, `r#try`, les éditions
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.2 L'édition 2018** (`content/docs/evolution/edition-2018/`)
+  - [x] Fil rouge : la crate de 2015 de la boutique passe en 2018
+  - [x] IV.2.1 Les chemins et la migration : E0432, `cargo fix --edition`, `r#async`
+  - [x] IV.2.2 Les durées de vie non lexicales : 4 erreurs avec Rust 1.31 en 2015, aucune en 2018
+  - [x] IV.2.3 async et await : E0658 avec 1.38, accepté par 1.39, E0670 en 2015
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.3 L'édition 2021** (`content/docs/evolution/edition-2021/`)
+  - [x] Fil rouge : la crate de 2018 passe en 2021, puis adopte les nouveautés
+  - [x] IV.3.1 L'édition 2021 : `Vec<&i32>` contre `Vec<i32>`, captures disjointes, `dyn` et `..=`
+  - [x] IV.3.2 Les génériques constants : 33 éléments refusés par 1.46, `Palette<const N>` avec 1.51
+  - [x] IV.3.3 let else et les types associés génériques : E0658 avec 1.64, acceptés par 1.65
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.4 L'édition 2024** (`content/docs/evolution/edition-2024/`)
+  - [x] Fil rouge : la crate de 2021 passe en 2024
+  - [x] IV.4.1 unsafe là où il faut : `unsafe extern`, `#[unsafe(no_mangle)]`, `set_var`, le verrou du `if let`
+  - [x] IV.4.2 La capture des durées de vie : E0700 en 2021, E0502 en 2024, `use<>`
+  - [x] IV.4.3 Closures async et let chaînés : Rust 1.85, Rust 1.88 en 2024 seulement
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.5 De Rust 1.86 à Rust 1.100** (`content/docs/evolution/versions/`)
+  - [x] Fil rouge : rattraper quinze versions depuis Rust 1.85
+  - [x] IV.5.1 Quinze versions mesurées : 183 fonctionnalités de bibliothèque, 15 du langage sondées
+  - [x] IV.5.2 Le langage : remontée de trait (1.86), gardes `if let` (1.95), type `!` (1.100)
+  - [x] IV.5.3 La bibliothèque : absente, instable, stable ; `DropGuard`, API des allocateurs
   - [x] Relecture, puis fusion dans `develop`

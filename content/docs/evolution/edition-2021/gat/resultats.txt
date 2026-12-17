@@ -1,0 +1,69 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. let else et les types associés génériques
+-- rustc +1.64.0 --edition 2021 temoins/sinon.rs
+error[E0658]: `let...else` statements are unstable
+ --> temoins/sinon.rs:3:5
+  |
+3 | /     let Some((_, n)) = ligne.split_once('×') else {
+4 | |         return 1;
+5 | |     };
+  | |______^
+  |
+  = note: see issue #87335 <https://github.com/rust-lang/rust/issues/87335> for more information
+
+error[E0658]: `let...else` statements are unstable
+ --> temoins/sinon.rs:6:5
+  |
+6 | /     let Ok(n) = n.trim().parse() else {
+7 | |         return 0;
+8 | |     };
+  | |______^
+  |
+  = note: see issue #87335 <https://github.com/rust-lang/rust/issues/87335> for more information
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.65.0 --edition 2021 temoins/sinon.rs
+-- ./prog
+Moulin × 2           2
+Filtres              1
+Bouilloire × deux    0
+-- rustc +1.64.0 --edition 2021 temoins/gat.rs
+error[E0658]: generic associated types are unstable
+ --> temoins/gat.rs:3:5
+  |
+3 | /     type Lot<'a>
+4 | |     where
+5 | |         Self: 'a;
+  | |_________________^
+  |
+  = note: see issue #44265 <https://github.com/rust-lang/rust/issues/44265> for more information
+
+error[E0658]: where clauses on associated types are unstable
+ --> temoins/gat.rs:3:5
+  |
+3 | /     type Lot<'a>
+4 | |     where
+5 | |         Self: 'a;
+  | |_________________^
+  |
+  = note: see issue #44265 <https://github.com/rust-lang/rust/issues/44265> for more information
+
+error[E0658]: generic associated types are unstable
+  --> temoins/gat.rs:13:5
+   |
+13 |     type Lot<'a> = &'a [u32];
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44265 <https://github.com/rust-lang/rust/issues/44265> for more information
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.65.0 --edition 2021 temoins/gat.rs
+-- ./prog
+lots de trois jours : [12, 9, 15] puis [7, 20, 11]

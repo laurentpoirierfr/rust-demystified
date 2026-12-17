@@ -1,0 +1,90 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. closures async et let chaînés
+-- rustc +1.84.0 --edition 2024 temoins/closures_async.rs
+error: the crate requires edition 2024, but the latest edition supported by this Rust version is 2021
+
+(code de sortie : 1)
+-- rustc +1.84.0 --edition 2021 temoins/closures_async.rs
+error[E0405]: cannot find trait `AsyncFn` in this scope
+  --> temoins/closures_async.rs:16:51
+   |
+16 | async fn pour_chaque(references: &[&str], f: impl AsyncFn(&str) -> u32) -> u32 {
+   |                                                   ^^^^^^^ not found in this scope
+   |
+help: consider importing this trait
+   |
+2  + use std::ops::AsyncFn;
+   |
+
+error[E0658]: async closures are unstable
+  --> temoins/closures_async.rs:26:16
+   |
+26 |     let prix = async |reference: &str| {
+   |                ^^^^^
+   |
+   = note: see issue #62290 <https://github.com/rust-lang/rust/issues/62290> for more information
+   = help: to use an async block, remove the `||`: `async {`
+
+error: aborting due to 2 previous errors
+
+Some errors have detailed explanations: E0405, E0658.
+For more information about an error, try `rustc --explain E0405`.
+(code de sortie : 1)
+-- rustc +1.85.0 --edition 2021 temoins/closures_async.rs
+-- ./prog
+total : 3690
+-- rustc +1.87.0 --edition 2024 temoins/chaines.rs
+error[E0658]: `let` expressions in this position are unstable
+ --> temoins/chaines.rs:3:8
+  |
+3 |     if let Some(code) = code
+  |        ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+ --> temoins/chaines.rs:4:12
+  |
+4 |         && let Some(taux) = code.strip_prefix("SOLDES")
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+ --> temoins/chaines.rs:5:12
+  |
+5 |         && let Ok(taux) = taux.parse::<u32>()
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.88.0 --edition 2024 temoins/chaines.rs
+-- ./prog
+1600 0 0
+-- rustc +stable --edition 2021 temoins/chaines.rs
+error: let chains are only allowed in Rust 2024 or later
+ --> temoins/chaines.rs:3:8
+  |
+3 |     if let Some(code) = code
+  |        ^^^^^^^^^^^^^^^^^^^^^
+
+error: let chains are only allowed in Rust 2024 or later
+ --> temoins/chaines.rs:4:12
+  |
+4 |         && let Some(taux) = code.strip_prefix("SOLDES")
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: let chains are only allowed in Rust 2024 or later
+ --> temoins/chaines.rs:5:12
+  |
+5 |         && let Ok(taux) = taux.parse::<u32>()
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 3 previous errors
+
+(code de sortie : 1)
