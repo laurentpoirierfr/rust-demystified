@@ -58,7 +58,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie IV — L'évolution de Rust
 
-- [ ] **IV.5 De Rust 1.86 à Rust 1.100**
 
 ### Partie V — Approfondissements
 
@@ -348,4 +347,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] IV.4.1 unsafe là où il faut : `unsafe extern`, `#[unsafe(no_mangle)]`, `set_var`, le verrou du `if let`
   - [x] IV.4.2 La capture des durées de vie : E0700 en 2021, E0502 en 2024, `use<>`
   - [x] IV.4.3 Closures async et let chaînés : Rust 1.85, Rust 1.88 en 2024 seulement
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.5 De Rust 1.86 à Rust 1.100** (`content/docs/evolution/versions/`)
+  - [x] Fil rouge : rattraper quinze versions depuis Rust 1.85
+  - [x] IV.5.1 Quinze versions mesurées : 183 fonctionnalités de bibliothèque, 15 du langage sondées
+  - [x] IV.5.2 Le langage : remontée de trait (1.86), gardes `if let` (1.95), type `!` (1.100)
+  - [x] IV.5.3 La bibliothèque : absente, instable, stable ; `DropGuard`, API des allocateurs
   - [x] Relecture, puis fusion dans `develop`

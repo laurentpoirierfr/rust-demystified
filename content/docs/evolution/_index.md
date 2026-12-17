@@ -23,6 +23,10 @@ De Rust 1.0 à Rust 1.100 : la stabilité sans stagnation, les éditions 2015, 2
   visibles par `cargo fix`, un verrou tenu dans le `else` en 2021, `impl
   Trait` qui capture tout et `use<>`, closures `async` avec Rust 1.85, `let`
   chaînés avec 1.88 en édition 2024 seulement.
+- **IV.5** [De Rust 1.86 à Rust 1.100](versions/) : quinze versions mesurées :
+  stabilisations comptées dans les sources, chronologie du langage selon
+  nightly, remontée de trait, gardes `if let`, type `!`, cycle de vie d'une
+  API et API des allocateurs.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -1,0 +1,63 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. le langage
+-- rustc +1.85.0 --edition 2021 temoins/remontee.rs
+error[E0658]: cannot cast `dyn Produit` to `dyn Debug`, trait upcasting coercion is experimental
+  --> temoins/remontee.rs:24:17
+   |
+24 |     journaliser(p);
+   |                 ^
+   |
+   = note: see issue #65991 <https://github.com/rust-lang/rust/issues/65991> for more information
+   = note: required when coercing `&dyn Produit` into `&dyn Debug`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.86.0 --edition 2021 temoins/remontee.rs
+-- ./prog
+prix : 3490
+journal : Moulin
+-- rustc +1.94.0 --edition 2024 temoins/gardes.rs
+error[E0658]: `if let` guards are experimental
+ --> temoins/gardes.rs:4:17
+  |
+4 |         Some(c) if let Some(taux) = c.strip_prefix("SOLDES") && let Ok(t) = taux.parse::<u32>() => t,
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #51114 <https://github.com/rust-lang/rust/issues/51114> for more information
+  = help: you can write `if matches!(<expr>, <pattern>)` instead of `if let <pattern> = <expr>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +1.95.0 --edition 2024 temoins/gardes.rs
+-- ./prog
+20 0 5 0
+-- rustc +1.99.0 --edition 2024 temoins/jamais.rs
+error[E0658]: the `!` type is experimental
+ --> temoins/jamais.rs:9:16
+  |
+9 |     type Err = !;
+  |                ^
+  |
+  = note: see issue #35121 <https://github.com/rust-lang/rust/issues/35121> for more information
+
+error[E0658]: the `!` type is experimental
+  --> temoins/jamais.rs:10:42
+   |
+10 |     fn from_str(s: &str) -> Result<Self, !> {
+   |                                          ^
+   |
+   = note: see issue #35121 <https://github.com/rust-lang/rust/issues/35121> for more information
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+(code de sortie : 1)
+-- rustc +stable --edition 2024 temoins/jamais.rs
+-- ./prog
+Reference("CAF-0042") : 8
+

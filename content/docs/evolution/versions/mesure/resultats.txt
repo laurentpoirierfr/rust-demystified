@@ -1,0 +1,37 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. quinze versions mesurées
+-- rustc 1.100.1 (20ddd0171 2026-11-25) : attributs #[stable(since = …)] dans library/
+   version  fonctionnalités  éléments  les plus fournies
+   1.86                  10        30  float_next_up_down get_many_mut const_str_split_at
+   1.87                  21       132  anonymous_pipe const_vec_string_slice extract_if
+   1.88                  12        44  slice_as_chunks hash_extract_if const_cell
+   1.89                  16        80  keylocker_x86 sha512_sm_x86 file_lock
+   1.90                   4        30  const_float_round_methods c_string_eq_c_str mixed_integer_ops_unsigned_sub
+   1.91                  22       121  strict_overflow_ops btree_extract_if eq_str_for_path
+   1.92                   8        17  new_zeroed_alloc btree_entry_insert const_slice_rotate
+   1.93                  12        55  s390x_target_feature_vector core_slice_as_array unchecked_shifts
+   1.94                  10      1251  stdarch_x86_avx512fp16 stdarch_neon_fp16 riscv_ratified_v2
+   1.95                  12        70  new_range_inclusive_api more_conversion_trait_impls alloc_layout_extra
+   1.96                   6        59  new_range_api new_range_from_api new_range_to_inclusive_api
+   1.97                  10        35  int_lowest_highest_one isolate_most_least_significant_one uint_bit_width
+   1.98                  17        88  float_algebraic stdarch_neon_dotprod int_format_into
+   1.99                   9        42  boxed_array_value_iter c_variadic layout_for_ptr
+   1.100                 14        80  allocator_api never_type drop_guard
+-- rustc 1.102.0-nightly (09a4ad6b6 2026-12-16) : #![feature(…)] sur des fonctionnalités du langage
+   1.86  target_feature_11
+   1.86  trait_upcasting
+   1.87  asm_goto
+   1.87  precise_capturing_in_traits
+   1.88  cfg_boolean_literals
+   1.88  let_chains
+   1.88  naked_functions
+   1.89  avx512_target_feature
+   1.89  generic_arg_infer
+   1.89  repr128
+   1.91  sse4a_target_feature
+   1.91  tbm_target_feature
+   1.95  if_let_guard
+   1.99  c_variadic
+   1.100  never_type
+

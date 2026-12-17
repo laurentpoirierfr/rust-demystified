@@ -85,6 +85,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | IV.2 | `content/docs/evolution/edition-2018/modules/demo.sh` | programmes témoins compilés par Rust 1.30, 1.31, 1.38, 1.39 et stable en éditions 2015 et 2018, migration par `cargo fix --edition` (un `resultats.txt` par page) | rustup |
 | IV.3 | `content/docs/evolution/edition-2021/edition/demo.sh` | programmes témoins en éditions 2018 et 2021, et compilés par Rust 1.46, 1.47, 1.50, 1.51, 1.64 et 1.65 ; migration par `cargo fix --edition` (un `resultats.txt` par page) | rustup |
 | IV.4 | `content/docs/evolution/edition-2024/edition/demo.sh` | programmes témoins en éditions 2021 et 2024, et compilés par Rust 1.84, 1.85, 1.87 et 1.88 ; migration par `cargo fix --edition` (un `resultats.txt` par page) | rustup |
+| IV.5 | `content/docs/evolution/versions/mesure/demo.sh` | stabilisations comptées dans rust-src, sondes de nightly, témoins compilés par Rust 1.85 à 1.99 et stable (un `resultats.txt` par page) | rustup |
 
 ## Licence
 
