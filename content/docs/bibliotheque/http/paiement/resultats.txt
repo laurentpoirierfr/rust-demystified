@@ -1,0 +1,29 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. appeler le paiement avec reqwest
+-- cargo run --release --bin paiement
+-- commande 1 (normale) : 0 ms
+   tentatives : 200 OK
+   payée : pay-1
+-- commande 2 (surcharge passagère) : 100 ms
+   tentatives : 503 Service Unavailable → 200 OK
+   payée : pay-2
+-- commande 4 (au-delà du plafond) : 0 ms
+   tentatives : 402 Payment Required
+   refusée : plafond dépassé
+-- commande 3 (lente, sans clé) : 1800 ms
+   tentatives : délai dépassé → délai dépassé → délai dépassé
+   service indisponible : délai dépassé
+-- commande 5 (lente, avec clé) : 1800 ms
+   tentatives : délai dépassé → délai dépassé → délai dépassé
+   service indisponible : délai dépassé
+-- commande 6 (lente, traitée dans le gestionnaire) : 1800 ms
+   tentatives : délai dépassé → délai dépassé → délai dépassé
+   service indisponible : délai dépassé
+-- débits pour la commande 1 : 1
+-- débits pour la commande 2 : 1
+-- débits pour la commande 3 : 3
+-- débits pour la commande 4 : 0
+-- débits pour la commande 5 : 1
+-- débits pour la commande 6 : 0
+

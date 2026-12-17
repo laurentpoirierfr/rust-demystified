@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.6 HTTP** : appeler le service de paiement avec reqwest, exposer le
-  catalogue avec axum
 - [ ] **III.7 Journalisation et traces** : tracing, spans d'une commande,
   champs structurés, sans données sensibles
 - [ ] **III.8 Les tests** : tests de table, doctests, proptest sur le calcul
@@ -311,4 +309,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.5.1 Des tâches qui ne bloquent pas : battements perdus, `spawn_blocking`, `Rc` refusé
   - [x] III.5.2 Canaux et délais : `mpsc` borné, `oneshot`, `watch`, `timeout`
   - [x] III.5.3 L'arrêt propre : SIGINT et SIGTERM, `CancellationToken`, `TaskTracker`, délai de grâce
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.6 HTTP** (`content/docs/bibliotheque/http/`)
+  - [x] Fil rouge : exposer le catalogue, appeler la banque
+  - [x] III.6.1 Le catalogue avec axum : routes, extracteurs, `IntoResponse`, statuts
+  - [x] III.6.2 Appeler le paiement avec reqwest : délai, tentatives, idempotence, annulation du gestionnaire
+  - [x] III.6.3 Sous charge : débit et latences, un client partagé contre un client par requête
   - [x] Relecture, puis fusion dans `develop`

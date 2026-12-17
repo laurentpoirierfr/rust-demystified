@@ -77,6 +77,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | III.3 | `content/docs/bibliotheque/temps/horloges/demo.sh` | horloges et durées, date de livraison en jours ouvrés depuis plusieurs fuseaux, changements d'heure (un `resultats.txt` par page) | Rust, tzdata |
 | III.4 | `content/docs/bibliotheque/serialisation/json/demo.sh` | la commande en JSON et les erreurs de lecture, représentations des énumérations, montants exacts, 100 000 commandes écrites et relues avec allocations comptées (un `resultats.txt` par page) | Rust |
 | III.5 | `content/docs/bibliotheque/tokio/taches/demo.sh` | appel bloquant contre `spawn_blocking`, chaîne de préparation avec canaux et délais, arrêt propre sur signaux envoyés par le script (un `resultats.txt` par page) | Rust, Linux |
+| III.6 | `content/docs/bibliotheque/http/catalogue/demo.sh` | catalogue axum interrogé avec reqwest, paiement avec délais, tentatives et clé d'idempotence, débit et connexions sous charge, sur 127.0.0.1 (un `resultats.txt` par page) | Rust |
 
 ## Licence
 

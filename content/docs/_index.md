@@ -41,6 +41,7 @@ séparément.
   - **III.3** [Le temps](bibliotheque/temps/)
   - **III.4** [La sérialisation](bibliotheque/serialisation/)
   - **III.5** [Tokio](bibliotheque/tokio/)
+  - **III.6** [HTTP](bibliotheque/http/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**

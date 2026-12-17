@@ -23,6 +23,9 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.5** [Tokio](tokio/) : le service de préparation : appel bloquant et
   `spawn_blocking` mesurés, l'exigence `Send`, canaux bornés et délais, arrêt
   propre sur SIGTERM.
+- **III.6** [HTTP](http/) : le catalogue exposé avec axum, le paiement appelé
+  avec reqwest : délais, nouvelles tentatives, clé d'idempotence (3 débits
+  sans, 1 avec), débit sous charge et réserve de connexions.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
