@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.16 Les macros** : `macro_rules!` pour un catalogue de test,
-  `derive` procédurale, `cargo expand`
 - [ ] **II.17 `unsafe` et l'interface avec le C** : appeler une bibliothèque C
   de calcul de taxe ; ce que promet un bloc `unsafe`, Miri
 
@@ -282,4 +280,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.15.1 Modules et visibilité : fichiers, champs privés E0616, module privé E0603
   - [x] II.15.2 Crates, tests et fonctionnalités : `pub(crate)` depuis une autre crate, prélude, doc-tests
   - [x] II.15.3 Publier : métadonnées, `cargo package`, SemVer
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.16 Les macros** (`content/docs/langage/macros/`)
+  - [x] Fil rouge : un catalogue de test et une fiche client qui masque la carte
+  - [x] II.16.1 Les macros déclaratives : `catalogue!`, tests générés, récursion, hygiène
+  - [x] II.16.2 Une macro procédurale : `#[derive(Fiche)]`, erreur sur mesure, coût de `syn`
+  - [x] II.16.3 Voir l'expansion : 39 lignes devenues 93, `cargo expand`
   - [x] Relecture, puis fusion dans `develop`

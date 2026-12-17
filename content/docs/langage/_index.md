@@ -44,6 +44,9 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.15** [Modules et crates](modules/) : le noyau de la boutique en
   bibliothèque, visibilité, `pub(crate)`, réexportation, tests de
   documentation, fonctionnalités, publication.
+- **II.16** [Les macros](macros/) : un catalogue de test en `macro_rules!`,
+  des tests générés, l'hygiène, `#[derive(Fiche)]` avec `syn` et `quote`,
+  l'expansion.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

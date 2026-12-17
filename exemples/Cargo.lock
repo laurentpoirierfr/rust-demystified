@@ -56,6 +56,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "boutique-derive"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "boutique-noyau"
 version = "0.3.1"
 
@@ -190,6 +199,13 @@ name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+
+[[package]]
+name = "macros"
+version = "0.1.0"
+dependencies = [
+ "boutique-derive",
+]
 
 [[package]]
 name = "memchr"
