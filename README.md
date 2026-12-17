@@ -76,6 +76,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | III.2 | `content/docs/bibliotheque/fichiers/lire/demo.sh` | écrire et relire un catalogue d'un million de lignes de plusieurs façons, temps, mémoire et appels système comptés par strace, chemins et erreurs d'import (un `resultats.txt` par page) | Rust, strace, Linux |
 | III.3 | `content/docs/bibliotheque/temps/horloges/demo.sh` | horloges et durées, date de livraison en jours ouvrés depuis plusieurs fuseaux, changements d'heure (un `resultats.txt` par page) | Rust, tzdata |
 | III.4 | `content/docs/bibliotheque/serialisation/json/demo.sh` | la commande en JSON et les erreurs de lecture, représentations des énumérations, montants exacts, 100 000 commandes écrites et relues avec allocations comptées (un `resultats.txt` par page) | Rust |
+| III.5 | `content/docs/bibliotheque/tokio/taches/demo.sh` | appel bloquant contre `spawn_blocking`, chaîne de préparation avec canaux et délais, arrêt propre sur signaux envoyés par le script (un `resultats.txt` par page) | Rust, Linux |
 
 ## Licence
 

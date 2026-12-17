@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. des tâches qui ne bloquent pas
+-- cargo run --release --bin bloquer -- bloquant
+   bloquant        calcul 42 · battements à [0, 100, 470, 470, 470, 500] ms
+-- cargo run --release --bin bloquer -- spawn_blocking
+   spawn_blocking  calcul 42 · battements à [0, 100, 200, 300, 400, 500] ms
+-- cargo run --release --bin bloquer -- bloquant
+   bloquant        calcul 42 · battements à [0, 100, 470, 470, 470, 500] ms
+-- cargo run --release --bin bloquer -- spawn_blocking
+   spawn_blocking  calcul 42 · battements à [0, 100, 200, 300, 400, 500] ms
+-- cargo build --features refus --example rc_tache
+error: future cannot be sent between threads safely
+   --> tokio-boutique/refus/rc_tache.rs:7:5
+    |
+  7 | /     tokio::spawn(async {
+  8 | |         let panier = Rc::new(vec!["Moulin"]);
+  9 | |         tokio::task::yield_now().await;
+ 10 | |         println!("{}", panier.len());
+ 11 | |     })
+    | |______^ future created by async block is not `Send`
+    |
+    = help: within `{async block@tokio-boutique/refus/rc_tache.rs:7:18: 7:23}`, the trait `Send` is not implemented for `Rc<Vec<&str>>`
+note: future is not `Send` as this value is used across an await
+   --> tokio-boutique/refus/rc_tache.rs:9:34
+    |
+  8 |         let panier = Rc::new(vec!["Moulin"]);
+    |             ------ has type `Rc<Vec<&str>>` which is not `Send`
+  9 |         tokio::task::yield_now().await;
+    |                                  ^^^^^ await occurs here, with `panier` maybe used later
+note: required by a bound in `tokio::spawn`
+

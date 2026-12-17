@@ -55,7 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.5 Tokio** : tâches, canaux, `timeout`, annulation et arrêt propre
 - [ ] **III.6 HTTP** : appeler le service de paiement avec reqwest, exposer le
   catalogue avec axum
 - [ ] **III.7 Journalisation et traces** : tracing, spans d'une commande,
@@ -306,4 +305,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.4.1 La commande en JSON : attributs, erreurs avec position, E0277
   - [x] III.4.2 Les énumérations : externe, interne, adjacente, sans étiquette
   - [x] III.4.3 Montants exacts et débit : f64 contre centimes et `Decimal`, emprunt mesuré
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.5 Tokio** (`content/docs/bibliotheque/tokio/`)
+  - [x] Fil rouge : le service de préparation de l'entrepôt
+  - [x] III.5.1 Des tâches qui ne bloquent pas : battements perdus, `spawn_blocking`, `Rc` refusé
+  - [x] III.5.2 Canaux et délais : `mpsc` borné, `oneshot`, `watch`, `timeout`
+  - [x] III.5.3 L'arrêt propre : SIGINT et SIGTERM, `CancellationToken`, `TaskTracker`, délai de grâce
   - [x] Relecture, puis fusion dans `develop`

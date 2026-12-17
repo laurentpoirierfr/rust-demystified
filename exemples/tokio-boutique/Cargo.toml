@@ -1,0 +1,21 @@
+# Chapitre III.5 : Tokio.
+[package]
+name = "tokio-boutique"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+
+[features]
+# Seulement pour montrer le refus : cargo build --features refus --example rc_tache
+refus = []
+
+[[example]]
+name = "rc_tache"
+path = "refus/rc_tache.rs"
+required-features = ["refus"]

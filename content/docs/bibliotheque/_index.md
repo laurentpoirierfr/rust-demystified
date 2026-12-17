@@ -20,6 +20,9 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.4** [La sérialisation](serialisation/) : la commande en JSON avec
   serde, attributs et erreurs situées, quatre représentations des
   énumérations, montants exacts, lecture sans copie mesurée.
+- **III.5** [Tokio](tokio/) : le service de préparation : appel bloquant et
+  `spawn_blocking` mesurés, l'exigence `Send`, canaux bornés et délais, arrêt
+  propre sur SIGTERM.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
