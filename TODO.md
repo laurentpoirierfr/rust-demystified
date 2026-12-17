@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.10 Closures et itérateurs** : le chiffre d'affaires par catégorie ;
-  boucle ou chaîne d'itérateurs, assembleur identique (démonstration)
 - [ ] **II.11 Les collections** : catalogue en `HashMap`, tri des commandes,
   `String` ou `&str`, l'indexation d'une chaîne UTF-8 qui ne compile pas
 - [ ] **II.12 Les pointeurs intelligents** : la catégorie et ses produits,
@@ -259,4 +257,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.9.1 Fonctions et types génériques : E0369
   - [x] II.9.2 Contraintes, `where`, types fantômes : E0277, E0308
   - [x] II.9.3 La monomorphisation : 60 types, taille et temps de compilation mesurés
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.10 Closures et itérateurs** (`content/docs/langage/iterateurs/`)
+  - [x] Fil rouge : chiffre d'affaires par catégorie, ventes remboursées exclues
+  - [x] II.10.1 Les fermetures : `Fn`, `FnMut`, `FnOnce`, `move`, E0507
+  - [x] II.10.2 Des itérateurs paresseux : adaptateurs, consommateurs, `fold`
+  - [x] II.10.3 Boucle ou itérateurs : temps égal, 49 instructions chacun
   - [x] Relecture, puis fusion dans `develop`

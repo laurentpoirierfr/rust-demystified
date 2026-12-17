@@ -27,6 +27,9 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   mesurés, la règle de l'orphelin, les traits standard.
 - **II.9** [Les génériques](generiques/) : un dépôt générique, contraintes et
   `where`, identifiants typés, la monomorphisation mesurée.
+- **II.10** [Closures et itérateurs](iterateurs/) : le chiffre d'affaires par
+  catégorie, `Fn`, `FnMut`, `FnOnce`, la paresse, boucle et itérateurs
+  comparés jusqu'au code machine.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

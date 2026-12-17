@@ -27,6 +27,7 @@ séparément.
   - **II.7** [La gestion des erreurs](langage/erreurs/)
   - **II.8** [Les traits](langage/traits/)
   - **II.9** [Les génériques](langage/generiques/)
+  - **II.10** [Closures et itérateurs](langage/iterateurs/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

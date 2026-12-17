@@ -1,0 +1,31 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. les fermetures
+-- cargo run --release --bin fermetures
+-- Fn : 2 produits à plus de 10 €
+-- FnMut : total 6750 centimes
+-- FnOnce : ["Moulin", "Filtre"] expédiés
+-- remise(20)(3490) = 2792, remise(10)(3490) = 3141
+-- tailles : fermeture sans capture 0 octets, remise(20) 4 octets
+-- rustc --edition 2024 refus/fn_once.rs
+error[E0507]: cannot move out of `commande`, a captured variable in an `Fn` closure
+  --> refus/fn_once.rs:10:31
+   |
+ 9 |     let commande = vec!["Moulin".to_string()];
+   |         -------- captured outer variable
+10 |     appeler_deux_fois(move || commande);
+   |                       ------- ^^^^^^^^ move occurs because `commande` has type `Vec<String>`, which does not implement the `Copy` trait
+   |                       |
+   |                       captured by this `Fn` closure
+   |
+help: `Fn` and `FnMut` closures require captured values to be able to be consumed multiple times, but `FnOnce` closures may consume them only once
+  --> refus/fn_once.rs:3:25
+   |
+ 3 | fn appeler_deux_fois<F: Fn() -> Vec<String>>(f: F) {
+   |                         ^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0507`.
+(code de sortie : 1)
+

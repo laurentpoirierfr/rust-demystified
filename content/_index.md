@@ -47,7 +47,7 @@ devient un lien quand il est publié.
 - **II.7** [Gestion des erreurs](docs/langage/erreurs/) : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.
 - **II.8** [Les traits](docs/langage/traits/) : comportements partagés, implémentations par défaut, traits standard et objets traits.
 - **II.9** [Les génériques](docs/langage/generiques/) : fonctions et types génériques, contraintes, monomorphisation, types associés.
-- **II.10** Closures et itérateurs : capture, `Fn`, `FnMut`, `FnOnce`, adaptateurs paresseux, coût nul.
+- **II.10** [Closures et itérateurs](docs/langage/iterateurs/) : capture, `Fn`, `FnMut`, `FnOnce`, adaptateurs paresseux, coût nul.
 - **II.11** Les collections : `Vec`, `String` et `&str`, `HashMap`, `BTreeMap`, et leurs pièges.
 - **II.12** Les pointeurs intelligents : `Box`, `Rc`, `RefCell`, `Arc`, `Weak`, et la mutabilité intérieure.
 - **II.13** La concurrence sans crainte : fils d'exécution, canaux, `Mutex`, `Send` et `Sync`.
