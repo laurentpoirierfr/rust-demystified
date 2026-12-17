@@ -136,7 +136,7 @@ Deux exécutions :
 - La **dichotomie** et la **`BTreeMap`** grandissent avec le logarithme :
   de 100 à un million de produits, le temps est multiplié par 6 à 8, pas par
   10 000.
-- La **`HashMap`** reste presque constante. Le temps double tout de même à un
+- La **`HashMap`** reste presque constante. Le temps triple tout de même à un
   million : la table (des dizaines de mégaoctets) ne tient plus dans les
   caches du processeur.
 - **FNV** gagne 25 à 45 % sur SipHash, pour des clés courtes. Elle n'est

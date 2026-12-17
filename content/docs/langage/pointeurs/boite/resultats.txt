@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Box et les types récursifs
+-- cargo run --release --bin boite
+-- Cumul(Remise(10), Seuil { minimum: 5000, sinon: Remise(5) })
+   3490 → 2984
+   7990 → 7191
+-- tailles : Regle 24 octets, Box<Regle> 8 octets, Option<Box<Regle>> 8 octets
+-- rustc --edition 2024 refus/recursif.rs
+error[E0072]: recursive type `Regle` has infinite size
+ --> refus/recursif.rs:2:1
+  |
+2 | enum Regle {
+  | ^^^^^^^^^^
+3 |     Remise(u32),
+4 |     Cumul(Regle, Regle),
+  |           ----- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
+  |
+4 |     Cumul(Box<Regle>, Regle),
+  |           ++++     +
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0072`.
+(code de sortie : 1)
+

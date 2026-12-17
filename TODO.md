@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.12 Les pointeurs intelligents** : la catégorie et ses produits,
-  l'arbre des catégories, `Rc<RefCell<…>>` et le cycle qui fuit, `Weak`
 - [ ] **II.13 La concurrence sans crainte** : le dernier moulin en stock vendu
   deux fois ; le code qui ne compile pas, puis `Arc<Mutex<…>>`, canaux
 - [ ] **II.14 La programmation asynchrone** : envoyer mille e-mails de
@@ -267,4 +265,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.11.1 Le catalogue dans une `HashMap` : `entry`, ordre, E0502, recherches mesurées
   - [x] II.11.2 Les ordres de tri : stabilité, `then_with`, `Reverse`, octets et accents
   - [x] II.11.3 `String`, `&str` et UTF-8 : E0277, tranche coupée, allocations comptées
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.12 Les pointeurs intelligents** (`content/docs/langage/pointeurs/`)
+  - [x] Fil rouge : l'arbre des catégories, Cuisine › Café › Moulins
+  - [x] II.12.1 `Box` et les types récursifs : E0072, tailles
+  - [x] II.12.2 `Rc` et `RefCell` : partage, E0594, emprunt qui panique, E0277
+  - [x] II.12.3 Les cycles et `Weak` : 0 puis 300 000 catégories libérées sur 300 000
   - [x] Relecture, puis fusion dans `develop`

@@ -33,6 +33,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.11** [Collections et chaînes](collections/) : le catalogue en
   `HashMap`, cinq recherches mesurées, les ordres de tri, `String`, `&str` et
   UTF-8.
+- **II.12** [Les pointeurs intelligents](pointeurs/) : l'arbre des catégories,
+  `Box`, `Rc` et `RefCell`, le cycle qui fuit et `Weak` qui le corrige.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
