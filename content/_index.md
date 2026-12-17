@@ -43,7 +43,7 @@ devient un lien quand il est publié.
 - **II.3** [La possession](docs/langage/possession/) : un seul propriétaire, le déplacement, la copie, et `Drop`.
 - **II.4** [Les emprunts](docs/langage/emprunts/) : références partagées ou exclusives, et la règle qui empêche les accès concurrents.
 - **II.5** [Les durées de vie](docs/langage/durees-de-vie/) : ce que le compilateur vérifie, les annotations, et quand les écrire.
-- **II.6** Structures, énumérations et filtrage par motif : types algébriques, `match`, `if let`, `let else`.
+- **II.6** [Structures, énumérations et filtrage par motif](docs/langage/enumerations/) : types algébriques, `match`, `if let`, `let else`.
 - **II.7** Gestion des erreurs : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.
 - **II.8** Les traits : comportements partagés, implémentations par défaut, traits standard et objets traits.
 - **II.9** Les génériques : fonctions et types génériques, contraintes, monomorphisation, types associés.

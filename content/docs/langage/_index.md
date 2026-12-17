@@ -19,6 +19,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   un seul écrivain, le data race refusé à la compilation, comparé à Go.
 - **II.5** [Les durées de vie](durees-de-vie/) : E0597 et E0515, les
   annotations et l'élision, l'import sans copie mesuré, `'static`.
+- **II.6** [Structures, énumérations et filtrage par motif](enumerations/) :
+  l'état d'une commande, les états impossibles, la taille des énumérations.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

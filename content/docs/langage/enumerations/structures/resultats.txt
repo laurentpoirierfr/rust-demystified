@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. les structures
+-- rustc --edition 2024 refus/melange.rs
+error[E0308]: arguments to this function are incorrect
+  --> refus/melange.rs:12:17
+   |
+12 |     let total = montant(prix, quantite);
+   |                 ^^^^^^^ ----  -------- expected `Centimes`, found `{integer}`
+   |                         |
+   |                         expected `u32`, found `Centimes`
+   |
+note: function defined here
+  --> refus/melange.rs:5:4
+   |
+ 5 | fn montant(quantite: u32, prix: Centimes) -> Centimes {
+   |    ^^^^^^^
+help: swap these arguments
+   |
+12 -     let total = montant(prix, quantite);
+12 +     let total = montant(quantite, prix);
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+(code de sortie : 1)
+

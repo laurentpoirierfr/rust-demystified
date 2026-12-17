@@ -52,9 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.6 Structures, énumérations et filtrage par motif** : l'état d'une
-  commande (`EnAttente`, `Payee`, `Expediee`, `Annulee`), états impossibles
-  rendus irreprésentables, exhaustivité de `match`
 - [ ] **II.7 Gestion des erreurs** : le paiement refusé, le produit
   introuvable ; `Result`, `?`, `From`, thiserror pour une bibliothèque, anyhow
   pour un programme
@@ -243,4 +240,12 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.5.2 Les annotations : `'a`, E0106, élision
   - [x] II.5.3 Les structures qui empruntent, et `'static` : allocations
     comptées, E0373
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.6 Structures, énumérations et filtrage par motif**
+  (`content/docs/langage/enumerations/`, `exemples/enumerations/`)
+  - [x] Fil rouge : l'état d'une commande, booléens contre énumération
+  - [x] II.6.1 Les structures : méthodes, nouveau type `Centimes`, E0308
+  - [x] II.6.2 Les énumérations : états impossibles (E0063), transitions,
+    tailles en mémoire
+  - [x] II.6.3 Le filtrage par motif : liaisons, `@`, `let … else`, E0004
   - [x] Relecture, puis fusion dans `develop`

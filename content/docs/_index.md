@@ -23,6 +23,7 @@ séparément.
   - **II.3** [La possession](langage/possession/)
   - **II.4** [Les emprunts](langage/emprunts/)
   - **II.5** [Les durées de vie](langage/durees-de-vie/)
+  - **II.6** [Structures, énumérations et filtrage par motif](langage/enumerations/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
