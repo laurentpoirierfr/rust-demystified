@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.13 La concurrence sans crainte** : le dernier moulin en stock vendu
-  deux fois ; le code qui ne compile pas, puis `Arc<Mutex<…>>`, canaux
 - [ ] **II.14 La programmation asynchrone** : envoyer mille e-mails de
   confirmation ; futures paresseuses, `join!`, `select!`, ce qu'est un
   exécuteur ; fils ou tâches, mesurés
@@ -271,4 +269,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.12.1 `Box` et les types récursifs : E0072, tailles
   - [x] II.12.2 `Rc` et `RefCell` : partage, E0594, emprunt qui panique, E0277
   - [x] II.12.3 Les cycles et `Weak` : 0 puis 300 000 catégories libérées sur 300 000
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.13 La concurrence** (`content/docs/langage/concurrence/`)
+  - [x] Fil rouge : le dernier moulin, 8 clients en même temps
+  - [x] II.13.1 Lancer des threads : `move`, E0373, `scope`, `split_at_mut`
+  - [x] II.13.2 Partager l'état : `Arc`, `Mutex`, E0594, condition de course, `Send` et `Sync`
+  - [x] II.13.3 Canaux et compteurs : `mpsc`, E0382, quatre compteurs mesurés
   - [x] Relecture, puis fusion dans `develop`

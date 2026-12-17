@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. partager l'état : le dernier moulin
+-- rustc --edition 2024 refus/arc_mutable.rs
+error[E0594]: cannot assign to data in an `Arc`
+ --> refus/arc_mutable.rs:9:9
+  |
+9 |         *copie -= 1;
+  |         ^^^^^^^^^^^ cannot assign
+  |
+  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Arc<i64>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0594`.
+(code de sortie : 1)
+-- cargo run --release --bin moulin
+-- 8 clients, 1 moulin en stock, paiement de 20 ms
+   verrou par accès        : 8 moulins vendus, stock final -7
+   verrou par accès        : 8 moulins vendus, stock final -7
+   verrou par accès        : 8 moulins vendus, stock final -7
+   verrou par transaction  : 1 moulin vendu, stock final 0 · 20 ms
+   verrou par transaction  : 1 moulin vendu, stock final 0 · 20 ms
+   verrou par transaction  : 1 moulin vendu, stock final 0 · 20 ms
+

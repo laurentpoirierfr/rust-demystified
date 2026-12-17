@@ -77,6 +77,10 @@ name = "collections"
 version = "0.1.0"
 
 [[package]]
+name = "concurrence"
+version = "0.1.0"
+
+[[package]]
 name = "durees-de-vie"
 version = "0.1.0"
 

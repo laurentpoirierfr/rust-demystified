@@ -35,6 +35,9 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   UTF-8.
 - **II.12** [Les pointeurs intelligents](pointeurs/) : l'arbre des catégories,
   `Box`, `Rc` et `RefCell`, le cycle qui fuit et `Weak` qui le corrige.
+- **II.13** [La concurrence](concurrence/) : le dernier moulin vendu huit fois
+  malgré le verrou, `Arc` et `Mutex`, `Send` et `Sync`, canaux, quatre
+  compteurs mesurés.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

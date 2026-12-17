@@ -67,6 +67,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.10 | `content/docs/langage/iterateurs/fermetures/demo.sh` | fermetures et captures, paresse des itérateurs, chiffre d'affaires par catégorie, boucle contre itérateurs mesurés et comparés en assembleur (un `resultats.txt` par page) | Rust, Python 3 |
 | II.11 | `content/docs/langage/collections/catalogue/demo.sh` | catalogue en `HashMap`, recherche par référence sur 100 à 1 000 000 de produits (parcours, dichotomie, SipHash, FNV, `BTreeMap`), tris, UTF-8 et allocations (un `resultats.txt` par page) | Rust |
 | II.12 | `content/docs/langage/pointeurs/boite/demo.sh` | règles de promotion en `Box`, produit partagé en `Rc<RefCell>`, arbre de catégories qui fuit avec un parent `Rc` et non avec `Weak` (un `resultats.txt` par page) | Rust |
+| II.13 | `content/docs/langage/concurrence/threads/demo.sh` | threads et `scope`, le dernier moulin acheté par 8 clients avec deux portées de verrou, canaux, 8 millions de ventes comptées de quatre façons (un `resultats.txt` par page) | Rust |
 
 ## Licence
 

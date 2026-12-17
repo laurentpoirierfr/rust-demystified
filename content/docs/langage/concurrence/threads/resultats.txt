@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. lancer des threads
+-- cargo run --release --bin threads
+-- spawn + move : total 16030 centimes
+-- scope : 6730 + 9300 = 16030
+-- scope + split_at_mut : [3141, 711, 2205, 16, 6392, 1032]
+-- threads matériels disponibles : 16
+-- rustc --edition 2024 refus/emprunt_thread.rs
+error[E0373]: closure may outlive the current function, but it borrows `commandes`, which is owned by the current function
+ --> refus/emprunt_thread.rs:7:27
+  |
+7 |     let t = thread::spawn(|| commandes.iter().sum::<u32>());
+  |                           ^^ --------- `commandes` is borrowed here
+  |                           |
+  |                           may outlive borrowed value `commandes`
+  |
+note: function requires argument type to outlive `'static`
+ --> refus/emprunt_thread.rs:7:13
+  |
+7 |     let t = thread::spawn(|| commandes.iter().sum::<u32>());
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `commandes` (and any other referenced variables), use the `move` keyword
+  |
+7 |     let t = thread::spawn(move || commandes.iter().sum::<u32>());
+  |                           ++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0373`.
+(code de sortie : 1)
+

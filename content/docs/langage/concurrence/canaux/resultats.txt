@@ -1,0 +1,39 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. canaux et compteurs
+-- cargo run --release --bin commandes
+-- commandes reçues par caisse : [4, 4, 4]
+-- total : 24030 centimes
+-- canal borné à 2 : reçus [1, 2, 3, 4, 5]
+-- rustc --edition 2024 refus/envoye.rs
+error[E0382]: borrow of moved value: `commande`
+ --> refus/envoye.rs:8:26
+  |
+6 |     let commande = String::from("Moulin");
+  |         -------- move occurs because `commande` has type `String`, which does not implement the `Copy` trait
+7 |     envoi.send(commande).unwrap();
+  |                -------- value moved here
+8 |     println!("envoyée : {commande}");
+  |                          ^^^^^^^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+7 |     envoi.send(commande.clone()).unwrap();
+  |                        ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
+(code de sortie : 1)
+-- cargo run --release --bin compteurs
+-- 8 threads × 1000000 ventes
+   Mutex<u64>                   total 23999976 ·   726.7 ms
+   AtomicU64                    total 23999976 ·   167.9 ms
+   canal mpsc                   total 23999976 ·   962.6 ms
+   compteurs locaux, puis somme total 23999976 ·     1.8 ms
+-- cargo run --release --bin compteurs
+-- 8 threads × 1000000 ventes
+   Mutex<u64>                   total 23999976 ·   659.2 ms
+   AtomicU64                    total 23999976 ·   180.9 ms
+   canal mpsc                   total 23999976 ·  1011.0 ms
+   compteurs locaux, puis somme total 23999976 ·     1.9 ms
