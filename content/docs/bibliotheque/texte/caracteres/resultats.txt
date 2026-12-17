@@ -1,0 +1,55 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. caractères, graphèmes, normalisation
+-- cargo run --release --bin caracteres
+-- « Café » et « Café »
+   composé     5 octets ·  4 char ·  4 graphèmes · ["U+0043", "U+0061", "U+0066", "U+00E9"]
+   décomposé   6 octets ·  5 char ·  4 graphèmes · ["U+0043", "U+0061", "U+0066", "U+0065", "U+0301"]
+   égaux ? false
+   après NFC : égaux ? true
+   clé de recherche : "café" et "café"
+-- graphèmes
+   drapeau     8 octets ·  2 char ·  1 graphèmes · ["U+1F1EB", "U+1F1F7"]
+   famille    18 octets ·  5 char ·  1 graphèmes · ["U+1F468", "U+200D", "U+1F469", "U+200D", "U+1F467"]
+   « Café » inversé par char : « ́efaC », par graphème : « éfaC »
+-- octets et UTF-8
+   String::from_utf8([43, 61, 66, C3]) = Err(FromUtf8Error { bytes: [67, 97, 102, 195], error: Utf8Error { valid_up_to: 3, error_len: None } })
+   String::from_utf8_lossy(…) = "Caf�"
+   'é'.len_utf8() = 2, 'é' as u32 = 233, char::from_u32(0xE9) = Some('é')
+-- casse
+   Straße    majuscules STRASSE    minuscules straße
+   ǆemper    majuscules ǄEMPER     minuscules ǆemper
+   İstanbul  majuscules İSTANBUL   minuscules i̇stanbul
+   ΣΟΦΟΣ     majuscules ΣΟΦΟΣ      minuscules σοφος
+   'ß'.to_uppercase() rend 2 caractères
+   eq_ignore_ascii_case("CAFÉ", "café") = false
+   to_lowercase("CAFÉ") == "café" : true
+-- rustc --edition 2024 refus/char_octet.rs
+error[E0308]: mismatched types
+ --> refus/char_octet.rs:4:24
+  |
+4 |     let initiale: u8 = 'É';
+  |                   --   ^^^ expected `u8`, found `char`
+  |                   |
+  |                   expected due to this
+
+error[E0277]: the trait bound `String: From<Vec<{integer}>>` is not satisfied
+ --> refus/char_octet.rs:6:23
+  |
+6 |     let nom: String = String::from(octets);
+  |                       ^^^^^^ the trait `From<Vec<{integer}>>` is not implemented for `String`
+  |
+  = help: `String` implements trait `From<T>`:
+            From<&String>
+            From<&mut str>
+            From<&str>
+            From<Box<str>>
+            From<Cow<'_, str>>
+            From<char>
+
+error: aborting due to 2 previous errors
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+(code de sortie : 1)
+

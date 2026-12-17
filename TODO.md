@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.1 Texte** : libellés de produits accentués, `chars()` et octets,
-  `format!`, `Display`
 - [ ] **III.2 Fichiers et flux** : importer un catalogue CSV, `BufReader`,
   lecture ligne à ligne, chemins
 - [ ] **III.3 Le temps** : date de livraison, fuseaux et heure d'été, `Instant`
@@ -290,4 +288,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.17.1 Appeler la bibliothèque C : `build.rs`, `unsafe extern`, E0133, coût d'un appel
   - [x] II.17.2 Écrire du code `unsafe` : `separer_mut`, `SAFETY`, `get_unchecked` mesuré
   - [x] II.17.3 Miri : quatre défauts, une branche supprimée par l'optimiseur
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.1 Le texte** (`content/docs/bibliotheque/texte/`)
+  - [x] Fil rouge : les libellés de produits, saisis, importés, copiés-collés
+  - [x] III.1.1 Caractères, graphèmes, normalisation : deux « Café », `from_utf8`, la casse
+  - [x] III.1.2 Formater : options, `f.pad`, aligner avec `unicode-width`
+  - [x] III.1.3 Construire un texte : 100 018 allocations contre 1, slugs
   - [x] Relecture, puis fusion dans `develop`

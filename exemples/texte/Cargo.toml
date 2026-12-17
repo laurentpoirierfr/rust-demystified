@@ -1,0 +1,13 @@
+# Chapitre III.1 : le texte.
+[package]
+name = "texte"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+unicode-width = "0.2"

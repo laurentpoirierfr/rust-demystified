@@ -72,6 +72,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.15 | `content/docs/langage/modules/visibilite/demo.sh` | arbre des modules, visibilité refusée dans la crate et depuis une autre crate, tests et exemples de documentation, fonctionnalité optionnelle, `cargo package` (un `resultats.txt` par page) | Rust |
 | II.16 | `content/docs/langage/macros/declaratives/demo.sh` | `catalogue!`, `compte!`, `plus_port!`, dix tests générés, `#[derive(Fiche)]`, refus, compilation de `syn` mesurée, expansion (un `resultats.txt` par page) | Rust |
 | II.17 | `content/docs/langage/ffi/appeler-c/demo.sh` | bibliothèque C appelée par une API sûre, coût des appels, `get_unchecked` mesuré, quatre défauts `unsafe` en release, en debug et sous Miri (un `resultats.txt` par page) | Rust, cc, Miri |
+| III.1 | `content/docs/bibliotheque/texte/caracteres/demo.sh` | normalisation, graphèmes et casse, options de format et alignement, export CSV mesuré en allocations, slugs (un `resultats.txt` par page) | Rust |
 
 ## Licence
 

@@ -36,6 +36,7 @@ séparément.
   - **II.16** [Les macros](langage/macros/)
   - **II.17** [FFI, unsafe et Miri](langage/ffi/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
+  - **III.1** [Le texte](bibliotheque/texte/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**

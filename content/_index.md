@@ -58,7 +58,7 @@ devient un lien quand il est publié.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- **III.1** Texte : `String` et `&str`, UTF-8, formatage, `Display` et `Debug`.
+- **III.1** [Texte](docs/bibliotheque/texte/) : `String` et `&str`, UTF-8, formatage, `Display` et `Debug`.
 - **III.2** Fichiers et flux : `Read`, `Write`, `BufRead`, `std::fs` et `std::path`.
 - **III.3** Le temps : `std::time`, et les dates et fuseaux avec jiff ou chrono.
 - **III.4** Sérialisation : serde, JSON, et les attributs qui adaptent un format.
