@@ -42,6 +42,7 @@ séparément.
   - **III.4** [La sérialisation](bibliotheque/serialisation/)
   - **III.5** [Tokio](bibliotheque/tokio/)
   - **III.6** [HTTP](bibliotheque/http/)
+  - **III.7** [Les traces](bibliotheque/traces/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**

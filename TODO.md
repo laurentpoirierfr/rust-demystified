@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.7 Journalisation et traces** : tracing, spans d'une commande,
-  champs structurés, sans données sensibles
 - [ ] **III.8 Les tests** : tests de table, doctests, proptest sur le calcul
   du total, criterion, PostgreSQL avec testcontainers
 - [ ] **III.9 Tour d'horizon** : uuid, rand, regex, clap, sqlx, rayon
@@ -315,4 +313,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.6.1 Le catalogue avec axum : routes, extracteurs, `IntoResponse`, statuts
   - [x] III.6.2 Appeler le paiement avec reqwest : délai, tentatives, idempotence, annulation du gestionnaire
   - [x] III.6.3 Sous charge : débit et latences, un client partagé contre un client par requête
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.7 Les traces** (`content/docs/bibliotheque/traces/`)
+  - [x] Fil rouge : retrouver toutes les lignes d'une commande, sans données personnelles
+  - [x] III.7.1 Des événements structurés : niveaux, cibles, filtres, JSON, coût
+  - [x] III.7.2 Les spans d'une commande : `#[instrument]`, futurs concurrents, couche des durées
+  - [x] III.7.3 Pas de données sensibles : fuite par `Debug`, `skip_all`, `Secret<T>` et E0277
   - [x] Relecture, puis fusion dans `develop`

@@ -26,6 +26,9 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.6** [HTTP](http/) : le catalogue exposé avec axum, le paiement appelé
   avec reqwest : délais, nouvelles tentatives, clé d'idempotence (3 débits
   sans, 1 avec), débit sous charge et réserve de connexions.
+- **III.7** [Les traces](traces/) : les journaux d'une commande avec tracing :
+  événements structurés et filtrés, JSON, coût mesuré, spans de tâches
+  concurrentes, une couche maison, aucune donnée sensible.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

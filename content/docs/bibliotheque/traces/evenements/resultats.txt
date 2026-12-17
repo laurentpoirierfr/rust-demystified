@@ -1,0 +1,26 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. des événements structurés
+-- cargo run --release --bin evenements
+-- filtre "info"
+ INFO evenements: commande acceptée numero=1042 total_centimes=3690
+ INFO evenements: commande acceptée numero=1043 total_centimes=250000
+ WARN evenements: montant inhabituel numero=1043 total_centimes=250000
+-- filtre "debug"
+DEBUG stock: réservation du stock numero=1042 articles=2
+ INFO evenements: commande acceptée numero=1042 total_centimes=3690
+DEBUG stock: réservation du stock numero=1043 articles=1
+ INFO evenements: commande acceptée numero=1043 total_centimes=250000
+ WARN evenements: montant inhabituel numero=1043 total_centimes=250000
+-- filtre "warn,stock=debug"
+DEBUG stock: réservation du stock numero=1042 articles=2
+DEBUG stock: réservation du stock numero=1043 articles=1
+ WARN evenements: montant inhabituel numero=1043 total_centimes=250000
+-- format JSON, filtre "info"
+{"level":"INFO","fields":{"message":"commande acceptée","numero":1043,"total_centimes":250000},"target":"evenements"}
+{"level":"WARN","fields":{"message":"montant inhabituel","numero":1043,"total_centimes":250000},"target":"evenements"}
+-- coût par appel, filtre "info", sortie vers io::sink
+   debug!, désactivé                       0.7 ns
+   info!, formaté et écrit               600.0 ns
+   format! de la même ligne               38.7 ns
+
