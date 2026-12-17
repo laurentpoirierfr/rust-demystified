@@ -1,0 +1,21 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. sous charge
+-- cargo run --release --bin charge
+   concurrence   8 :  80300 requêtes/s · médiane    80 µs · p99   230 µs
+-- 40 000 GET /produits/1, un client partagé, serveur et client dans le même processus
+   concurrence   1 :  30500 requêtes/s · médiane    30 µs · p99    60 µs
+   concurrence   8 :  82900 requêtes/s · médiane    80 µs · p99   200 µs
+   concurrence  64 : 165200 requêtes/s · médiane   350 µs · p99   600 µs
+-- 1 000 requêtes l'une après l'autre
+   un client partagé         40 ms · 1 connexion(s) TCP
+   un client par requête    120 ms · 1000 connexion(s) TCP
+-- cargo run --release --bin charge
+   concurrence   8 :  76800 requêtes/s · médiane    90 µs · p99   220 µs
+-- 40 000 GET /produits/1, un client partagé, serveur et client dans le même processus
+   concurrence   1 :  30700 requêtes/s · médiane    30 µs · p99    50 µs
+   concurrence   8 :  85600 requêtes/s · médiane    80 µs · p99   200 µs
+   concurrence  64 : 170700 requêtes/s · médiane   350 µs · p99   600 µs
+-- 1 000 requêtes l'une après l'autre
+   un client partagé         40 ms · 1 connexion(s) TCP
+   un client par requête    110 ms · 1000 connexion(s) TCP

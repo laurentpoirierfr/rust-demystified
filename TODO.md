@@ -55,22 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.1 Texte** : libellés de produits accentués, `chars()` et octets,
-  `format!`, `Display`
-- [ ] **III.2 Fichiers et flux** : importer un catalogue CSV, `BufReader`,
-  lecture ligne à ligne, chemins
-- [ ] **III.3 Le temps** : date de livraison, fuseaux et heure d'été, `Instant`
-  et `SystemTime`, jiff
-- [ ] **III.4 Sérialisation** : la commande en JSON, `#[serde(rename)]`,
-  énumérations étiquetées, montants exacts
-- [ ] **III.5 Tokio** : tâches, canaux, `timeout`, annulation et arrêt propre
-- [ ] **III.6 HTTP** : appeler le service de paiement avec reqwest, exposer le
-  catalogue avec axum
-- [ ] **III.7 Journalisation et traces** : tracing, spans d'une commande,
-  champs structurés, sans données sensibles
-- [ ] **III.8 Les tests** : tests de table, doctests, proptest sur le calcul
-  du total, criterion, PostgreSQL avec testcontainers
-- [ ] **III.9 Tour d'horizon** : uuid, rand, regex, clap, sqlx, rayon
 
 ### Partie IV — L'évolution de Rust
 
@@ -290,4 +274,58 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.17.1 Appeler la bibliothèque C : `build.rs`, `unsafe extern`, E0133, coût d'un appel
   - [x] II.17.2 Écrire du code `unsafe` : `separer_mut`, `SAFETY`, `get_unchecked` mesuré
   - [x] II.17.3 Miri : quatre défauts, une branche supprimée par l'optimiseur
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.1 Le texte** (`content/docs/bibliotheque/texte/`)
+  - [x] Fil rouge : les libellés de produits, saisis, importés, copiés-collés
+  - [x] III.1.1 Caractères, graphèmes, normalisation : deux « Café », `from_utf8`, la casse
+  - [x] III.1.2 Formater : options, `f.pad`, aligner avec `unicode-width`
+  - [x] III.1.3 Construire un texte : 100 018 allocations contre 1, slugs
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.2 Fichiers et flux** (`content/docs/bibliotheque/fichiers/`)
+  - [x] Fil rouge : le catalogue CSV d'un million de lignes déposé chaque nuit
+  - [x] III.2.1 Lire : d'un coup ou ligne à ligne, mémoire et appels `read` mesurés
+  - [x] III.2.2 Écrire : 8 111 110 `write` sans tampon, 4 249 avec, `flush`
+  - [x] III.2.3 Chemins et erreurs : `Path`, E0308, erreurs avec fichier et ligne
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.3 Le temps** (`content/docs/bibliotheque/temps/`)
+  - [x] Fil rouge : « commandez avant 14 h, livré en 2 jours ouvrés »
+  - [x] III.3.1 Deux horloges : `Instant`, `SystemTime`, `Duration`, E0308
+  - [x] III.3.2 La date de livraison : dates civiles, fériés, heure limite à Paris
+  - [x] III.3.3 Fuseaux et heure d'été : `Gap`, `Fold`, + 1 jour contre + 24 h
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.4 La sérialisation** (`content/docs/bibliotheque/serialisation/`)
+  - [x] Fil rouge : la commande envoyée au service de facturation
+  - [x] III.4.1 La commande en JSON : attributs, erreurs avec position, E0277
+  - [x] III.4.2 Les énumérations : externe, interne, adjacente, sans étiquette
+  - [x] III.4.3 Montants exacts et débit : f64 contre centimes et `Decimal`, emprunt mesuré
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.5 Tokio** (`content/docs/bibliotheque/tokio/`)
+  - [x] Fil rouge : le service de préparation de l'entrepôt
+  - [x] III.5.1 Des tâches qui ne bloquent pas : battements perdus, `spawn_blocking`, `Rc` refusé
+  - [x] III.5.2 Canaux et délais : `mpsc` borné, `oneshot`, `watch`, `timeout`
+  - [x] III.5.3 L'arrêt propre : SIGINT et SIGTERM, `CancellationToken`, `TaskTracker`, délai de grâce
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.6 HTTP** (`content/docs/bibliotheque/http/`)
+  - [x] Fil rouge : exposer le catalogue, appeler la banque
+  - [x] III.6.1 Le catalogue avec axum : routes, extracteurs, `IntoResponse`, statuts
+  - [x] III.6.2 Appeler le paiement avec reqwest : délai, tentatives, idempotence, annulation du gestionnaire
+  - [x] III.6.3 Sous charge : débit et latences, un client partagé contre un client par requête
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.7 Les traces** (`content/docs/bibliotheque/traces/`)
+  - [x] Fil rouge : retrouver toutes les lignes d'une commande, sans données personnelles
+  - [x] III.7.1 Des événements structurés : niveaux, cibles, filtres, JSON, coût
+  - [x] III.7.2 Les spans d'une commande : `#[instrument]`, futurs concurrents, couche des durées
+  - [x] III.7.3 Pas de données sensibles : fuite par `Debug`, `skip_all`, `Secret<T>` et E0277
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.8 Les tests** (`content/docs/bibliotheque/tests/`)
+  - [x] Fil rouge : le total du panier, juste sur tous les exemples
+  - [x] III.8.1 Tests unitaires et doctests : tables de cas, seuils des deux côtés
+  - [x] III.8.2 Des propriétés plutôt que des exemples : oracle, réduction, valeurs extrêmes, debug contre release
+  - [x] III.8.3 Une vraie base, et un banc d'essai : testcontainers et PostgreSQL 18, criterion
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.9 Tour d'horizon** (`content/docs/bibliotheque/horizon/`)
+  - [x] Fil rouge : l'outillage de la boutique
+  - [x] III.9.1 clap, uuid et regex : ligne de commande typée, v7 triable, ReDoS évité
+  - [x] III.9.2 sqlx et PostgreSQL : lignes typées, paramètres liés, transaction et `for update`
+  - [x] III.9.3 rand et rayon : graine fixe, `par_iter` mesuré, et quand il ne paie pas
   - [x] Relecture, puis fusion dans `develop`

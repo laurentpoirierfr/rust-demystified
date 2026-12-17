@@ -1,0 +1,53 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. la commande en JSON
+-- cargo run --release --bin json
+-- serde_json::to_string_pretty
+{
+  "id": 1042,
+  "client": "Alice Martin",
+  "lignes": [
+    {
+      "reference": "REF-1",
+      "quantite": 1,
+      "prixUnitaire": "34.90"
+    },
+    {
+      "reference": "REF-2",
+      "quantite": 10,
+      "prixUnitaire": "0.20"
+    }
+  ],
+  "paiement": {
+    "type": "carte",
+    "derniers_chiffres": "9012"
+  },
+  "cadeau": false
+}
+-- relue == commande : true ; total 36.90 €
+-- to_string : 232 octets
+-- JSON envoyés par d'autres services
+   champ facultatif absent  Ok : code_promo None, cadeau false
+   champ inconnu            Err : unknown field `remise`, expected one of `id`, `client`, `lignes`, `paiement`, `codePromo`, `cadeau` at line 1 column 90
+   champ manquant           Err : missing field `client` at line 1 column 65
+   mauvais type             Err : invalid type: string "7", expected u64 at line 1 column 9
+   montant en nombre        Err : invalid type: floating point `34.9`, expected un montant en chaîne, comme "34.90" at line 1 column 88
+   paiement inconnu         Err : unknown variant `cheque`, expected one of `carte`, `virement`, `bon_achat` at line 1 column 64
+-- cargo build --features refus --example sans_derive
+error[E0277]: the trait bound `Commande: serde::Serialize` is not satisfied
+    --> serialisation/refus/sans_derive.rs:8:42
+     |
+   8 |     println!("{}", serde_json::to_string(&c).unwrap());
+     |                    --------------------- ^^ unsatisfied trait bound
+     |                    |
+     |                    required by a bound introduced by this call
+     |
+help: the trait `serde_core::ser::Serialize` is not implemented for `Commande`
+    --> serialisation/refus/sans_derive.rs:2:1
+     |
+   2 | struct Commande {
+     | ^^^^^^^^^^^^^^^
+     = note: for local types consider adding `#[derive(serde::Serialize)]` to your `Commande` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+     = help: the following other types implement trait `serde_core::ser::Serialize`:
+

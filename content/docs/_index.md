@@ -36,6 +36,15 @@ séparément.
   - **II.16** [Les macros](langage/macros/)
   - **II.17** [FFI, unsafe et Miri](langage/ffi/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
+  - **III.1** [Le texte](bibliotheque/texte/)
+  - **III.2** [Fichiers et flux](bibliotheque/fichiers/)
+  - **III.3** [Le temps](bibliotheque/temps/)
+  - **III.4** [La sérialisation](bibliotheque/serialisation/)
+  - **III.5** [Tokio](bibliotheque/tokio/)
+  - **III.6** [HTTP](bibliotheque/http/)
+  - **III.7** [Les traces](bibliotheque/traces/)
+  - **III.8** [Les tests](bibliotheque/tests/)
+  - **III.9** [Tour d'horizon](bibliotheque/horizon/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**

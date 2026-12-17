@@ -1,0 +1,22 @@
+# Chapitre III.7 : tracing.
+[package]
+name = "traces"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[features]
+# Seulement pour montrer le refus : cargo build --features refus --example secret_affiche
+refus = []
+
+[[example]]
+name = "secret_affiche"
+path = "refus/secret_affiche.rs"
+required-features = ["refus"]

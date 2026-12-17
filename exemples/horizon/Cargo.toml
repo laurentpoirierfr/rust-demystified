@@ -1,0 +1,17 @@
+# Chapitre III.9 : tour d'horizon.
+[package]
+name = "horizon"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rand = "0.10"
+rayon = "1"
+regex = "1"
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "postgres", "derive", "macros"] }
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4", "v7"] }

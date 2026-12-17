@@ -1,0 +1,97 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. propriétés avec proptest
+-- cargo test --test proprietes -- --test-threads=1
+running 6 tests
+test egal_a_l_oracle ... ok
+test naif_egal_a_l_oracle ... ignored, montre l'échec de la version naïve
+test naif_egal_a_l_oracle_extremes ... ignored, montre l'échec de la version naïve
+test naif_ne_panique_jamais ... ignored, montre l'échec de la version naïve
+test remise_invalide_refusee ... ok
+test une_remise_ne_fait_jamais_payer_plus ... ok
+test result: ok. 3 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in …s
+-- cargo test  --test proprietes -- --ignored --test-threads=1
+running 3 tests
+test naif_egal_a_l_oracle ... ok
+test naif_egal_a_l_oracle_extremes ... FAILED
+test naif_ne_panique_jamais ... FAILED
+failures:
+---- naif_egal_a_l_oracle_extremes stdout ----
+thread 'naif_egal_a_l_oracle_extremes' (…) panicked at tests-boutique/tests/proprietes.rs:48:1:
+Test failed: attempt to multiply with overflow.
+minimal failing input: lignes = [
+    Ligne {
+        prix_centimes: 6187092,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 3280970575,
+    },
+], remise = 0
+	successes: 9
+	local rejects: 0
+	global rejects: 0
+---- naif_ne_panique_jamais stdout ----
+thread 'naif_ne_panique_jamais' (…) panicked at tests-boutique/tests/proprietes.rs:48:1:
+Test failed: attempt to subtract with overflow.
+minimal failing input: lignes = [], remise = 101
+	successes: 0
+	local rejects: 0
+	global rejects: 0
+failures:
+    naif_egal_a_l_oracle_extremes
+    naif_ne_panique_jamais
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 3 filtered out; finished in …s
+-- cargo test --release --test proprietes -- --ignored --test-threads=1
+running 3 tests
+test naif_egal_a_l_oracle ... ok
+test naif_egal_a_l_oracle_extremes ... FAILED
+test naif_ne_panique_jamais ... ok
+failures:
+---- naif_egal_a_l_oracle_extremes stdout ----
+thread 'naif_egal_a_l_oracle_extremes' (…) panicked at tests-boutique/tests/proprietes.rs:48:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `Some(3764641654060623)`,
+ right: `Some(188232082391156140)` at tests-boutique/tests/proprietes.rs:66.
+minimal failing input: lignes = [
+    Ligne {
+        prix_centimes: 6187092,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 4294967295,
+    },
+    Ligne {
+        prix_centimes: 10000000,
+        quantite: 3280970575,
+    },
+], remise = 0
+	successes: 9
+	local rejects: 0
+	global rejects: 0
+failures:
+    naif_egal_a_l_oracle_extremes
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in …s
+

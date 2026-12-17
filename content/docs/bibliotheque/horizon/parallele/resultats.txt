@@ -1,0 +1,27 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. rand et rayon
+-- cargo run --release --bin parallele
+-- 5 000 000 commandes tirées avec la graine 2026 en 316 ms ; la première : [(15041, 1)]
+   threads de rayon : 16
+-- somme des totaux : 749992392048 (séquentiel) = 749992392048 (parallèle) : true
+   iter       45.5 ms
+   par_iter   15.4 ms  (× 3.0)
+-- tri des 5 000 000 totaux
+   sort_unstable       85.4 ms
+   par_sort_unstable   24.3 ms  (× 3.5)
+-- 1 000 commandes seulement, 1 000 fois
+   iter        4.0 ms
+   par_iter   23.3 ms  (× 0.2)
+-- cargo run --release --bin parallele
+-- 5 000 000 commandes tirées avec la graine 2026 en 326 ms ; la première : [(15041, 1)]
+   threads de rayon : 16
+-- somme des totaux : 749992392048 (séquentiel) = 749992392048 (parallèle) : true
+   iter       46.7 ms
+   par_iter   13.9 ms  (× 3.4)
+-- tri des 5 000 000 totaux
+   sort_unstable       87.7 ms
+   par_sort_unstable   24.1 ms  (× 3.6)
+-- 1 000 commandes seulement, 1 000 fois
+   iter        3.4 ms
+   par_iter   24.2 ms  (× 0.1)

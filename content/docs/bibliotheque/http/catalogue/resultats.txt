@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. le catalogue avec axum
+-- cargo run --release --bin catalogue
+-- GET /produits/1 
+   200 OK
+   {"id":1,"nom":"Moulin à café","prix_centimes":3490,"stock":1}
+-- GET /produits/42 
+   404 Not Found
+   {"erreur":"produit 42 inconnu"}
+-- GET /produits/abc 
+   400 Bad Request
+   Invalid URL: Cannot parse `abc` to a `u32`
+-- POST /commandes {"produit":1,"quantite":1}
+   201 Created · Location: /commandes/1001
+   {"numero":1001,"total_centimes":3490}
+-- POST /commandes {"produit":1,"quantite":1}
+   409 Conflict
+   {"erreur":"stock insuffisant pour le produit 1 : 0 disponibles"}
+-- POST /commandes {"produit":2}
+   422 Unprocessable Entity
+   Failed to deserialize the JSON body into the target type: missing field `quantite` at line 1 column 13
+-- POST /commandes {"produit":2,"quantite":-3}
+   422 Unprocessable Entity
+   Failed to deserialize the JSON body into the target type: quantite: invalid value: integer `-3`, expected u32 at line 1 column 26
+-- DELETE /produits/1 
+   405 Method Not Allowed
+

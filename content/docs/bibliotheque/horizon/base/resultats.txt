@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. sqlx et PostgreSQL
+-- PostgreSQL 18.7 dans un conteneur, port 55439
+-- cargo run --release --bin stock_sqlx
+-- query_as : des lignes typées
+   Produit { id: 1, reference: "CAF-0042", nom: "Moulin à café", stock: 1 }
+   Produit { id: 2, reference: "CAF-0007", nom: "Filtres papier", stock: 500 }
+-- un paramètre lié n'est jamais du SQL
+   reference = "x' or '1'='1" : 0 produit
+-- un type Rust qui ne correspond pas à la colonne
+   error occurred while decoding column "stock": mismatched types; Rust type `i64` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+-- 20 commandes simultanées pour le dernier moulin, 10 connexions
+   1 acceptée, stock final 0, en 28 ms ; connexions ouvertes : 10
+

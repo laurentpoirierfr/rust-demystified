@@ -1,0 +1,22 @@
+# Chapitre III.4 : la sérialisation.
+[package]
+name = "serialisation"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+# Seulement pour montrer le refus du compilateur : cargo build --features refus --example sans_derive
+refus = []
+
+[[example]]
+name = "sans_derive"
+path = "refus/sans_derive.rs"
+required-features = ["refus"]

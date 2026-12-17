@@ -1,0 +1,19 @@
+# Chapitre III.8 : les tests.
+[package]
+name = "tests-boutique"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bench]]
+name = "total"
+harness = false
+
+[dev-dependencies]
+criterion = "0.8"
+proptest = "1"
+testcontainers-modules = { version = "0.16", features = ["postgres"] }
+tokio = { version = "1", features = ["full"] }
+tokio-postgres = "0.7"

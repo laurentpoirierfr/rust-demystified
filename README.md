@@ -72,6 +72,15 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.15 | `content/docs/langage/modules/visibilite/demo.sh` | arbre des modules, visibilité refusée dans la crate et depuis une autre crate, tests et exemples de documentation, fonctionnalité optionnelle, `cargo package` (un `resultats.txt` par page) | Rust |
 | II.16 | `content/docs/langage/macros/declaratives/demo.sh` | `catalogue!`, `compte!`, `plus_port!`, dix tests générés, `#[derive(Fiche)]`, refus, compilation de `syn` mesurée, expansion (un `resultats.txt` par page) | Rust |
 | II.17 | `content/docs/langage/ffi/appeler-c/demo.sh` | bibliothèque C appelée par une API sûre, coût des appels, `get_unchecked` mesuré, quatre défauts `unsafe` en release, en debug et sous Miri (un `resultats.txt` par page) | Rust, cc, Miri |
+| III.1 | `content/docs/bibliotheque/texte/caracteres/demo.sh` | normalisation, graphèmes et casse, options de format et alignement, export CSV mesuré en allocations, slugs (un `resultats.txt` par page) | Rust |
+| III.2 | `content/docs/bibliotheque/fichiers/lire/demo.sh` | écrire et relire un catalogue d'un million de lignes de plusieurs façons, temps, mémoire et appels système comptés par strace, chemins et erreurs d'import (un `resultats.txt` par page) | Rust, strace, Linux |
+| III.3 | `content/docs/bibliotheque/temps/horloges/demo.sh` | horloges et durées, date de livraison en jours ouvrés depuis plusieurs fuseaux, changements d'heure (un `resultats.txt` par page) | Rust, tzdata |
+| III.4 | `content/docs/bibliotheque/serialisation/json/demo.sh` | la commande en JSON et les erreurs de lecture, représentations des énumérations, montants exacts, 100 000 commandes écrites et relues avec allocations comptées (un `resultats.txt` par page) | Rust |
+| III.5 | `content/docs/bibliotheque/tokio/taches/demo.sh` | appel bloquant contre `spawn_blocking`, chaîne de préparation avec canaux et délais, arrêt propre sur signaux envoyés par le script (un `resultats.txt` par page) | Rust, Linux |
+| III.6 | `content/docs/bibliotheque/http/catalogue/demo.sh` | catalogue axum interrogé avec reqwest, paiement avec délais, tentatives et clé d'idempotence, débit et connexions sous charge, sur 127.0.0.1 (un `resultats.txt` par page) | Rust |
+| III.7 | `content/docs/bibliotheque/traces/evenements/demo.sh` | événements filtrés en texte et en JSON et leur coût, spans de trois commandes concurrentes, fuite et protection des données sensibles (un `resultats.txt` par page) | Rust |
+| III.8 | `content/docs/bibliotheque/tests/unitaires/demo.sh` | tests en table et doctests, propriétés proptest (échecs de la version naïve en debug et en release), PostgreSQL 18 par testcontainers, banc criterion (un `resultats.txt` par page) | Rust, Docker ou Podman |
+| III.9 | `content/docs/bibliotheque/horizon/outils/demo.sh` | outil clap et identifiants uuid, regex comparée au moteur de Python, sqlx sur un PostgreSQL 18 jetable, rand et rayon (un `resultats.txt` par page) | Rust, python3, Podman ou Docker |
 
 ## Licence
 

@@ -1,0 +1,20 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. fuseaux et heure d'été
+-- cargo run --release --bin fuseaux
+-- un même instant : 2026-05-12T07:15:00Z
+   Europe/Paris      2026-05-12 09:15 CEST (UTC+02:00)
+   America/Montreal  2026-05-12 03:15 EDT (UTC-04:00)
+   Asia/Tokyo        2026-05-12 16:15 JST (UTC+09:00)
+-- passage à l'heure d'été : dimanche 29 mars 2026, 2 h → 3 h
+   2 h 30 : Gap { before: 01:00:00, after: 02:00:00 }
+   to_zoned(2 h 30) = 2026-03-29T03:30:00+02:00[Europe/Paris]
+   en mode strict : Err("error converting datetime to instant in time zone Europe/Paris: datetime is ambiguous since it falls into a gap between offsets +01 and +02")
+-- retour à l'heure d'hiver : dimanche 25 octobre 2026, 3 h → 2 h
+   2 h 30 : Fold { before: 02:00:00, after: 01:00:00 }
+   première : 2026-10-25T02:30:00+02:00[Europe/Paris]
+   seconde  : 2026-10-25T02:30:00+01:00[Europe/Paris]
+-- une commande la veille du changement d'heure, samedi 28 mars 2026 à 10 h
+   + 1 jour   = 2026-03-29T10:00:00+02:00[Europe/Paris]
+   + 24 h     = 2026-03-29T11:00:00+02:00[Europe/Paris]
+   durée réelle du dimanche 29 mars : 23h

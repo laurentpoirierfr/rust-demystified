@@ -50,6 +50,3 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.17** [FFI, unsafe et Miri](ffi/) : une bibliothèque de taxes en C
   derrière une API sûre, `unsafe` et ses abstractions, quatre comportements
   indéfinis trouvés par Miri.
-
-*Les chapitres suivants sont en cours de rédaction : voir la table des
-matières prévue dans la [préface](../../).*

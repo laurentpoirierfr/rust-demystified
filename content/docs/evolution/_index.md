@@ -8,5 +8,5 @@ weight: 4
 
 De Rust 1.0 à Rust 1.100 : la stabilité sans stagnation, les éditions 2015, 2018, 2021 et 2024, et ce que chacune a changé.
 
-*Les chapitres de cette partie sont en cours de rédaction : voir la table des
+*Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

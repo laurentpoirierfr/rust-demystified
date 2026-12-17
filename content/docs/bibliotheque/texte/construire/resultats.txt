@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. construire un texte
+-- cargo run --release --bin construire
+-- un export CSV de 100000 lignes
+   texte = texte + &format!(…)        3078890 octets · 100018 allocations ·  12.5 ms
+   texte.push_str(&format!(…))        3078890 octets · 100018 allocations ·  11.8 ms
+   writeln!(texte, …)                 3078890 octets ·     20 allocations ·   9.0 ms
+   writeln! + with_capacity           3078890 octets ·      1 allocations ·   9.0 ms
+-- slugs
+   Théière en fonte, 1,2 L    → theiere-en-fonte-1-2-l
+   Œuf à la coque             → oeuf-a-la-coque
+   Café Éthiopie — 250 g      → cafe-ethiopie-250-g
+     --Café--                 → cafe
+-- cargo run --release --bin construire
+-- un export CSV de 100000 lignes
+   texte = texte + &format!(…)        3078890 octets · 100018 allocations ·  12.0 ms
+   texte.push_str(&format!(…))        3078890 octets · 100018 allocations ·  12.6 ms
+   writeln!(texte, …)                 3078890 octets ·     20 allocations ·   9.0 ms
+   writeln! + with_capacity           3078890 octets ·      1 allocations ·   9.0 ms
+-- slugs
+   Théière en fonte, 1,2 L    → theiere-en-fonte-1-2-l
+   Œuf à la coque             → oeuf-a-la-coque
+   Café Éthiopie — 250 g      → cafe-ethiopie-250-g
+     --Café--                 → cafe

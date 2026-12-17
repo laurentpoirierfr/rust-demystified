@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. l'arrêt propre
+-- arret 200 ; kill -INT après 330 ms
+   0 ms : démarrage, préparation 200 ms
+   330 ms : SIGINT reçu
+   330 ms : accueil fermé après 7 commandes
+   330 ms : 4 commandes en préparation, attente (1 s au plus)
+   500 ms : arrêt propre, 7/7 commandes terminées
+-- arret 3000 ; kill -TERM après 330 ms
+   0 ms : démarrage, préparation 3000 ms
+   330 ms : SIGTERM reçu
+   330 ms : accueil fermé après 7 commandes
+   330 ms : 7 commandes en préparation, attente (1 s au plus)
+   1330 ms : délai dépassé, arrêt forcé, 0/7 commandes terminées

@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. écrire
+-- cargo run --release --bin ecrire -- ~/tmp/sortie.csv direct
+   direct  34797890 octets ·  2428 ms
+-- cargo run --release --bin ecrire -- ~/tmp/sortie.csv tampon
+   tampon  34797890 octets ·    83 ms
+-- cargo run --release --bin ecrire -- ~/tmp/sortie.csv direct
+   direct  34797890 octets ·  2425 ms
+-- cargo run --release --bin ecrire -- ~/tmp/sortie.csv tampon
+   tampon  34797890 octets ·    81 ms
+-- appels système write sur le fichier (strace)
+   direct   8111110 appels write
+   tampon      4249 appels write
+

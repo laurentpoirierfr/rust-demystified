@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. canaux et délais
+-- cargo run --release --bin preparation
+-- 30 ms : cadence passée à 5 ms par article
+-- 90 ms : 20 commandes envoyées ; attente max pour envoyer : 20 ms (canal de 4 places)
+-- 130 ms : 20 réponses à temps ; commandes par préparateur [6, 9, 5]
+-- cargo run --release --bin preparation
+-- 30 ms : cadence passée à 5 ms par article
+-- 90 ms : 20 commandes envoyées ; attente max pour envoyer : 20 ms (canal de 4 places)
+-- 130 ms : 20 réponses à temps ; commandes par préparateur [6, 9, 5]
+

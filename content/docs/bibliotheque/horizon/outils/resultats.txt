@@ -1,0 +1,100 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. clap, uuid et regex
+-- cargo run --release --bin boutique -- --help
+Outils d'exploitation de la boutique
+
+Usage: boutique [OPTIONS] <COMMAND>
+
+Commands:
+  importer      Importe un catalogue
+  identifiants  Crée des identifiants de commande
+  help          Print this message or the help of the given subcommand(s)
+
+Options:
+  -v, --verbeux...  Plus de détails (-v, -vv)
+  -h, --help        Print help
+  -V, --version     Print version
+-- cargo run --release --bin boutique -- importer --help
+Importe un catalogue
+
+Usage: boutique importer [OPTIONS] <FICHIER>
+
+Arguments:
+  <FICHIER>  Le fichier à importer
+
+Options:
+      --essai            Vérifie sans rien écrire
+  -v, --verbeux...       Plus de détails (-v, -vv)
+      --format <FORMAT>  [default: csv] [possible values: csv, json]
+  -h, --help             Print help
+-- cargo run --release --bin boutique -- -vv importer catalogue.csv --essai
+import de catalogue.csv (Csv), à blanc, verbosité 2
+-- cargo run --release --bin boutique -- imprter catalogue.csv
+error: unrecognized subcommand 'imprter'
+
+  tip: a similar subcommand exists: 'importer'
+
+Usage: boutique [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+(code de sortie : 2)
+-- cargo run --release --bin boutique -- importer
+error: the following required arguments were not provided:
+  <FICHIER>
+
+Usage: boutique importer <FICHIER>
+
+For more information, try '--help'.
+(code de sortie : 2)
+-- cargo run --release --bin boutique -- importer catalogue.csv --format xml
+error: invalid value 'xml' for '--format <FORMAT>'
+  [possible values: csv, json]
+
+For more information, try '--help'.
+(code de sortie : 2)
+-- cargo run --release --bin boutique -- identifiants -n 500
+error: invalid value '500' for '-n <N>': 500 is not in 1..=100
+
+For more information, try '--help'.
+(code de sortie : 2)
+-- cargo run --release --bin boutique -- identifiants -n 5 --graine 7
+   n°1 befba86a-e9e0-4207-865f-7e24e8349d4e (version 4)
+   n°2 cdbc8b0f-4632-4424-99a0-dfa60568e28a (version 4)
+   n°3 b621629e-ad61-4245-a06b-b0bc4f577df3 (version 4)
+   n°4 d2f49798-ab0d-4b2c-8ade-5abea069bb41 (version 4)
+   n°5 a7975378-db74-4e20-ab71-7e602f2534b9 (version 4)
+   triés : n°[5, 3, 1, 2, 4]
+-- cargo run --release --bin boutique -- identifiants -n 5 --graine 7 --v7
+   n°1 019de368-f601-7efb-a86a-e9e0c207865f (version 7)
+   n°2 019de368-f602-7dbc-8b0f-4632842499a0 (version 7)
+   n°3 019de368-f603-7621-a29e-ad61c245e06b (version 7)
+   n°4 019de368-f604-72f4-9798-ab0deb2c8ade (version 7)
+   n°5 019de368-f605-7797-9378-db740e206b71 (version 7)
+   triés : n°[1, 2, 3, 4, 5]
+-- cargo run --release --bin motifs
+-- des références produit
+   "CAF-0042"        valide : rayon CAF, numéro 0042, variante None
+   "CAF-0042-noir"   valide : rayon CAF, numéro 0042, variante Some("noir")
+   "caf-0042"        invalide
+   "CAF-42"          invalide
+   "CAF-0042 "       invalide
+   "THÉ-0001"        invalide
+-- un motif piège : (a+)+$
+          25 « a » + b : find = None            en       600 ns
+          25 « a »     : find = Some(25)        en     16600 ns
+        1000 « a » + b : find = None            en       100 ns
+        1000 « a »     : find = Some(1000)      en      3800 ns
+      100000 « a » + b : find = None            en       100 ns
+      100000 « a »     : find = Some(100000)    en    358300 ns
+     1000000 « a » + b : find = None            en       400 ns
+     1000000 « a »     : find = Some(1000000)   en   4103300 ns
+-- ce que la crate regex refuse
+   (\w+) \1     error: backreferences are not supported
+   prix(?=€)    error: look-around, including look-ahead and look-behind, is not supported
+-- python3 : re.match(r"(a+)+$", "a" * n + "b")
+    18 « a » + b : None en     11 ms
+    20 « a » + b : None en     42 ms
+    22 « a » + b : None en    175 ms
+    24 « a » + b : None en    693 ms
+

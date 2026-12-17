@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. formater
+-- cargo run --release --bin formater
+-- options de format
+   [34,90 €] [     34,90 €] [34,90 €     ] [  34,90 €   ] [*****34,90 €] [+2,50 €]
+   [   1.235] [-0002.50] [ff] [0b101] [1.2345e3]
+   largeur en paramètre : [    Moulin] [       8]
+   Debug : Ligne { libelle: "Moulin", quantite: 2 }
+   Debug joli :
+Ligne {
+    libelle: "Filtre",
+    quantite: 10,
+}
+-- {:<16} compte des char
+   |Moulin          |   34,90 €|
+   |Théière         |   24,50 €|
+   |Café moulu     |    8,90 €|
+   |Thé 🍵           |    6,90 €|
+   |急須 (théière)    |   39,00 €|
+-- largeur d'affichage (unicode-width)
+   |Moulin          |   34,90 €|
+   |Théière         |   24,50 €|
+   |Café moulu      |    8,90 €|
+   |Thé 🍵          |    6,90 €|
+   |急須 (théière)  |   39,00 €|
+   Moulin           octets  6 · char  6 · colonnes  6
+   Théière          octets  9 · char  7 · colonnes  7
+   Café moulu      octets 12 · char 11 · colonnes 10
+   Thé 🍵            octets  9 · char  5 · colonnes  6
+   急須 (théière)     octets 18 · char 12 · colonnes 14
+

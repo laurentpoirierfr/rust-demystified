@@ -1,0 +1,33 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. les spans d'une commande
+-- cargo run --release --bin spans
+-- sans span
+ INFO stock réservé
+ INFO stock réservé
+ INFO stock réservé
+ INFO paiement accepté
+ INFO bon de préparation émis
+ INFO paiement accepté
+ INFO paiement accepté
+ INFO bon de préparation émis
+ INFO bon de préparation émis
+-- avec #[instrument]
+ INFO traiter{numero=1043 client="c-08"}:reserver: stock réservé articles=3
+ INFO traiter{numero=1044 client="c-23"}:reserver: stock réservé articles=1
+ INFO traiter{numero=1042 client="c-17"}:reserver: stock réservé articles=2
+ INFO traiter{numero=1043 client="c-08"}:payer{montant_centimes=3490}: paiement accepté
+ INFO traiter{numero=1043 client="c-08"}: bon de préparation émis
+ INFO traiter{numero=1044 client="c-23"}:payer{montant_centimes=3490}: paiement accepté
+ INFO traiter{numero=1042 client="c-17"}:payer{montant_centimes=3490}: paiement accepté
+ INFO traiter{numero=1044 client="c-23"}: bon de préparation émis
+ INFO traiter{numero=1042 client="c-17"}: bon de préparation émis
+-- une couche de plus : la durée de chaque span
+ INFO requete{methode="POST" chemin="/commandes"}:traiter{numero=1045 client="c-41"}:reserver: stock réservé articles=2
+   fin de reserver    0 ms
+ INFO requete{methode="POST" chemin="/commandes"}:traiter{numero=1045 client="c-41"}:payer{montant_centimes=3490}: paiement accepté
+   fin de payer      50 ms
+ INFO requete{methode="POST" chemin="/commandes"}:traiter{numero=1045 client="c-41"}: bon de préparation émis
+   fin de traiter    60 ms
+   fin de requete    60 ms
+
