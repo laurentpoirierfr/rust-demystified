@@ -19,6 +19,7 @@ séparément.
   - **I.6** [Cargo et ses outils](decouvrir/outils-cargo/)
 - **[Partie II — Le langage](langage/)**
   - **II.1** [Variables, mutabilité et types](langage/variables/)
+  - **II.2** [Expressions et contrôle de flux](langage/expressions/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

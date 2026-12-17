@@ -1,0 +1,23 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. les boucles
+-- cargo run --bin paiement
+-- commande 1042
+   essai 1 : délai dépassé, nouvel essai
+   essai 2 : délai dépassé, nouvel essai
+   essai 3 : accepté
+   référence : Some("PAY-7731")
+-- commande 1043
+   essai 1 : délai dépassé, nouvel essai
+   essai 2 : service indisponible, nouvel essai
+   essai 3 : délai dépassé, abandon
+   référence : None
+-- cargo run --bin entrepots
+   Filtre   : expédié depuis Lyon
+   Moulin   : expédié depuis Lille
+   Théière  : introuvable, commande incomplète
+   while : stock 0
+   (1..=4).sum() = 10
+   ligne 1 : Filtre
+   ligne 2 : Moulin
+   ligne 3 : Théière

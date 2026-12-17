@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. tout est expression
+-- rustc --edition 2024 refus/branches.rs
+error[E0308]: `if` and `else` have incompatible types
+ --> refus/branches.rs:5:49
+  |
+5 |     let frais = if montant >= 5000 { 0 } else { "4,90 €" };
+  |                                      -          ^^^^^^^^ expected integer, found `&str`
+  |                                      |
+  |                                      expected because of this
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+(code de sortie : 1)
+-- rustc --edition 2024 refus/point_virgule.rs
+error[E0308]: mismatched types
+ --> refus/point_virgule.rs:3:34
+  |
+3 | fn frais_france(grammes: u32) -> u32 {
+  |    ------------                  ^^^ expected `u32`, found `()`
+  |    |
+  |    implicitly returns `()` as its body has no tail or `return` expression
+4 |     if grammes <= 500 { 490 } else { 690 };
+  |                                           - help: remove this semicolon to return this value
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+(code de sortie : 1)
+

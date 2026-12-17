@@ -11,6 +11,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.1** [Variables, mutabilité et types](variables/) : liaisons immuables
   par défaut, masquage, conversions `as` et `TryFrom`, le débordement en
   `dev` et en `release`.
+- **II.2** [Expressions et contrôle de flux](expressions/) : blocs, `if` et
+  `match` qui rendent une valeur, exhaustivité, `loop` et `break` valeur.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

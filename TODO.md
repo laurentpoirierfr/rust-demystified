@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.2 Expressions et contrôle de flux** : calculer les frais de port,
-  `if` et `match` qui rendent une valeur, `loop` avec `break` valeur
 - [ ] **II.3 La possession** : le panier transmis à la commande, puis utilisé
   après le déplacement (erreur E0382) ; `Clone`, `Copy`, `Drop`
 - [ ] **II.4 Les emprunts** : deux fonctions lisent le panier, une le
@@ -222,4 +220,11 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
     `TryFrom`, `From`
   - [x] II.1.3 Le débordement : dev, release, `checked_`, coût mesuré
     d'`overflow-checks`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.2 Expressions et contrôle de flux** (`content/docs/langage/expressions/`,
+  `exemples/expressions/`)
+  - [x] Fil rouge : la grille des frais de port, le paiement réessayé
+  - [x] II.2.1 Tout est expression : blocs, `if`, le point-virgule
+  - [x] II.2.2 `match` : tuples, intervalles, gardes, exhaustivité
+  - [x] II.2.3 Les boucles : `loop` et `break` valeur, étiquettes, `for`
   - [x] Relecture, puis fusion dans `develop`
