@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.5 Les durées de vie** : une référence vers une ligne de commande
-  qui survit à la commande ; élision, `'static`
 - [ ] **II.6 Structures, énumérations et filtrage par motif** : l'état d'une
   commande (`EnAttente`, `Payee`, `Expediee`, `Annulee`), états impossibles
   rendus irreprésentables, exhaustivité de `match`
@@ -237,4 +235,12 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.4.1 Lire et modifier sans prendre : `&T`, `&mut T`, référence rendue
   - [x] II.4.2 La règle des emprunts : E0502, E0499, fin d'un emprunt
   - [x] II.4.3 Le data race : Go (résultat faux, `-race`) et Rust (E0499, atomique)
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.5 Les durées de vie** (`content/docs/langage/durees-de-vie/`,
+  `exemples/durees-de-vie/`)
+  - [x] Fil rouge : la ligne qui survit à la commande, l'import sans copie
+  - [x] II.5.1 Une référence qui survit : E0597, E0515
+  - [x] II.5.2 Les annotations : `'a`, E0106, élision
+  - [x] II.5.3 Les structures qui empruntent, et `'static` : allocations
+    comptées, E0373
   - [x] Relecture, puis fusion dans `develop`

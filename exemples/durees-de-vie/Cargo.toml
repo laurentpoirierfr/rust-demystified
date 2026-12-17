@@ -1,0 +1,13 @@
+# Chapitre II.5 : les durées de vie.
+[package]
+name = "durees-de-vie"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "durees"
+
+[dependencies]

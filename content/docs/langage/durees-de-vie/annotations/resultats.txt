@@ -1,0 +1,26 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. les annotations
+-- rustc --edition 2024 refus/sans_annotation.rs
+error[E0106]: missing lifetime specifier
+ --> refus/sans_annotation.rs:3:35
+  |
+3 | fn plus_long(a: &str, b: &str) -> &str {
+  |                 ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`
+help: consider introducing a named lifetime parameter
+  |
+3 | fn plus_long<'a>(a: &'a str, b: &'a str) -> &'a str {
+  |             ++++     ++          ++          ++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0106`.
+(code de sortie : 1)
+-- cargo run --release --bin etiquettes
+-- plus chère de 1042 et 1043 : Some("Café en grains")
+-- premier produit de 1042 : Some("Moulin")
+-- Etiquette { produit: "Moulin", centimes: 3490 }
+-- Etiquette { produit: "Café en grains", centimes: 4040 }
+
