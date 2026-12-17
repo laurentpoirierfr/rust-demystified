@@ -1,0 +1,17 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. les énumérations
+-- cargo run --release --bin representations
+-- par défaut (étiquette externe)
+   {"Carte":{"derniers_chiffres":"9012"}}
+   "Especes"
+-- #[serde(tag = "type")] (étiquette interne)
+   {"type":"Carte","derniers_chiffres":"9012"}
+   {"type":"Especes"}
+-- #[serde(tag = "type", content = "details")] (étiquette adjacente)
+   {"type":"Carte","details":{"derniers_chiffres":"9012"}}
+   {"type":"Especes"}
+-- #[serde(untagged)] (sans étiquette)
+   {"derniers_chiffres":"9012"}
+   null
+

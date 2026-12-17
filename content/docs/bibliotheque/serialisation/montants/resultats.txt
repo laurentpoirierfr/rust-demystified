@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. montants exacts et débit
+-- cargo run --release --bin montants
+-- 0.10 + 0.20 en f64 = 0.30000000000000004
+-- f64 : dix lignes à 0.10 = 0.9999999999999999 ; égal à 1.0 ? false
+   réécrit : {"prix":0.9999999999999999}
+-- Decimal : dix lignes à "0.10" = 1.00 ; égal à 1 ? true
+   réécrit : {"prix":"1.00"}
+-- Centimes : dix lignes à "0.10" = 1.00
+   réécrit : {"prix":"1.00"}
+   {"prix":"19.9"} : Err("montant invalide : \"19.9\" at line 1 column 14")
+   {"prix":19.9} : Err("invalid type: floating point `19.9`, expected un montant en chaîne, comme \"34.90\" at line 1 column 12")
+-- identifiant 9007199254740993 lu comme un f64 : 9007199254740992
+-- cargo run --release --bin debit
+-- 100 000 commandes de 3 lignes
+   écrire (to_string)                60 ms ·      19 allocations
+   30 Mo de JSON
+   relire, chaînes possédées         83 ms ·  700016 allocations
+   relire, chaînes empruntées        55 ms ·  100016 allocations
+   100000 et 100000 commandes relues
+-- cargo run --release --bin debit
+-- 100 000 commandes de 3 lignes
+   écrire (to_string)                60 ms ·      19 allocations
+   30 Mo de JSON
+   relire, chaînes possédées         84 ms ·  700016 allocations
+   relire, chaînes empruntées        54 ms ·  100016 allocations
+   100000 et 100000 commandes relues

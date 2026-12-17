@@ -39,6 +39,7 @@ séparément.
   - **III.1** [Le texte](bibliotheque/texte/)
   - **III.2** [Fichiers et flux](bibliotheque/fichiers/)
   - **III.3** [Le temps](bibliotheque/temps/)
+  - **III.4** [La sérialisation](bibliotheque/serialisation/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**

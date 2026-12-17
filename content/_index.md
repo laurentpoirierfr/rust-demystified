@@ -61,7 +61,7 @@ devient un lien quand il est publié.
 - **III.1** [Texte](docs/bibliotheque/texte/) : `String` et `&str`, UTF-8, formatage, `Display` et `Debug`.
 - **III.2** [Fichiers et flux](docs/bibliotheque/fichiers/) : `Read`, `Write`, `BufRead`, `std::fs` et `std::path`.
 - **III.3** [Le temps](docs/bibliotheque/temps/) : `std::time`, et les dates et fuseaux avec jiff ou chrono.
-- **III.4** Sérialisation : serde, JSON, et les attributs qui adaptent un format.
+- **III.4** [Sérialisation](docs/bibliotheque/serialisation/) : serde, JSON, et les attributs qui adaptent un format.
 - **III.5** Tokio : l'exécuteur asynchrone de référence, tâches, canaux, délais et annulation.
 - **III.6** HTTP : un client avec reqwest, un serveur avec axum.
 - **III.7** Journalisation et traces : tracing, ses spans et ses abonnés.

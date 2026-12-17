@@ -17,6 +17,9 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.3** [Le temps](temps/) : la date de livraison promise, `Instant` et
   `SystemTime`, jours ouvrés avec jiff, fuseaux, l'heure qui n'existe pas et
   le jour de 23 heures.
+- **III.4** [La sérialisation](serialisation/) : la commande en JSON avec
+  serde, attributs et erreurs situées, quatre représentations des
+  énumérations, montants exacts, lecture sans copie mesurée.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

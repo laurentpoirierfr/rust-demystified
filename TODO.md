@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.4 Sérialisation** : la commande en JSON, `#[serde(rename)]`,
-  énumérations étiquetées, montants exacts
 - [ ] **III.5 Tokio** : tâches, canaux, `timeout`, annulation et arrêt propre
 - [ ] **III.6 HTTP** : appeler le service de paiement avec reqwest, exposer le
   catalogue avec axum
@@ -302,4 +300,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.3.1 Deux horloges : `Instant`, `SystemTime`, `Duration`, E0308
   - [x] III.3.2 La date de livraison : dates civiles, fériés, heure limite à Paris
   - [x] III.3.3 Fuseaux et heure d'été : `Gap`, `Fold`, + 1 jour contre + 24 h
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.4 La sérialisation** (`content/docs/bibliotheque/serialisation/`)
+  - [x] Fil rouge : la commande envoyée au service de facturation
+  - [x] III.4.1 La commande en JSON : attributs, erreurs avec position, E0277
+  - [x] III.4.2 Les énumérations : externe, interne, adjacente, sans étiquette
+  - [x] III.4.3 Montants exacts et débit : f64 contre centimes et `Decimal`, emprunt mesuré
   - [x] Relecture, puis fusion dans `develop`
