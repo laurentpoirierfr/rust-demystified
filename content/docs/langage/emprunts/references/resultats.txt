@@ -1,0 +1,11 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), go1.27.4, 16 fils
+
+== 1. lire et modifier sans prendre
+-- cargo run --bin references
+-- deux emprunts partagés
+   total 6520 centimes, 4 articles
+-- après ajouter(&mut panier, …)
+   total 6540 centimes, 5 articles
+-- ligne la plus chère : 1 × Moulin
+-- taille d'une référence : &Panier 8 octets, &u32 8 octets, &str 16 octets
+

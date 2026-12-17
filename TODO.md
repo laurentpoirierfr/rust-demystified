@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.4 Les emprunts** : deux fonctions lisent le panier, une le
-  modifie ; E0499 et E0502 ; ce que le data race aurait donné en Go
 - [ ] **II.5 Les durées de vie** : une référence vers une ligne de commande
   qui survit à la commande ; élision, `'static`
 - [ ] **II.6 Structures, énumérations et filtrage par motif** : l'état d'une
@@ -232,4 +230,11 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.3.1 Un seul propriétaire : pile et tas, déplacement, E0382
   - [x] II.3.2 `Copy` et `Clone` : E0204, coût mesuré du clonage
   - [x] II.3.3 `Drop` : ordre de libération, `drop()`, panique et `abort`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.4 Les emprunts** (`content/docs/langage/emprunts/`,
+  `exemples/emprunts/`)
+  - [x] Fil rouge : le stock partagé par huit fils d'exécution
+  - [x] II.4.1 Lire et modifier sans prendre : `&T`, `&mut T`, référence rendue
+  - [x] II.4.2 La règle des emprunts : E0502, E0499, fin d'un emprunt
+  - [x] II.4.3 Le data race : Go (résultat faux, `-race`) et Rust (E0499, atomique)
   - [x] Relecture, puis fusion dans `develop`

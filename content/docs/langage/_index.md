@@ -15,6 +15,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   `match` qui rendent une valeur, exhaustivité, `loop` et `break` valeur.
 - **II.3** [La possession](possession/) : un seul propriétaire, le
   déplacement, `Copy` et `Clone` mesurés, `Drop` et les paniques.
+- **II.4** [Les emprunts](emprunts/) : `&` et `&mut`, plusieurs lecteurs ou
+  un seul écrivain, le data race refusé à la compilation, comparé à Go.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

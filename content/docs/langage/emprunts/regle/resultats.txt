@@ -1,0 +1,50 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), go1.27.4, 16 fils
+
+== 2. la règle : plusieurs lecteurs ou un seul écrivain
+-- rustc --edition 2024 refus/iteration.rs
+error[E0502]: cannot borrow `lignes` as mutable because it is also borrowed as immutable
+  --> refus/iteration.rs:13:13
+   |
+10 |       for ligne in &lignes {
+   |       -            -------
+   |       |            |
+   |       |            immutable borrow occurs here
+   |  _____|            immutable borrow later used here
+   | |
+11 | |         if ligne.produit == "Café en grains" {
+12 | |             // Offert : un filtre par paquet de café.
+13 | |             lignes.push(Ligne { produit: "Filtre".to_string(), quantite: ligne.quantite });
+   | |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+14 | |         }
+15 | |     }
+   | |_____- this for loop borrows `lignes` immutably, preventing mutation within its body
+   |
+   = help: consider using an index-based loop instead, or collecting modifications into a separate collection
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.
+(code de sortie : 1)
+-- cargo run --bin offerts
+   3 × Café en grains
+   1 × Moulin
+   3 × Filtre offert
+-- rustc --edition 2024 refus/deux_ecrivains.rs
+error[E0499]: cannot borrow `panier` as mutable more than once at a time
+ --> refus/deux_ecrivains.rs:5:21
+  |
+4 |     let client = &mut panier;
+  |                  ----------- first mutable borrow occurs here
+5 |     let promotion = &mut panier;
+  |                     ^^^^^^^^^^^ second mutable borrow occurs here
+6 |     client.push("Moulin".to_string());
+  |     ------ first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+(code de sortie : 1)
+-- cargo run --bin fin_emprunt
+première ligne : Moulin
+2 lignes
+
