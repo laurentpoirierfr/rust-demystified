@@ -1,0 +1,14 @@
+# Chapitre II.17 : FFI et unsafe.
+[package]
+name = "ffi"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+build = "build.rs"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1"

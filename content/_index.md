@@ -54,7 +54,7 @@ devient un lien quand il est publié.
 - **II.14** [La programmation asynchrone](docs/langage/asynchrone/) : `async` et `await`, les futures, l'exécuteur, et ce qu'ils coûtent.
 - **II.15** [Modules, crates et visibilité](docs/langage/modules/) : l'arborescence d'un paquet, `pub`, la publication sur crates.io.
 - **II.16** [Les macros](docs/langage/macros/) : déclaratives avec `macro_rules!`, procédurales, `derive`.
-- **II.17** `unsafe` et l'interface avec le C : ce que `unsafe` permet, ce qu'il promet, et la FFI.
+- **II.17** [`unsafe` et l'interface avec le C](docs/langage/ffi/) : ce que `unsafe` permet, ce qu'il promet, et la FFI.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 

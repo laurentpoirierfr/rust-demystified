@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.17 `unsafe` et l'interface avec le C** : appeler une bibliothèque C
-  de calcul de taxe ; ce que promet un bloc `unsafe`, Miri
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
@@ -286,4 +284,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.16.1 Les macros déclaratives : `catalogue!`, tests générés, récursion, hygiène
   - [x] II.16.2 Une macro procédurale : `#[derive(Fiche)]`, erreur sur mesure, coût de `syn`
   - [x] II.16.3 Voir l'expansion : 39 lignes devenues 93, `cargo expand`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.17 FFI, unsafe et Miri** (`content/docs/langage/ffi/`)
+  - [x] Fil rouge : la bibliothèque C de taxes de la comptabilité
+  - [x] II.17.1 Appeler la bibliothèque C : `build.rs`, `unsafe extern`, E0133, coût d'un appel
+  - [x] II.17.2 Écrire du code `unsafe` : `separer_mut`, `SAFETY`, `get_unchecked` mesuré
+  - [x] II.17.3 Miri : quatre défauts, une branche supprimée par l'optimiseur
   - [x] Relecture, puis fusion dans `develop`

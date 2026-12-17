@@ -71,6 +71,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.14 | `content/docs/langage/asynchrone/futures/demo.sh` | futures paresseuses et exécuteur minimal, mille e-mails avec Tokio, `join!` et `select!`, 10 000 attentes en threads ou en tâches : temps et mémoire (un `resultats.txt` par page) | Rust, Linux |
 | II.15 | `content/docs/langage/modules/visibilite/demo.sh` | arbre des modules, visibilité refusée dans la crate et depuis une autre crate, tests et exemples de documentation, fonctionnalité optionnelle, `cargo package` (un `resultats.txt` par page) | Rust |
 | II.16 | `content/docs/langage/macros/declaratives/demo.sh` | `catalogue!`, `compte!`, `plus_port!`, dix tests générés, `#[derive(Fiche)]`, refus, compilation de `syn` mesurée, expansion (un `resultats.txt` par page) | Rust |
+| II.17 | `content/docs/langage/ffi/appeler-c/demo.sh` | bibliothèque C appelée par une API sûre, coût des appels, `get_unchecked` mesuré, quatre défauts `unsafe` en release, en debug et sous Miri (un `resultats.txt` par page) | Rust, cc, Miri |
 
 ## Licence
 

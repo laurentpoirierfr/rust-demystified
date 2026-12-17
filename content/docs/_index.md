@@ -34,6 +34,7 @@ séparément.
   - **II.14** [La programmation asynchrone](langage/asynchrone/)
   - **II.15** [Modules et crates](langage/modules/)
   - **II.16** [Les macros](langage/macros/)
+  - **II.17** [FFI, unsafe et Miri](langage/ffi/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
