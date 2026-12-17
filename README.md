@@ -59,6 +59,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.2 | `content/docs/langage/expressions/expressions/demo.sh` | frais de port par `match`, paiement réessayé par `loop`, entrepôts et étiquettes, et les refus du compilateur (un `resultats.txt` par page) | Rust |
 | II.3 | `content/docs/langage/possession/proprietaire/demo.sh` | déplacement sans copie du tas, E0382 et E0204, coût d'un `clone()` de 100 000 lignes, `Drop` d'une réservation de stock, panique comprise (un `resultats.txt` par page) | Rust |
 | II.4 | `content/docs/langage/emprunts/references/demo.sh` | emprunts `&` et `&mut`, E0502 et E0499, le stock partagé par huit fils d'exécution : data race en Go (résultat faux, `-race`), refusé puis corrigé en Rust (un `resultats.txt` par page) | Rust, Go |
+| II.5 | `content/docs/langage/durees-de-vie/survie/demo.sh` | E0597, E0515, E0106 et E0373, l'import d'un million de lignes en empruntant ou en copiant (allocations comptées, temps) (un `resultats.txt` par page) | Rust |
 
 ## Licence
 
