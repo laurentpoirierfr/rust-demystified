@@ -1,0 +1,76 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. unsafe là où il faut, et la portée des temporaires
+-- rustc +stable --edition 2021 temoins/externe.rs
+-- ./prog
+écart 150 ; devise EUR ; total 3690
+-- rustc +stable --edition 2024 temoins/externe.rs
+error: extern blocks must be unsafe
+ --> temoins/externe.rs:2:1
+  |
+2 |   extern "C" {
+  |   ^
+  |   |
+  |  _help: needs `unsafe` before the extern keyword: `unsafe`
+  | |
+3 | |     fn abs(x: i32) -> i32;
+4 | | }
+  | |_^
+
+error: unsafe attribute used without unsafe
+ --> temoins/externe.rs:6:3
+  |
+6 | #[no_mangle]
+  |   ^^^^^^^^^ usage of unsafe attribute
+  |
+help: wrap the attribute in `unsafe(...)`
+  |
+6 | #[unsafe(no_mangle)]
+  |   +++++++         +
+
+error[E0133]: call to unsafe function `set_var` is unsafe and requires unsafe block
+  --> temoins/externe.rs:12:5
+   |
+12 |     std::env::set_var("BOUTIQUE_DEVISE", "EUR");
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+   |
+   = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0133`.
+(code de sortie : 1)
+-- cargo fix --edition
+--- avant
++++ après
+@@ -1,15 +1,16 @@
+ // Une fonction C, une variable d'environnement, un symbole exporté.
+-extern "C" {
++unsafe extern "C" {
+     fn abs(x: i32) -> i32;
+ }
+ 
+-#[no_mangle]
++#[unsafe(no_mangle)]
+ pub extern "C" fn total_centimes(a: u32, b: u32) -> u32 {
+     a + b
+ }
+ 
+ fn main() {
+-    std::env::set_var("BOUTIQUE_DEVISE", "EUR");
++    // FIXME: Audit that the environment access only happens in single-threaded code.
++    unsafe { std::env::set_var("BOUTIQUE_DEVISE", "EUR") };
+     let ecart = unsafe { abs(-150) };
+     println!("écart {} ; devise {} ; total {}", ecart, std::env::var("BOUTIQUE_DEVISE").unwrap(), total_centimes(3490, 200));
+ }
+-- cargo run (édition 2024)
+écart 150 ; devise EUR ; total 3690
+-- rustc +stable --edition 2021 temoins/verrou.rs
+-- ./prog
+verrou encore tenu : un lock() ici bloquerait pour toujours
+fin de la commande
+-- rustc +stable --edition 2024 temoins/verrou.rs
+-- ./prog
+réapprovisionné : verrou obtenu
+fin de la commande
+
