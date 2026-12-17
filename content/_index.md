@@ -65,7 +65,7 @@ devient un lien quand il est publié.
 - **III.5** [Tokio](docs/bibliotheque/tokio/) : l'exécuteur asynchrone de référence, tâches, canaux, délais et annulation.
 - **III.6** [HTTP](docs/bibliotheque/http/) : un client avec reqwest, un serveur avec axum.
 - **III.7** [Journalisation et traces](docs/bibliotheque/traces/) : tracing, ses spans et ses abonnés.
-- **III.8** Les tests : tests unitaires, d'intégration et de documentation, proptest, criterion, testcontainers.
+- **III.8** [Les tests](docs/bibliotheque/tests/) : tests unitaires, d'intégration et de documentation, proptest, criterion, testcontainers.
 - **III.9** Tour d'horizon : uuid, rand, regex, clap, sqlx, rayon.
 
 ### Partie IV — L'évolution de Rust

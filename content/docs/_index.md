@@ -43,6 +43,7 @@ séparément.
   - **III.5** [Tokio](bibliotheque/tokio/)
   - **III.6** [HTTP](bibliotheque/http/)
   - **III.7** [Les traces](bibliotheque/traces/)
+  - **III.8** [Les tests](bibliotheque/tests/)
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
 - **[Partie VI — Exercices corrigés](exercices/)**

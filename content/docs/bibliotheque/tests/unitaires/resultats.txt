@@ -1,0 +1,16 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. tests unitaires et doctests
+-- cargo test --lib -- --test-threads=1
+running 3 tests
+test tests::frais_de_port_table ... ok
+test tests::panier_vide ... ok
+test tests::remise_totale ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in …s
+-- cargo test --doc
+running 2 tests
+test tests-boutique/src/lib.rs - total (line 32) ... ok
+test tests-boutique/src/lib.rs - total (line 19) ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in …s
+all doctests ran in 0.13s; merged doctests compilation took 0.13s
+

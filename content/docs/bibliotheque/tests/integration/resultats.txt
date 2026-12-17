@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. une vraie base, et un banc d'essai
+-- cargo test --test stock_postgres -- --ignored --nocapture --test-threads=1
+running 2 tests
+test lire_puis_ecrire_survend ...    PostgreSQL 18 prêt en 2.3 s
+   lire puis écrire : 2 commandes acceptées, stock final 0
+ok
+test update_conditionnel_vend_une_fois ...    PostgreSQL 18 prêt en 2.1 s
+   update conditionnel, 20 commandes simultanées : 1 acceptée, stock final 0
+ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in …s
+-- cargo bench --bench total
+naif/10                 time:   [5.4513 ns 5.4788 ns 5.5216 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high severe
+verifie/10              time:   [15.534 ns 15.569 ns 15.606 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  2 (2.00%) low mild
+  3 (3.00%) high mild
+  2 (2.00%) high severe
+naif/1000               time:   [263.75 ns 264.23 ns 264.72 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+verifie/1000            time:   [1.1098 µs 1.2095 µs 1.3069 µs]
+Found 11 outliers among 100 measurements (11.00%)
+  11 (11.00%) high severe

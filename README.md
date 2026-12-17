@@ -79,6 +79,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | III.5 | `content/docs/bibliotheque/tokio/taches/demo.sh` | appel bloquant contre `spawn_blocking`, chaîne de préparation avec canaux et délais, arrêt propre sur signaux envoyés par le script (un `resultats.txt` par page) | Rust, Linux |
 | III.6 | `content/docs/bibliotheque/http/catalogue/demo.sh` | catalogue axum interrogé avec reqwest, paiement avec délais, tentatives et clé d'idempotence, débit et connexions sous charge, sur 127.0.0.1 (un `resultats.txt` par page) | Rust |
 | III.7 | `content/docs/bibliotheque/traces/evenements/demo.sh` | événements filtrés en texte et en JSON et leur coût, spans de trois commandes concurrentes, fuite et protection des données sensibles (un `resultats.txt` par page) | Rust |
+| III.8 | `content/docs/bibliotheque/tests/unitaires/demo.sh` | tests en table et doctests, propriétés proptest (échecs de la version naïve en debug et en release), PostgreSQL 18 par testcontainers, banc criterion (un `resultats.txt` par page) | Rust, Docker ou Podman |
 
 ## Licence
 

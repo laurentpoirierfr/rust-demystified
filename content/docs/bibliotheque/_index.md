@@ -29,6 +29,10 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.7** [Les traces](traces/) : les journaux d'une commande avec tracing :
   événements structurés et filtrés, JSON, coût mesuré, spans de tâches
   concurrentes, une couche maison, aucune donnée sensible.
+- **III.8** [Les tests](tests/) : le total du panier : tables de cas et
+  doctests, proptest contre un oracle avec valeurs extrêmes (une facture 50
+  fois trop basse en release), le dernier moulin sur PostgreSQL avec
+  testcontainers, criterion.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

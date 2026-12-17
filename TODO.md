@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.8 Les tests** : tests de table, doctests, proptest sur le calcul
-  du total, criterion, PostgreSQL avec testcontainers
 - [ ] **III.9 Tour d'horizon** : uuid, rand, regex, clap, sqlx, rayon
 
 ### Partie IV — L'évolution de Rust
@@ -319,4 +317,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.7.1 Des événements structurés : niveaux, cibles, filtres, JSON, coût
   - [x] III.7.2 Les spans d'une commande : `#[instrument]`, futurs concurrents, couche des durées
   - [x] III.7.3 Pas de données sensibles : fuite par `Debug`, `skip_all`, `Secret<T>` et E0277
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.8 Les tests** (`content/docs/bibliotheque/tests/`)
+  - [x] Fil rouge : le total du panier, juste sur tous les exemples
+  - [x] III.8.1 Tests unitaires et doctests : tables de cas, seuils des deux côtés
+  - [x] III.8.2 Des propriétés plutôt que des exemples : oracle, réduction, valeurs extrêmes, debug contre release
+  - [x] III.8.3 Une vraie base, et un banc d'essai : testcontainers et PostgreSQL 18, criterion
   - [x] Relecture, puis fusion dans `develop`
