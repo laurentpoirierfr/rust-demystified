@@ -65,6 +65,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.8 | `content/docs/langage/traits/definir/demo.sh` | paiement en plusieurs moyens, coût des appels générique, `dyn` et énumération sur 10 millions de moyens, traits standard, refus E0046, E0117, E0038 et E0277 (un `resultats.txt` par page) | Rust |
 | II.9 | `content/docs/langage/generiques/fonctions/demo.sh` | dépôt générique, contraintes refusées, identifiants typés, 60 types en générique ou en `dyn` : taille du binaire, compilation, copies (un `resultats.txt` par page) | Rust, binutils |
 | II.10 | `content/docs/langage/iterateurs/fermetures/demo.sh` | fermetures et captures, paresse des itérateurs, chiffre d'affaires par catégorie, boucle contre itérateurs mesurés et comparés en assembleur (un `resultats.txt` par page) | Rust, Python 3 |
+| II.11 | `content/docs/langage/collections/catalogue/demo.sh` | catalogue en `HashMap`, recherche par référence sur 100 à 1 000 000 de produits (parcours, dichotomie, SipHash, FNV, `BTreeMap`), tris, UTF-8 et allocations (un `resultats.txt` par page) | Rust |
 
 ## Licence
 

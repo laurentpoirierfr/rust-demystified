@@ -28,6 +28,7 @@ séparément.
   - **II.8** [Les traits](langage/traits/)
   - **II.9** [Les génériques](langage/generiques/)
   - **II.10** [Closures et itérateurs](langage/iterateurs/)
+  - **II.11** [Collections et chaînes](langage/collections/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

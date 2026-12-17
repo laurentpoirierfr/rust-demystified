@@ -1,0 +1,72 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. le catalogue dans une HashMap
+-- cargo run --release --bin catalogue
+-- 12 produits indexés par référence
+   REF-000003 : Produit 3 à 1140 centimes
+   REF-999999 : None
+-- stock par catégorie, HashMap : ordre arbitraire
+   café      87
+   filtres  136
+   moulins   99
+   thé       18
+-- la même, en BTreeMap : ordre des clés
+   café      87
+   filtres  136
+   moulins   99
+   thé       18
+-- cargo run --release --bin recherche
+-- 100 produits
+   Vec, parcours            100 trouvés ·     190.3 ns par recherche
+   Vec trié, dichotomie    1000 trouvés ·      71.5 ns par recherche
+   HashMap (SipHash)       1000 trouvés ·      24.6 ns par recherche
+   HashMap (FNV)           1000 trouvés ·      18.2 ns par recherche
+   BTreeMap                1000 trouvés ·      59.6 ns par recherche
+-- 10000 produits
+   Vec, parcours            100 trouvés ·   17700.0 ns par recherche
+   Vec trié, dichotomie    1000 trouvés ·     241.0 ns par recherche
+   HashMap (SipHash)       1000 trouvés ·      35.4 ns par recherche
+   HashMap (FNV)           1000 trouvés ·      21.6 ns par recherche
+   BTreeMap                1000 trouvés ·     166.4 ns par recherche
+-- 1000000 produits
+   Vec, parcours            100 trouvés · 2932549.2 ns par recherche
+   Vec trié, dichotomie    1000 trouvés ·     536.6 ns par recherche
+   HashMap (SipHash)       1000 trouvés ·      66.8 ns par recherche
+   HashMap (FNV)           1000 trouvés ·      38.0 ns par recherche
+   BTreeMap                1000 trouvés ·     293.1 ns par recherche
+-- cargo run --release --bin recherche
+-- 100 produits
+   Vec, parcours            100 trouvés ·     161.0 ns par recherche
+   Vec trié, dichotomie    1000 trouvés ·      60.8 ns par recherche
+   HashMap (SipHash)       1000 trouvés ·      20.1 ns par recherche
+   HashMap (FNV)           1000 trouvés ·      15.5 ns par recherche
+   BTreeMap                1000 trouvés ·      50.7 ns par recherche
+-- 10000 produits
+   Vec, parcours            100 trouvés ·   16003.2 ns par recherche
+   Vec trié, dichotomie    1000 trouvés ·     212.7 ns par recherche
+   HashMap (SipHash)       1000 trouvés ·      30.8 ns par recherche
+   HashMap (FNV)           1000 trouvés ·      19.3 ns par recherche
+   BTreeMap                1000 trouvés ·     146.8 ns par recherche
+-- 1000000 produits
+   Vec, parcours            100 trouvés · 2767460.2 ns par recherche
+   Vec trié, dichotomie    1000 trouvés ·     531.6 ns par recherche
+   HashMap (SipHash)       1000 trouvés ·      67.8 ns par recherche
+   HashMap (FNV)           1000 trouvés ·      38.0 ns par recherche
+   BTreeMap                1000 trouvés ·     299.5 ns par recherche
+-- rustc --edition 2024 refus/cle_emprunt.rs
+error[E0502]: cannot borrow `catalogue` as mutable because it is also borrowed as immutable
+  --> refus/cle_emprunt.rs:11:5
+   |
+ 8 |     for (i, r) in catalogue.iter().enumerate() {
+   |                   --------- immutable borrow occurs here
+...
+11 |     catalogue.clear();
+   |     ^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+12 |     println!("{:?}", index.get("REF-000001"));
+   |                      ----- immutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.
+(code de sortie : 1)
+

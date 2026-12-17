@@ -30,6 +30,9 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.10** [Closures et itérateurs](iterateurs/) : le chiffre d'affaires par
   catégorie, `Fn`, `FnMut`, `FnOnce`, la paresse, boucle et itérateurs
   comparés jusqu'au code machine.
+- **II.11** [Collections et chaînes](collections/) : le catalogue en
+  `HashMap`, cinq recherches mesurées, les ordres de tri, `String`, `&str` et
+  UTF-8.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

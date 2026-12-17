@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.11 Les collections** : catalogue en `HashMap`, tri des commandes,
-  `String` ou `&str`, l'indexation d'une chaîne UTF-8 qui ne compile pas
 - [ ] **II.12 Les pointeurs intelligents** : la catégorie et ses produits,
   l'arbre des catégories, `Rc<RefCell<…>>` et le cycle qui fuit, `Weak`
 - [ ] **II.13 La concurrence sans crainte** : le dernier moulin en stock vendu
@@ -263,4 +261,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.10.1 Les fermetures : `Fn`, `FnMut`, `FnOnce`, `move`, E0507
   - [x] II.10.2 Des itérateurs paresseux : adaptateurs, consommateurs, `fold`
   - [x] II.10.3 Boucle ou itérateurs : temps égal, 49 instructions chacun
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.11 Collections et chaînes** (`content/docs/langage/collections/`)
+  - [x] Fil rouge : le catalogue, ses références, catégories et noms accentués
+  - [x] II.11.1 Le catalogue dans une `HashMap` : `entry`, ordre, E0502, recherches mesurées
+  - [x] II.11.2 Les ordres de tri : stabilité, `then_with`, `Reverse`, octets et accents
+  - [x] II.11.3 `String`, `&str` et UTF-8 : E0277, tranche coupée, allocations comptées
   - [x] Relecture, puis fusion dans `develop`
