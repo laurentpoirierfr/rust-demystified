@@ -38,10 +38,10 @@ devient un lien quand il est publié.
 
 ### Partie II — Le langage
 
-- **II.1** Variables, mutabilité et types : liaisons immuables par défaut, types scalaires et composés, inférence, masquage.
-- **II.2** Expressions et contrôle de flux : tout est expression, `if`, `loop`, `while`, `for`, et les blocs qui rendent une valeur.
-- **II.3** La possession : un seul propriétaire, le déplacement, la copie, et `Drop`.
-- **II.4** Les emprunts : références partagées ou exclusives, et la règle qui empêche les accès concurrents.
+- **II.1** [Variables, mutabilité et types](docs/langage/variables/) : liaisons immuables par défaut, types scalaires et composés, inférence, masquage.
+- **II.2** [Expressions et contrôle de flux](docs/langage/expressions/) : tout est expression, `if`, `loop`, `while`, `for`, et les blocs qui rendent une valeur.
+- **II.3** [La possession](docs/langage/possession/) : un seul propriétaire, le déplacement, la copie, et `Drop`.
+- **II.4** [Les emprunts](docs/langage/emprunts/) : références partagées ou exclusives, et la règle qui empêche les accès concurrents.
 - **II.5** Les durées de vie : ce que le compilateur vérifie, les annotations, et quand les écrire.
 - **II.6** Structures, énumérations et filtrage par motif : types algébriques, `match`, `if let`, `let else`.
 - **II.7** Gestion des erreurs : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.

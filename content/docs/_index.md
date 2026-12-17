@@ -18,6 +18,10 @@ séparément.
   - **I.5** [Premier programme](decouvrir/premier-programme/)
   - **I.6** [Cargo et ses outils](decouvrir/outils-cargo/)
 - **[Partie II — Le langage](langage/)**
+  - **II.1** [Variables, mutabilité et types](langage/variables/)
+  - **II.2** [Expressions et contrôle de flux](langage/expressions/)
+  - **II.3** [La possession](langage/possession/)
+  - **II.4** [Les emprunts](langage/emprunts/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

@@ -52,14 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.1 Variables, mutabilité et types** : le prix d'un produit,
-  immuable par défaut ; entiers et débordement (débogage ou release)
-- [ ] **II.2 Expressions et contrôle de flux** : calculer les frais de port,
-  `if` et `match` qui rendent une valeur, `loop` avec `break` valeur
-- [ ] **II.3 La possession** : le panier transmis à la commande, puis utilisé
-  après le déplacement (erreur E0382) ; `Clone`, `Copy`, `Drop`
-- [ ] **II.4 Les emprunts** : deux fonctions lisent le panier, une le
-  modifie ; E0499 et E0502 ; ce que le data race aurait donné en Go
 - [ ] **II.5 Les durées de vie** : une référence vers une ligne de commande
   qui survit à la commande ; élision, `'static`
 - [ ] **II.6 Structures, énumérations et filtrage par motif** : l'état d'une
@@ -215,4 +207,34 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] I.6.2 La qualité du code : fmt, clippy, doc sur un brouillon
   - [x] I.6.3 Fonctionnalités et espaces de travail : `json`, `cargo tree`,
     `-p` et `--workspace`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.1 Variables, mutabilité et types** (`content/docs/langage/variables/`,
+  `exemples/variables/`)
+  - [x] Fil rouge : le dernier moulin, un `u32` qui déborde
+  - [x] II.1.1 Les liaisons : `let`, `mut`, masquage, `const` et `static`
+  - [x] II.1.2 Les types et l'inférence : scalaires, composés, `as`,
+    `TryFrom`, `From`
+  - [x] II.1.3 Le débordement : dev, release, `checked_`, coût mesuré
+    d'`overflow-checks`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.2 Expressions et contrôle de flux** (`content/docs/langage/expressions/`,
+  `exemples/expressions/`)
+  - [x] Fil rouge : la grille des frais de port, le paiement réessayé
+  - [x] II.2.1 Tout est expression : blocs, `if`, le point-virgule
+  - [x] II.2.2 `match` : tuples, intervalles, gardes, exhaustivité
+  - [x] II.2.3 Les boucles : `loop` et `break` valeur, étiquettes, `for`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.3 La possession** (`content/docs/langage/possession/`,
+  `exemples/possession/`)
+  - [x] Fil rouge : le panier devient une commande, la réservation de stock
+  - [x] II.3.1 Un seul propriétaire : pile et tas, déplacement, E0382
+  - [x] II.3.2 `Copy` et `Clone` : E0204, coût mesuré du clonage
+  - [x] II.3.3 `Drop` : ordre de libération, `drop()`, panique et `abort`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.4 Les emprunts** (`content/docs/langage/emprunts/`,
+  `exemples/emprunts/`)
+  - [x] Fil rouge : le stock partagé par huit fils d'exécution
+  - [x] II.4.1 Lire et modifier sans prendre : `&T`, `&mut T`, référence rendue
+  - [x] II.4.2 La règle des emprunts : E0502, E0499, fin d'un emprunt
+  - [x] II.4.3 Le data race : Go (résultat faux, `-race`) et Rust (E0499, atomique)
   - [x] Relecture, puis fusion dans `develop`

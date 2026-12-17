@@ -1,0 +1,60 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), go1.27.4, 16 fils
+
+== 3. le data race : Go, puis Rust
+-- Go : go run ./cmd/stock (100 000 - 8 × 12 500, attendu : 0)
+   essai 1 : stock final 47355
+   essai 2 : stock final 60949
+   essai 3 : stock final 54797
+   essai 4 : stock final 39572
+   essai 5 : stock final 56859
+-- Go : go run ./cmd/panier (8 goroutines, une map)
+   exécution 1 : fatal error: concurrent map writes
+   exécution 2 : fatal error: concurrent map writes
+   exécution 3 : fatal error: concurrent map writes
+-- Go : go run -race ./cmd/stock
+==================
+WARNING: DATA RACE
+Read at 0x… by goroutine …:
+  main.main.func1()
+      ~/Projects/rust-demystified/exemples/emprunts/go/cmd/stock/main.go:17 +0x…
+
+Previous write at 0x… by goroutine …:
+   essai 1 : stock final 23961
+Found 2 data race(s)
+(code de sortie : 66)
+-- Rust : la même boucle, sans protection
+-- rustc --edition 2024 refus/fils.rs
+error[E0499]: cannot borrow `stock` as mutable more than once at a time
+   --> refus/fils.rs:8:21
+    |
+  6 |       thread::scope(|s| {
+    |                      - has type `&'1 Scope<'1, '_>`
+  7 |           for _ in 0..8 {
+  8 |               s.spawn(|| {
+    |               -       ^^ `stock` was mutably borrowed here in the previous iteration of the loop
+    |  _____________|
+    | |
+  9 | |                 for _ in 0..12_500 {
+ 10 | |                     stock -= 1;
+    | |                     ----- borrows occur due to use of `stock` in closure
+ 11 | |                 }
+ 12 | |             });
+    | |______________- argument requires that `stock` is borrowed for `'1`
+    |
+note: requirement that the value outlives `'1` introduced here
+   --> ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/thread/scoped.rs:203:35
+    |
+203 |         F: FnOnce() -> T + Send + 'scope,
+    |                                   ^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+(code de sortie : 1)
+-- Rust : avec un compteur atomique
+-- cargo run --bin stock
+   essai 1 : stock final 0
+   essai 2 : stock final 0
+   essai 3 : stock final 0
+   essai 4 : stock final 0
+   essai 5 : stock final 0

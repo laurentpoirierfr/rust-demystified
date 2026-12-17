@@ -55,6 +55,10 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | I.4 | `content/docs/decouvrir/installation/rustup/demo.sh` | installer Rust dans un conteneur Debian, fixer la chaîne d'un projet, un binaire statique musl (écrit un `resultats.txt` par page) | Docker ou Podman, réseau |
 | I.5 | `content/docs/decouvrir/premier-programme/programme/demo.sh` | de `cargo new` à `cargo add` : le total faux en `f64`, le test qui échoue, la correction par `rust_decimal` (un `resultats.txt` par page) | Rust, réseau |
 | I.6 | `content/docs/decouvrir/outils-cargo/construire/demo.sh` | profils dev, release et distribution mesurés, fmt, clippy et doc sur un brouillon, fonctionnalité `json`, espace de travail (un `resultats.txt` par page) | Rust, réseau |
+| II.1 | `content/docs/langage/variables/liaisons/demo.sh` | liaisons, inférence et conversions refusées ou surprenantes, le stock qui déborde en dev et en release, coût d'`overflow-checks` (un `resultats.txt` par page) | Rust |
+| II.2 | `content/docs/langage/expressions/expressions/demo.sh` | frais de port par `match`, paiement réessayé par `loop`, entrepôts et étiquettes, et les refus du compilateur (un `resultats.txt` par page) | Rust |
+| II.3 | `content/docs/langage/possession/proprietaire/demo.sh` | déplacement sans copie du tas, E0382 et E0204, coût d'un `clone()` de 100 000 lignes, `Drop` d'une réservation de stock, panique comprise (un `resultats.txt` par page) | Rust |
+| II.4 | `content/docs/langage/emprunts/references/demo.sh` | emprunts `&` et `&mut`, E0502 et E0499, le stock partagé par huit fils d'exécution : data race en Go (résultat faux, `-race`), refusé puis corrigé en Rust (un `resultats.txt` par page) | Rust, Go |
 
 ## Licence
 

@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. Copy et Clone
+-- cargo run --release --bin copie
+-- Copy : stock = 3, copie = 3
+-- Clone : même tampon sur le tas : false, totaux 3490 et 3490
+-- 100 000 lignes, meilleur de 7 passages
+   déplacer :     0.018 µs
+   cloner   :  3377.560 µs
+-- rustc --edition 2024 refus/copy_string.rs
+error[E0204]: the trait `Copy` cannot be implemented for this type
+ --> refus/copy_string.rs:4:8
+  |
+3 | #[derive(Clone, Copy)]
+  |                 ---- in this derive macro expansion
+4 | struct Ligne {
+  |        ^^^^^
+5 |     produit: String,
+  |     --------------- this field does not implement `Copy`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0204`.
+(code de sortie : 1)
+
