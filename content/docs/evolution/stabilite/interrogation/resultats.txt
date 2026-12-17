@@ -1,0 +1,78 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. l'opérateur ?
+-- rustc 1.12.0 (3191fbae9 2016-09-23)
+-- rustc +1.12.0 temoins/interrogation.rs
+error: the `?` operator is not stable (see issue #31436)
+ --> temoins/interrogation.rs:7:5
+  |
+7 |     File::open(chemin)?.read_to_string(&mut texte)?;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: the `?` operator is not stable (see issue #31436)
+ --> temoins/interrogation.rs:7:5
+  |
+7 |     File::open(chemin)?.read_to_string(&mut texte)?;
+  |     ^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 2 previous errors
+
+(code de sortie : 101)
+-- rustc 1.13.0 (2c6933acc 2016-11-07)
+-- rustc +1.13.0 temoins/interrogation.rs
+-- ./prog
+836 octets lus
+-- rustc +stable --edition 2015 temoins/essai.rs
+warning: use of deprecated macro `try`: use the `?` operator instead
+ --> temoins/essai.rs:7:5
+  |
+7 |     try!(try!(File::open(chemin)).read_to_string(&mut texte));
+  |     ^^^
+  |
+  = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated macro `try`: use the `?` operator instead
+ --> temoins/essai.rs:7:10
+  |
+7 |     try!(try!(File::open(chemin)).read_to_string(&mut texte));
+  |          ^^^
+
+warning: 2 warnings emitted
+
+-- ./prog
+erreur : No such file or directory (os error 2)
+-- rustc +stable --edition 2018 temoins/essai.rs
+error: use of deprecated `try` macro
+ --> temoins/essai.rs:7:5
+  |
+7 |     try!(try!(File::open(chemin)).read_to_string(&mut texte));
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: in the 2018 edition `try` is a reserved keyword, and the `try!()` macro is deprecated
+help: you can use the `?` operator instead
+  |
+7 -     try!(try!(File::open(chemin)).read_to_string(&mut texte));
+7 +     try!(File::open(chemin)).read_to_string(&mut texte)?;
+  |
+help: alternatively, you can still access the deprecated `try!()` macro using the "raw identifier" syntax
+  |
+7 |     r#try!(try!(File::open(chemin)).read_to_string(&mut texte));
+  |     ++
+
+warning: unused import: `std::fs::File`
+ --> temoins/essai.rs:2:5
+  |
+2 | use std::fs::File;
+  |     ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Read`
+ --> temoins/essai.rs:3:21
+  |
+3 | use std::io::{self, Read};
+  |                     ^^^^
+
+error: aborting due to 1 previous error; 2 warnings emitted
+
+(code de sortie : 1)

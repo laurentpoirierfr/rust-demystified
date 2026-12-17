@@ -58,7 +58,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie IV — L'évolution de Rust
 
-- [ ] **IV.1 De Rust 1.0 à l'édition 2018**
 - [ ] **IV.2 L'édition 2018**
 - [ ] **IV.3 L'édition 2021**
 - [ ] **IV.4 L'édition 2024**
@@ -328,4 +327,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.9.1 clap, uuid et regex : ligne de commande typée, v7 triable, ReDoS évité
   - [x] III.9.2 sqlx et PostgreSQL : lignes typées, paramètres liés, transaction et `for update`
   - [x] III.9.3 rand et rayon : graine fixe, `par_iter` mesuré, et quand il ne paie pas
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.1 De Rust 1.0 à l'édition 2018** (`content/docs/evolution/stabilite/`)
+  - [x] Fil rouge : le code de 2015 de la boutique, onze ans plus tard
+  - [x] IV.1.1 La promesse de stabilité : même programme avec 1.0.0 et 1.100.1, `overflowing_literals`
+  - [x] IV.1.2 Le train de six semaines : 42,1 jours par version, E0554 sur stable, nightly
+  - [x] IV.1.3 L'opérateur ? : 1.12 contre 1.13, `try!`, `r#try`, les éditions
   - [x] Relecture, puis fusion dans `develop`

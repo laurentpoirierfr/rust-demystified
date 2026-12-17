@@ -1,0 +1,27 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. le train de six semaines
+-- cargo run --bin train -- 1.0.0=2015-05-13 1.12.0=2016-09-23 1.13.0=2016-11-07 1.100.1=2026-11-25
+   version    prévue (1.0 + n × 6 semaines)   compilateur   écart
+   1.0.0      2015-05-15                      2015-05-13    -2 j
+   1.12.0     2016-09-30                      2016-09-23    -7 j
+   1.13.0     2016-11-11                      2016-11-07    -4 j
+   1.100.1    2026-11-13                      2026-11-25    +12 j
+   de 1.0 à 1.100 : 100 versions en 4214 jours, 42.1 jours chacune
+-- rustc 1.100.1 (20ddd0171 2026-11-25)
+-- rustc +stable --edition 2024 temoins/porte.rs
+error[E0554]: `#![feature]` may not be used on the stable release channel
+ --> temoins/porte.rs:2:1
+  |
+2 | #![feature(try_blocks)]
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0554`.
+(code de sortie : 1)
+-- rustc 1.102.0-nightly (09a4ad6b6 2026-12-16)
+-- rustc +nightly --edition 2024 temoins/porte.rs
+-- ./prog
+Ok(3690)
+
