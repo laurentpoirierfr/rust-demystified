@@ -1,0 +1,43 @@
+== cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+== 3. cargo test
+   Compiling panier v0.1.0 (~/projets/panier)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/lib.rs (target/debug/build/panier/c6093c2d3ef76f11/out/panier-c6093c2d3ef76f11)
+
+running 2 tests
+test tests::accepte_deux_points_dans_le_nom ... ok
+test tests::refuse_une_quantite_en_lettres ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/panier/13baa56ed7bc74c7/out/panier-13baa56ed7bc74c7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/panier.rs (target/debug/build/panier/a9f12f90f7d8ab4e/out/panier-a9f12f90f7d8ab4e)
+
+running 1 test
+test total_du_panier ... FAILED
+
+failures:
+
+---- total_du_panier stdout ----
+
+thread 'total_du_panier' (419753) panicked at tests/panier.rs:11:5:
+assertion `left == right` failed
+  left: "30.499999999999996"
+ right: "30.50"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    total_du_panier
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test panier`
+(code de sortie : 101)
+

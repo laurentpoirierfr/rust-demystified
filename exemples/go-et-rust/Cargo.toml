@@ -1,0 +1,8 @@
+# Chapitre I.3 : les mêmes programmes en Rust (ici) et en Go (go/).
+[package]
+name = "go-et-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false

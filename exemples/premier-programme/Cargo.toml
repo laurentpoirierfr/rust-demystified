@@ -1,0 +1,12 @@
+# Chapitre I.5 : le programme « panier », dans sa version finale. La première
+# version, avec des f64, est dans etapes/flottant/ (rejouée par demo.sh).
+[package]
+name = "panier"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+rust_decimal = "1.43.0"

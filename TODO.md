@@ -50,16 +50,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie I — Découvrir Rust
 
-- [ ] **I.3 Go et Rust** : ramasse-miettes ou possession ; démonstration : le
-  même calcul sur les commandes, mesuré dans les deux langages (temps, mémoire,
-  latence de queue)
-- [ ] **I.4 Installation** : rustup, chaînes stable et nightly,
-  `rust-toolchain.toml`, rust-analyzer, éditeur
-- [ ] **I.5 Premier programme** : `cargo new boutique`, un `main`, un test,
-  une dépendance, `Cargo.lock`
-- [ ] **I.6 Cargo et ses outils** : build, run, test, doc, clippy, rustfmt,
-  profils, fonctionnalités (*features*), espaces de travail
-
 ### Partie II — Le langage
 
 - [ ] **II.1 Variables, mutabilité et types** : le prix d'un produit,
@@ -187,4 +177,42 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
     données ; la part de l'architecture dans les gains
   - [x] I.2.3 Les outils du développeur : uv et ruff ; démonstration
     `uv venv` contre `python3 -m venv`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.3 Go et Rust** (`content/docs/decouvrir/go-et-rust/`,
+  `exemples/go-et-rust/`)
+  - [x] Fil rouge : le cache de paniers, l'agrégation du soir
+  - [x] I.3.1 Deux façons de rendre la mémoire : `delete` et `GOGC`, `remove`
+    et `Drop`
+  - [x] I.3.2 La même mesure : compilation, taille, agrégation, cache (trois
+    essais chacun)
+  - [x] I.3.3 Comment choisir : grille de critères, grille par service
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.4 Installation** (`content/docs/decouvrir/installation/`,
+  `exemples/installation/`)
+  - [x] Fil rouge : le poste du nouvel arrivant
+  - [x] I.4.1 rustup et les chaînes d'outils : installation minimale dans un
+    conteneur Debian, profils, composants, canaux
+  - [x] I.4.2 Fixer la version d'un projet : `rust-toolchain.toml`,
+    `rust-version`, ordre de priorité
+  - [x] I.4.3 Cibles et éditeur : binaire statique musl, rust-analyzer
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.5 Premier programme** (`content/docs/decouvrir/premier-programme/`,
+  `exemples/premier-programme/`)
+  - [x] Fil rouge : l'outil `panier`, qui calcule le total d'un panier
+  - [x] I.5.1 Un paquet et un programme : `cargo new`, `lib.rs` et `main.rs`,
+    le total faux en `f64`
+  - [x] I.5.2 Tester : unitaires, intégration, documentation ; le test qui
+    échoue
+  - [x] I.5.3 Une dépendance : `cargo add rust_decimal`, `Cargo.lock`,
+    `cargo tree`, le bug corrigé
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **I.6 Cargo et ses outils** (`content/docs/decouvrir/outils-cargo/`,
+  `exemples/outils-cargo/`)
+  - [x] Fil rouge : `noyau` et `rapport`, un espace de travail, le chiffre
+    d'affaires de 2 000 000 commandes
+  - [x] I.6.1 Construire : check, dev, release, profil distribution mesurés,
+    recompilation incrémentale
+  - [x] I.6.2 La qualité du code : fmt, clippy, doc sur un brouillon
+  - [x] I.6.3 Fonctionnalités et espaces de travail : `json`, `cargo tree`,
+    `-p` et `--workspace`
   - [x] Relecture, puis fusion dans `develop`

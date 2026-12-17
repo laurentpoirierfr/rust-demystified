@@ -1,0 +1,33 @@
+== cargo 1.100.1 (3acc79c0c 2026-11-05), 16 fils, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. construire : check, dev, release, distribution (depuis zéro)
+-- cargo check
+   8 paquets compilés ou vérifiés · Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.59s
+-- cargo build
+   8 paquets compilés ou vérifiés · Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.01s
+-- cargo build --release
+   8 paquets compilés ou vérifiés · Finished `release` profile [optimized] target(s) in 2.73s
+-- cargo build --profile distribution
+   8 paquets compilés ou vérifiés · Finished `distribution` profile [optimized] target(s) in 4.93s
+-- taille de rapport
+   debug           6085 Kio
+   release          501 Kio
+   distribution     330 Kio
+
+== 2. exécuter : 2 000 000 commandes, 3 passages par profil
+2000000 commandes
+  accessoire      12163543.80 €
+  café            28518068.10 €
+  matériel        89164332.80 €
+  thé             18582717.00 €
+  total          148428661.70 €
+   debug         1.25 s 1.29 s 1.29 s
+   release       0.22 s 0.22 s 0.22 s
+   distribution  0.19 s 0.20 s 0.20 s
+
+== 3. recompiler après une modification
+-- rapport/src/main.rs modifié : cargo build
+   1 paquet compilé · Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+-- noyau/src/lib.rs modifié : cargo build
+   2 paquets compilés ou vérifiés · Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+

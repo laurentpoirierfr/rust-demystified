@@ -1,0 +1,13 @@
+== Debian 13.8, x86_64
+
+== 1. installation : rustup-init --profile minimal --default-toolchain 1.100.1
+durée (réseau compris) : 12 s
+rustup 1.29.3 (edbc831ce 2026-11-02)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+composants installés :
+  cargo-x86_64-unknown-linux-gnu
+  rust-std-x86_64-unknown-linux-gnu
+  rustc-x86_64-unknown-linux-gnu
+place occupée : ~/.rustup 600M, ~/.cargo 21M
+

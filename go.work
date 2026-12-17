@@ -1,0 +1,4 @@
+go 1.27
+
+// Les programmes Go des exemples (chapitre I.3), contrôlés par verifie.sh.
+use ./exemples/go-et-rust/go

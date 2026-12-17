@@ -4,7 +4,12 @@ resolver = "3"
 members = [
     "introduction",
     "introduction/ancienne",
+    "go-et-rust",
+    "premier-programme",
 ]
+# Le projet du chapitre I.4 fixe sa propre version de Rust : il reste hors de
+# l'espace de travail, et se construit dans un conteneur (voir son demo.sh).
+exclude = ["installation", "outils-cargo"]
 
 [workspace.package]
 rust-version = "1.100"

@@ -1,0 +1,30 @@
+== cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+== 1. cargo new panier
+    Creating binary (application) `panier` package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+./Cargo.toml
+./.gitignore
+./src/main.rs
+-- Cargo.toml
+[package]
+name = "panier"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+-- cargo run
+   Compiling panier v0.1.0 (~/projets/panier)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/panier`
+Hello, world!
+
+== 2. première version : les prix en f64
+-- cargo run -q -- "Café en grains:3:10.10" "Filtre:1:0.20"
+3 × Café en grains à 10.1 €
+1 × Filtre à 0.2 €
+total : 30.499999999999996 €
+-- cargo run -q -- "Filtre:trois:4.50"
+ligne « Filtre:trois:4.50 » refusée : quantité invalide : trois
+(code de sortie : 2)
+
