@@ -12,6 +12,7 @@ members = [
     "emprunts",
     "durees-de-vie",
     "enumerations",
+    "erreurs",
 ]
 # Le projet du chapitre I.4 fixe sa propre version de Rust : il reste hors de
 # l'espace de travail, et se construit dans un conteneur (voir son demo.sh).

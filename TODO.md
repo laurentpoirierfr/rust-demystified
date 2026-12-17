@@ -52,9 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.7 Gestion des erreurs** : le paiement refusé, le produit
-  introuvable ; `Result`, `?`, `From`, thiserror pour une bibliothèque, anyhow
-  pour un programme
 - [ ] **II.8 Les traits** : plusieurs moyens de paiement (carte, virement,
   bon d'achat) ; `dyn Trait` ou générique ; `Display`, `Default`, `PartialEq`
 - [ ] **II.9 Les génériques** : un dépôt générique pour produits et clients ;
@@ -248,4 +245,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.6.2 Les énumérations : états impossibles (E0063), transitions,
     tailles en mémoire
   - [x] II.6.3 Le filtrage par motif : liaisons, `@`, `let … else`, E0004
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.7 La gestion des erreurs** (`content/docs/langage/erreurs/`)
+  - [x] Fil rouge : la commande qui échoue de quatre façons
+  - [x] II.7.1 `Result` ou panique : `expect`, `Result` ignoré
+  - [x] II.7.2 Propager avec `?` : `From`, sources, E0277
+  - [x] II.7.3 thiserror et anyhow : 48 lignes contre 15, contexte
   - [x] Relecture, puis fusion dans `develop`

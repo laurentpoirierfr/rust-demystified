@@ -21,6 +21,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   annotations et l'élision, l'import sans copie mesuré, `'static`.
 - **II.6** [Structures, énumérations et filtrage par motif](enumerations/) :
   l'état d'une commande, les états impossibles, la taille des énumérations.
+- **II.7** [La gestion des erreurs](erreurs/) : `Result` ou panique, `?` et
+  `From`, la chaîne des sources, thiserror et anyhow.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

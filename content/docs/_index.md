@@ -24,6 +24,7 @@ séparément.
   - **II.4** [Les emprunts](langage/emprunts/)
   - **II.5** [Les durées de vie](langage/durees-de-vie/)
   - **II.6** [Structures, énumérations et filtrage par motif](langage/enumerations/)
+  - **II.7** [La gestion des erreurs](langage/erreurs/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
