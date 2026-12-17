@@ -18,6 +18,7 @@ séparément.
   - **I.5** [Premier programme](decouvrir/premier-programme/)
   - **I.6** [Cargo et ses outils](decouvrir/outils-cargo/)
 - **[Partie II — Le langage](langage/)**
+  - **II.1** [Variables, mutabilité et types](langage/variables/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

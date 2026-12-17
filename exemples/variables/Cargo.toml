@@ -1,0 +1,10 @@
+# Chapitre II.1 : variables, mutabilité et types.
+[package]
+name = "variables"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]

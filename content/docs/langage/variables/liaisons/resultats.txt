@@ -1,0 +1,26 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), 16 fils, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. liaisons : immuables, mut, masquage, const
+-- cargo run --bin fiche
+Moulin : 3489 centimes TTC, 2 en stock
+2 moulins : 6978 centimes
+-- rustc --edition 2024 refus/immuable.rs
+error[E0384]: cannot assign twice to immutable variable `stock`
+ --> refus/immuable.rs:5:5
+  |
+3 |     let stock = 1;
+  |         ----- first assignment to `stock`
+4 |     println!("stock : {stock}");
+5 |     stock = stock - 1;
+  |     ^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+3 |     let mut stock = 1;
+  |         +++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0384`.
+(code de sortie : 1)
+

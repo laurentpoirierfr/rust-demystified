@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.1 Variables, mutabilité et types** : le prix d'un produit,
-  immuable par défaut ; entiers et débordement (débogage ou release)
 - [ ] **II.2 Expressions et contrôle de flux** : calculer les frais de port,
   `if` et `match` qui rendent une valeur, `loop` avec `break` valeur
 - [ ] **II.3 La possession** : le panier transmis à la commande, puis utilisé
@@ -215,4 +213,13 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] I.6.2 La qualité du code : fmt, clippy, doc sur un brouillon
   - [x] I.6.3 Fonctionnalités et espaces de travail : `json`, `cargo tree`,
     `-p` et `--workspace`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.1 Variables, mutabilité et types** (`content/docs/langage/variables/`,
+  `exemples/variables/`)
+  - [x] Fil rouge : le dernier moulin, un `u32` qui déborde
+  - [x] II.1.1 Les liaisons : `let`, `mut`, masquage, `const` et `static`
+  - [x] II.1.2 Les types et l'inférence : scalaires, composés, `as`,
+    `TryFrom`, `From`
+  - [x] II.1.3 Le débordement : dev, release, `checked_`, coût mesuré
+    d'`overflow-checks`
   - [x] Relecture, puis fusion dans `develop`

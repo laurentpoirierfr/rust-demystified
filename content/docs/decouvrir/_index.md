@@ -22,6 +22,3 @@ Pourquoi Rust existe, ce qu'il apporte, comment l'installer, et un premier progr
   un test qui échoue, et une dépendance qui le corrige.
 - **I.6** [Cargo et ses outils](outils-cargo/) : profils mesurés, fmt, clippy
   et doc, fonctionnalités et espaces de travail.
-
-*Les chapitres suivants sont en cours de rédaction : voir la table des
-matières prévue dans la [préface](../../).*
