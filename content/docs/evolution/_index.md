@@ -27,6 +27,3 @@ De Rust 1.0 à Rust 1.100 : la stabilité sans stagnation, les éditions 2015, 2
   stabilisations comptées dans les sources, chronologie du langage selon
   nightly, remontée de trait, gardes `if let`, type `!`, cycle de vie d'une
   API et API des allocateurs.
-
-*Les chapitres suivants sont en cours de rédaction : voir la table des
-matières prévue dans la [préface](../../).*
