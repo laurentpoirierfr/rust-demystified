@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.2 Fichiers et flux** : importer un catalogue CSV, `BufReader`,
-  lecture ligne à ligne, chemins
 - [ ] **III.3 Le temps** : date de livraison, fuseaux et heure d'été, `Instant`
   et `SystemTime`, jiff
 - [ ] **III.4 Sérialisation** : la commande en JSON, `#[serde(rename)]`,
@@ -294,4 +292,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.1.1 Caractères, graphèmes, normalisation : deux « Café », `from_utf8`, la casse
   - [x] III.1.2 Formater : options, `f.pad`, aligner avec `unicode-width`
   - [x] III.1.3 Construire un texte : 100 018 allocations contre 1, slugs
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.2 Fichiers et flux** (`content/docs/bibliotheque/fichiers/`)
+  - [x] Fil rouge : le catalogue CSV d'un million de lignes déposé chaque nuit
+  - [x] III.2.1 Lire : d'un coup ou ligne à ligne, mémoire et appels `read` mesurés
+  - [x] III.2.2 Écrire : 8 111 110 `write` sans tampon, 4 249 avec, `flush`
+  - [x] III.2.3 Chemins et erreurs : `Path`, E0308, erreurs avec fichier et ligne
   - [x] Relecture, puis fusion dans `develop`

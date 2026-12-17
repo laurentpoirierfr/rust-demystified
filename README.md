@@ -73,6 +73,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.16 | `content/docs/langage/macros/declaratives/demo.sh` | `catalogue!`, `compte!`, `plus_port!`, dix tests générés, `#[derive(Fiche)]`, refus, compilation de `syn` mesurée, expansion (un `resultats.txt` par page) | Rust |
 | II.17 | `content/docs/langage/ffi/appeler-c/demo.sh` | bibliothèque C appelée par une API sûre, coût des appels, `get_unchecked` mesuré, quatre défauts `unsafe` en release, en debug et sous Miri (un `resultats.txt` par page) | Rust, cc, Miri |
 | III.1 | `content/docs/bibliotheque/texte/caracteres/demo.sh` | normalisation, graphèmes et casse, options de format et alignement, export CSV mesuré en allocations, slugs (un `resultats.txt` par page) | Rust |
+| III.2 | `content/docs/bibliotheque/fichiers/lire/demo.sh` | écrire et relire un catalogue d'un million de lignes de plusieurs façons, temps, mémoire et appels système comptés par strace, chemins et erreurs d'import (un `resultats.txt` par page) | Rust, strace, Linux |
 
 ## Licence
 

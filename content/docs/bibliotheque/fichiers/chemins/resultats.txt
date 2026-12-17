@@ -1,0 +1,33 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. chemins et erreurs
+-- cargo run --release --bin importer -- ~/tmp/imports
+-- chemin : fournisseurs/cafe-du-monde.csv
+   parent Some("fournisseurs") · nom Some("cafe-du-monde.csv") · racine Some("cafe-du-monde") · extension Some("csv")
+   sauvegarde : Some("cafe-du-monde.csv.bak")
+-- import : 5 produits, le premier Produit { reference: "REF-0000000", libelle: "Produit n°0", centimes: 100 }
+-- …/prix.csv:3 : prix invalide : "REF-2;Filtre;0,20"
+-- …/champs.csv:3 : 3 champs attendus : "REF-2;Filtre"
+-- …/latin1.csv:2 : lecture impossible : stream did not contain valid UTF-8
+-- …/absent.csv : ouverture impossible : No such file or directory (os error 2)
+-- rustc --edition 2024 refus/chemin_str.rs
+error[E0308]: mismatched types
+  --> refus/chemin_str.rs:10:14
+   |
+10 |     afficher(&chemin);
+   |     -------- ^^^^^^^ expected `&str`, found `&PathBuf`
+   |     |
+   |     arguments to this function are incorrect
+   |
+   = note: expected reference `&str`
+              found reference `&PathBuf`
+note: function defined here
+  --> refus/chemin_str.rs:4:4
+   |
+ 4 | fn afficher(nom: &str) {
+   |    ^^^^^^^^ ---------
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+(code de sortie : 1)

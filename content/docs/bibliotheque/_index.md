@@ -11,6 +11,9 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.1** [Le texte](texte/) : les libellés de produits, normalisation NFC,
   graphèmes, casse, options de format, largeur d'affichage, `write!` contre
   `format!` mesurés.
+- **III.2** [Fichiers et flux](fichiers/) : importer le catalogue d'un
+  fournisseur, lire ligne à ligne, `BufWriter` et ses 8 millions d'appels
+  évités, chemins et erreurs situées.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
