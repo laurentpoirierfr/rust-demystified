@@ -14,6 +14,9 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.2** [Fichiers et flux](fichiers/) : importer le catalogue d'un
   fournisseur, lire ligne à ligne, `BufWriter` et ses 8 millions d'appels
   évités, chemins et erreurs situées.
+- **III.3** [Le temps](temps/) : la date de livraison promise, `Instant` et
+  `SystemTime`, jours ouvrés avec jiff, fuseaux, l'heure qui n'existe pas et
+  le jour de 23 heures.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

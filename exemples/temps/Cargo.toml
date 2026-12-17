@@ -1,0 +1,11 @@
+# Chapitre III.3 : le temps.
+[package]
+name = "temps"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+jiff = "0.2"

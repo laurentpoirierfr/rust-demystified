@@ -1,0 +1,14 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. la date de livraison
+-- cargo run --release --bin livraison
+-- livraison en 2 jours ouvrés, départ avant 14 h (heure de Paris)
+   mardi matin            mar. 12/05 09:15 (Paris) → ven. 15/05 : J+3
+   mardi 14 h 05          mar. 12/05 14:05 (Paris) → lun. 18/05 : J+6
+   vendredi soir          ven. 15/05 18:30 (Paris) → mer. 20/05 : J+5
+   veille de l'Ascension  mer. 13/05 16:00 (Paris) → mar. 19/05 : J+6
+   samedi                 sam. 16/05 10:00 (Paris) → mer. 20/05 : J+4
+   Montréal, mardi 9 h    mar. 12/05 15:00 (Paris) → lun. 18/05 : J+6
+   Tokyo, mardi 18 h      mar. 12/05 11:00 (Paris) → ven. 15/05 : J+3
+-- jours ouvrés en mai 2026 : 17 sur 31
+

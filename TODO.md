@@ -55,8 +55,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie III — La bibliothèque standard et l'écosystème
 
-- [ ] **III.3 Le temps** : date de livraison, fuseaux et heure d'été, `Instant`
-  et `SystemTime`, jiff
 - [ ] **III.4 Sérialisation** : la commande en JSON, `#[serde(rename)]`,
   énumérations étiquetées, montants exacts
 - [ ] **III.5 Tokio** : tâches, canaux, `timeout`, annulation et arrêt propre
@@ -298,4 +296,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] III.2.1 Lire : d'un coup ou ligne à ligne, mémoire et appels `read` mesurés
   - [x] III.2.2 Écrire : 8 111 110 `write` sans tampon, 4 249 avec, `flush`
   - [x] III.2.3 Chemins et erreurs : `Path`, E0308, erreurs avec fichier et ligne
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **III.3 Le temps** (`content/docs/bibliotheque/temps/`)
+  - [x] Fil rouge : « commandez avant 14 h, livré en 2 jours ouvrés »
+  - [x] III.3.1 Deux horloges : `Instant`, `SystemTime`, `Duration`, E0308
+  - [x] III.3.2 La date de livraison : dates civiles, fériés, heure limite à Paris
+  - [x] III.3.3 Fuseaux et heure d'été : `Gap`, `Fold`, + 1 jour contre + 24 h
   - [x] Relecture, puis fusion dans `develop`
