@@ -104,7 +104,7 @@ primaire, v7.
 
 Une référence produit : trois majuscules, un tiret, quatre chiffres, et une
 variante facultative. La regex est compilée une fois, à la première
-utilisation (`LazyLock`, chapitre II.13)
+utilisation (`LazyLock`)
 ([`src/bin/motifs.rs`](https://github.com/laurentpoirierfr/rust-demystified/blob/main/exemples/horizon/src/bin/motifs.rs)) :
 
 ```rust

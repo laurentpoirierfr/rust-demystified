@@ -36,6 +36,3 @@ Ce que fournit `std`, et les crates de l'écosystème que tout projet finit par 
 - **III.9** [Tour d'horizon](horizon/) : l'outillage de la boutique : clap,
   uuid v4 et v7, regex en temps linéaire contre un moteur à retour arrière,
   sqlx sur PostgreSQL, rand avec graine et rayon mesuré.
-
-*Les chapitres suivants sont en cours de rédaction : voir la table des
-matières prévue dans la [préface](../../).*
