@@ -26,6 +26,7 @@ séparément.
   - **II.6** [Structures, énumérations et filtrage par motif](langage/enumerations/)
   - **II.7** [La gestion des erreurs](langage/erreurs/)
   - **II.8** [Les traits](langage/traits/)
+  - **II.9** [Les génériques](langage/generiques/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

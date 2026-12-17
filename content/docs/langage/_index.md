@@ -25,6 +25,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   `From`, la chaîne des sources, thiserror et anyhow.
 - **II.8** [Les traits](traits/) : les moyens de paiement, `dyn` ou générique
   mesurés, la règle de l'orphelin, les traits standard.
+- **II.9** [Les génériques](generiques/) : un dépôt générique, contraintes et
+  `where`, identifiants typés, la monomorphisation mesurée.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

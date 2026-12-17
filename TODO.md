@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.9 Les génériques** : un dépôt générique pour produits et clients ;
-  contraintes, `where`, monomorphisation et taille du binaire
 - [ ] **II.10 Closures et itérateurs** : le chiffre d'affaires par catégorie ;
   boucle ou chaîne d'itérateurs, assembleur identique (démonstration)
 - [ ] **II.11 Les collections** : catalogue en `HashMap`, tri des commandes,
@@ -255,4 +253,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.8.1 Définir et implémenter : méthodes par défaut, E0046, orphelin E0117
   - [x] II.8.2 `dyn` ou générique : 10 millions d'appels mesurés, E0038
   - [x] II.8.3 Les traits standard : `derive`, `Eq` et `Ord` refusés aux flottants
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.9 Les génériques** (`content/docs/langage/generiques/`)
+  - [x] Fil rouge : un dépôt pour produits et clients, identifiants typés
+  - [x] II.9.1 Fonctions et types génériques : E0369
+  - [x] II.9.2 Contraintes, `where`, types fantômes : E0277, E0308
+  - [x] II.9.3 La monomorphisation : 60 types, taille et temps de compilation mesurés
   - [x] Relecture, puis fusion dans `develop`

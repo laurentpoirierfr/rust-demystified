@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. monomorphisation : 60 types, générique ou dyn
+   mono_generique : compilé en 2.30s
+   mono_dyn : compilé en 0.29s
+   mono_generique : compilé en 2.32s
+   mono_dyn : compilé en 0.28s
+   mono_generique : compilé en 2.29s
+   mono_dyn : compilé en 0.28s
+   mono_generique   603104 octets, 60 copies de resume
+   mono_dyn         479432 octets,  1 copies de resume
+-- cargo run --release --bin mono_generique
+total 73560
+-- cargo run --release --bin mono_dyn
+total 73560
