@@ -1,0 +1,45 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. définir et implémenter
+-- cargo run --release --bin paiement
+-- commande de 87,40 €, trois moyens
+   bon NOEL25 (solde 25,00 €) : 25,00 € payés, reste 62,40 €
+   carte …1234 : refusé, plafond de 50,00 € dépassé
+   virement FR76 : 62,40 € payés, reste 0,00 €
+-- frais facturés
+   bon NOEL25 (solde 0,00 €)    0,00 €
+   carte …1234                  0,87 €
+   virement FR76                0,50 €
+-- tailles : &Carte 8 octets, &dyn MoyenDePaiement 16 octets, Box<dyn MoyenDePaiement> 16 octets
+-- rustc --edition 2024 refus/methode_manquante.rs
+error[E0046]: not all trait items implemented, missing: `payer`
+  --> refus/methode_manquante.rs:10:1
+   |
+ 5 |     fn payer(&mut self, centimes: u32) -> Result<u32, String>;
+   |     ---------------------------------------------------------- `payer` from trait
+...
+10 | impl MoyenDePaiement for BonAchat {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `payer` in implementation
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0046`.
+(code de sortie : 1)
+-- rustc --edition 2024 refus/orphelin.rs
+error[E0117]: only traits defined in the current crate can be implemented for types defined outside of the crate
+ --> refus/orphelin.rs:5:1
+  |
+5 | impl fmt::Display for Vec<u32> {
+  | ^^^^^^^^^^^^^^^^^^^^^^--------
+  |                       |
+  |                       `Vec` is not defined in the current crate
+  |
+  = note: impl doesn't have any local type before any uncovered type parameters
+  = note: for more information see https://doc.rust-lang.org/reference/items/implementations.html#orphan-rules
+  = note: define and implement a trait or new type instead
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0117`.
+(code de sortie : 1)
+

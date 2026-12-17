@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.8 Les traits** : plusieurs moyens de paiement (carte, virement,
-  bon d'achat) ; `dyn Trait` ou générique ; `Display`, `Default`, `PartialEq`
 - [ ] **II.9 Les génériques** : un dépôt générique pour produits et clients ;
   contraintes, `where`, monomorphisation et taille du binaire
 - [ ] **II.10 Closures et itérateurs** : le chiffre d'affaires par catégorie ;
@@ -251,4 +249,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.7.1 `Result` ou panique : `expect`, `Result` ignoré
   - [x] II.7.2 Propager avec `?` : `From`, sources, E0277
   - [x] II.7.3 thiserror et anyhow : 48 lignes contre 15, contexte
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.8 Les traits** (`content/docs/langage/traits/`)
+  - [x] Fil rouge : carte, virement, bon d'achat, paiement en plusieurs fois
+  - [x] II.8.1 Définir et implémenter : méthodes par défaut, E0046, orphelin E0117
+  - [x] II.8.2 `dyn` ou générique : 10 millions d'appels mesurés, E0038
+  - [x] II.8.3 Les traits standard : `derive`, `Eq` et `Ord` refusés aux flottants
   - [x] Relecture, puis fusion dans `develop`

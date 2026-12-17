@@ -62,6 +62,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.5 | `content/docs/langage/durees-de-vie/survie/demo.sh` | E0597, E0515, E0106 et E0373, l'import d'un million de lignes en empruntant ou en copiant (allocations comptées, temps) (un `resultats.txt` par page) | Rust |
 | II.6 | `content/docs/langage/enumerations/structures/demo.sh` | l'état d'une commande avec des booléens puis une énumération, transitions refusées, tailles en mémoire, filtrage par motif, E0308, E0063 et E0004 (un `resultats.txt` par page) | Rust |
 | II.7 | `content/docs/langage/erreurs/resultat/demo.sh` | panique, commandes qui échouent de quatre façons, `?` refusé, thiserror comparé à l'écriture à la main, anyhow et sa chaîne de causes (un `resultats.txt` par page) | Rust, réseau |
+| II.8 | `content/docs/langage/traits/definir/demo.sh` | paiement en plusieurs moyens, coût des appels générique, `dyn` et énumération sur 10 millions de moyens, traits standard, refus E0046, E0117, E0038 et E0277 (un `resultats.txt` par page) | Rust |
 
 ## Licence
 

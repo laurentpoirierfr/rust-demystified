@@ -23,6 +23,8 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
   l'état d'une commande, les états impossibles, la taille des énumérations.
 - **II.7** [La gestion des erreurs](erreurs/) : `Result` ou panique, `?` et
   `From`, la chaîne des sources, thiserror et anyhow.
+- **II.8** [Les traits](traits/) : les moyens de paiement, `dyn` ou générique
+  mesurés, la règle de l'orphelin, les traits standard.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

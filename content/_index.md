@@ -45,7 +45,7 @@ devient un lien quand il est publié.
 - **II.5** [Les durées de vie](docs/langage/durees-de-vie/) : ce que le compilateur vérifie, les annotations, et quand les écrire.
 - **II.6** [Structures, énumérations et filtrage par motif](docs/langage/enumerations/) : types algébriques, `match`, `if let`, `let else`.
 - **II.7** [Gestion des erreurs](docs/langage/erreurs/) : `Option`, `Result`, l'opérateur `?`, `panic!`, thiserror et anyhow.
-- **II.8** Les traits : comportements partagés, implémentations par défaut, traits standard et objets traits.
+- **II.8** [Les traits](docs/langage/traits/) : comportements partagés, implémentations par défaut, traits standard et objets traits.
 - **II.9** Les génériques : fonctions et types génériques, contraintes, monomorphisation, types associés.
 - **II.10** Closures et itérateurs : capture, `Fn`, `FnMut`, `FnOnce`, adaptateurs paresseux, coût nul.
 - **II.11** Les collections : `Vec`, `String` et `&str`, `HashMap`, `BTreeMap`, et leurs pièges.
