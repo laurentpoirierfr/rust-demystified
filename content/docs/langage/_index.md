@@ -41,6 +41,9 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.14** [La programmation asynchrone](asynchrone/) : mille e-mails de
   confirmation, futures paresseuses, un exécuteur écrit à la main, `join!` et
   `select!`, threads et tâches mesurés.
+- **II.15** [Modules et crates](modules/) : le noyau de la boutique en
+  bibliothèque, visibilité, `pub(crate)`, réexportation, tests de
+  documentation, fonctionnalités, publication.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

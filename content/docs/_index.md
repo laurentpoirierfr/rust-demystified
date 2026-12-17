@@ -32,6 +32,7 @@ séparément.
   - **II.12** [Les pointeurs intelligents](langage/pointeurs/)
   - **II.13** [La concurrence](langage/concurrence/)
   - **II.14** [La programmation asynchrone](langage/asynchrone/)
+  - **II.15** [Modules et crates](langage/modules/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**

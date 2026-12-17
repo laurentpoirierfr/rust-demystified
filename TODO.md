@@ -52,8 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.15 Modules, crates et visibilité** : découper la boutique en
-  modules puis en crates ; `pub(crate)`, publication
 - [ ] **II.16 Les macros** : `macro_rules!` pour un catalogue de test,
   `derive` procédurale, `cargo expand`
 - [ ] **II.17 `unsafe` et l'interface avec le C** : appeler une bibliothèque C
@@ -278,4 +276,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.14.1 Des futures paresseuses : `poll`, `Waker`, exécuteur minimal, E0728
   - [x] II.14.2 Combiner les futures : boucle d'`await`, `JoinSet`, `join!`, `select!`
   - [x] II.14.3 Threads ou tâches : 10 000 attentes mesurées, verrou à travers un `.await`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.15 Modules et crates** (`content/docs/langage/modules/`)
+  - [x] Fil rouge : le noyau de la boutique, une bibliothèque pour plusieurs équipes
+  - [x] II.15.1 Modules et visibilité : fichiers, champs privés E0616, module privé E0603
+  - [x] II.15.2 Crates, tests et fonctionnalités : `pub(crate)` depuis une autre crate, prélude, doc-tests
+  - [x] II.15.3 Publier : métadonnées, `cargo package`, SemVer
   - [x] Relecture, puis fusion dans `develop`

@@ -56,6 +56,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "boutique-noyau"
+version = "0.3.1"
+
+[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"

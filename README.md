@@ -69,6 +69,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.12 | `content/docs/langage/pointeurs/boite/demo.sh` | règles de promotion en `Box`, produit partagé en `Rc<RefCell>`, arbre de catégories qui fuit avec un parent `Rc` et non avec `Weak` (un `resultats.txt` par page) | Rust |
 | II.13 | `content/docs/langage/concurrence/threads/demo.sh` | threads et `scope`, le dernier moulin acheté par 8 clients avec deux portées de verrou, canaux, 8 millions de ventes comptées de quatre façons (un `resultats.txt` par page) | Rust |
 | II.14 | `content/docs/langage/asynchrone/futures/demo.sh` | futures paresseuses et exécuteur minimal, mille e-mails avec Tokio, `join!` et `select!`, 10 000 attentes en threads ou en tâches : temps et mémoire (un `resultats.txt` par page) | Rust, Linux |
+| II.15 | `content/docs/langage/modules/visibilite/demo.sh` | arbre des modules, visibilité refusée dans la crate et depuis une autre crate, tests et exemples de documentation, fonctionnalité optionnelle, `cargo package` (un `resultats.txt` par page) | Rust |
 
 ## Licence
 
