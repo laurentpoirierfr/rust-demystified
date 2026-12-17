@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. mille e-mails : combiner les futures
+-- cargo run --release --bin courriels
+-- serveur de messagerie : 20 ms par e-mail
+   100 e-mails, un par un (await dans une boucle) : 100 envoyés · 2131 ms
+   1000 e-mails, 1000 tâches (JoinSet) : 996 envoyés · 24 ms
+   refusés : ["commande 250 : adresse refusée", "commande 500 : adresse refusée", "commande 750 : adresse refusée", "commande 1000 : adresse refusée"]
+-- join! : Ok(1001), "facture générée", "stock réservé" · 30 ms
+-- select!, délai 50 ms : envoyé Ok(1002) · 21 ms
+-- select!, délai 5 ms : abandon, serveur trop lent · 6 ms
+

@@ -68,6 +68,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | II.11 | `content/docs/langage/collections/catalogue/demo.sh` | catalogue en `HashMap`, recherche par référence sur 100 à 1 000 000 de produits (parcours, dichotomie, SipHash, FNV, `BTreeMap`), tris, UTF-8 et allocations (un `resultats.txt` par page) | Rust |
 | II.12 | `content/docs/langage/pointeurs/boite/demo.sh` | règles de promotion en `Box`, produit partagé en `Rc<RefCell>`, arbre de catégories qui fuit avec un parent `Rc` et non avec `Weak` (un `resultats.txt` par page) | Rust |
 | II.13 | `content/docs/langage/concurrence/threads/demo.sh` | threads et `scope`, le dernier moulin acheté par 8 clients avec deux portées de verrou, canaux, 8 millions de ventes comptées de quatre façons (un `resultats.txt` par page) | Rust |
+| II.14 | `content/docs/langage/asynchrone/futures/demo.sh` | futures paresseuses et exécuteur minimal, mille e-mails avec Tokio, `join!` et `select!`, 10 000 attentes en threads ou en tâches : temps et mémoire (un `resultats.txt` par page) | Rust, Linux |
 
 ## Licence
 

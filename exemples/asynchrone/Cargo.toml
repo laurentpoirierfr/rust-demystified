@@ -1,0 +1,11 @@
+# Chapitre II.14 : la programmation asynchrone.
+[package]
+name = "asynchrone"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }

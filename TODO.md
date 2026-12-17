@@ -52,9 +52,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie II — Le langage
 
-- [ ] **II.14 La programmation asynchrone** : envoyer mille e-mails de
-  confirmation ; futures paresseuses, `join!`, `select!`, ce qu'est un
-  exécuteur ; fils ou tâches, mesurés
 - [ ] **II.15 Modules, crates et visibilité** : découper la boutique en
   modules puis en crates ; `pub(crate)`, publication
 - [ ] **II.16 Les macros** : `macro_rules!` pour un catalogue de test,
@@ -275,4 +272,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] II.13.1 Lancer des threads : `move`, E0373, `scope`, `split_at_mut`
   - [x] II.13.2 Partager l'état : `Arc`, `Mutex`, E0594, condition de course, `Send` et `Sync`
   - [x] II.13.3 Canaux et compteurs : `mpsc`, E0382, quatre compteurs mesurés
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **II.14 La programmation asynchrone** (`content/docs/langage/asynchrone/`)
+  - [x] Fil rouge : mille e-mails de confirmation après une vente flash
+  - [x] II.14.1 Des futures paresseuses : `poll`, `Waker`, exécuteur minimal, E0728
+  - [x] II.14.2 Combiner les futures : boucle d'`await`, `JoinSet`, `join!`, `select!`
+  - [x] II.14.3 Threads ou tâches : 10 000 attentes mesurées, verrou à travers un `.await`
   - [x] Relecture, puis fusion dans `develop`

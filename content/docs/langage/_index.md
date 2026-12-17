@@ -38,6 +38,9 @@ La syntaxe et les notions propres à Rust : possession, emprunts et durées de v
 - **II.13** [La concurrence](concurrence/) : le dernier moulin vendu huit fois
   malgré le verrou, `Arc` et `Mutex`, `Send` et `Sync`, canaux, quatre
   compteurs mesurés.
+- **II.14** [La programmation asynchrone](asynchrone/) : mille e-mails de
+  confirmation, futures paresseuses, un exécuteur écrit à la main, `join!` et
+  `select!`, threads et tâches mesurés.
 
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

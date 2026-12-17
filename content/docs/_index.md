@@ -31,6 +31,7 @@ séparément.
   - **II.11** [Collections et chaînes](langage/collections/)
   - **II.12** [Les pointeurs intelligents](langage/pointeurs/)
   - **II.13** [La concurrence](langage/concurrence/)
+  - **II.14** [La programmation asynchrone](langage/asynchrone/)
 - **[Partie III — La bibliothèque standard et l'écosystème](bibliotheque/)**
 - **[Partie IV — L'évolution de Rust](evolution/)**
 - **[Partie V — Approfondissements](approfondissements/)**
