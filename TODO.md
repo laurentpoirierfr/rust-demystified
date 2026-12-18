@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.5 Architecture hexagonale** (ports en traits, adaptateurs)
 - [ ] **V.6 Sécurité** (OIDC et JWT, rustls, secrets, cargo-audit)
 - [ ] **V.7 Observabilité** (OpenTelemetry, traces, métriques)
 - [ ] **V.8 Profilage et performance** (criterion, flamegraph, allocations)
@@ -372,4 +371,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.4.1 Requêtes vérifiées : 4 refus à la compilation, cache `.sqlx` et schéma périmé
   - [x] V.4.2 Migrations : `migrate!`, somme de contrôle, migration ratée annulée, étendre puis contracter
   - [x] V.4.3 Une base par test : `#[sqlx::test]`, fixtures, 20 clients pour le dernier moulin
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.5 Architecture hexagonale** (`content/docs/approfondissements/hexagonale/`)
+  - [x] Fil rouge : passer une commande, quels que soient l'entrée et le stockage
+  - [x] V.5.1 Un domaine sans dépendance : crate vide de dépendances, E0432, ports en traits, tests sans exécuteur
+  - [x] V.5.2 Deux jeux d'adaptateurs : mémoire et PostgreSQL derrière HTTP, 7 lignes identiques
+  - [x] V.5.3 Les tests de contrat : une suite par port, le faux naïf repéré
   - [x] Relecture, puis fusion dans `develop`

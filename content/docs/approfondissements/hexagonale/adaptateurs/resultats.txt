@@ -1,0 +1,24 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. deux jeux d'adaptateurs
+-- cargo run --bin scenario -- memoire
+-- adaptateurs en mémoire
+   POST /commandes (alice) → 201 Created {"numero":1,"total_centimes":5490}
+   POST /commandes (bruno) → 409 Conflict {"erreur":"stock insuffisant pour CAF-0042 : 1 demandé(s), 0 disponible(s)"}
+   POST /commandes (chloé) → 422 Unprocessable Entity {"erreur":"produit inconnu : THE-0001"}
+   POST /commandes (david) → 422 Unprocessable Entity {"erreur":"commande vide"}
+   stock CAF-0042 : 0
+   stock FIL-0007 : 490
+   notification à alice : commande 1 confirmée, 54,90 €
+-- DATABASE_URL=…/postgres cargo run --bin scenario -- postgres
+-- adaptateurs PostgreSQL
+   POST /commandes (alice) → 201 Created {"numero":1,"total_centimes":5490}
+   POST /commandes (bruno) → 409 Conflict {"erreur":"stock insuffisant pour CAF-0042 : 1 demandé(s), 0 disponible(s)"}
+   POST /commandes (chloé) → 422 Unprocessable Entity {"erreur":"produit inconnu : THE-0001"}
+   POST /commandes (david) → 422 Unprocessable Entity {"erreur":"commande vide"}
+   stock CAF-0042 : 0
+   stock FIL-0007 : 490
+   notification à alice : commande 1 confirmée, 54,90 €
+-- les deux sorties, sans leur première ligne
+   identiques : 7 lignes sur 7
+
