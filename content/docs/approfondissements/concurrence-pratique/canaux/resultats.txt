@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. des canaux entre threads
+-- cargo run --release --bin pipeline
+-- 1000000 commandes, 4 préparateurs
+   std::sync::mpsc + Arc<Mutex<Receiver>>    405.5 ms
+   crossbeam_channel::bounded, rx.clone()    106.6 ms
+-- contre-pression : 20 000 commandes, un consommateur lent
+   bounded(64)  au plus    64 en attente ; producteur terminé en   763.8 ms
+   unbounded    au plus 19988 en attente ; producteur terminé en     0.5 ms
+-- select! : 1 000 urgentes et 1 000 normales en attente, 1 000 réceptions
+   select!        : environ 50 % d'urgentes (au hasard)
+   select_biased! : 1000 urgentes sur 1 000 (la première branche prête gagne)
+   rien en 50 ms : délai atteint après 50 ms
+

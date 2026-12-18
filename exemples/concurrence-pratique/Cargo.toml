@@ -1,0 +1,13 @@
+# Chapitre V.2 : concurrence en pratique.
+[package]
+name = "concurrence-pratique"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+crossbeam-channel = "0.5"
+rayon = "1"
+tokio = { version = "1", features = ["full"] }

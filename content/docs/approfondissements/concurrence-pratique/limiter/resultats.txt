@@ -1,0 +1,11 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. limiter les appels simultanés
+-- cargo run --release --bin limiter
+-- 100 paiements ; le prestataire : 10 ms chacun, 8 à la fois au plus, sinon 429
+   stratégie                          refus  simultanés  tâches vivantes      durée
+   un par un                              0           1                0    1123 ms
+   tous en même temps                    92           8               10      11 ms
+   Semaphore(8), jeton dans la tâche      0           8              100     146 ms
+   Semaphore(8), jeton avant spawn        0           8                8     147 ms
+   Semaphore(12), jeton avant spawn      92           8                9      11 ms

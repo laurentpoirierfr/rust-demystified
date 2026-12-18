@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. l'état dans le type
+-- cargo run --bin etats
+-- idiomatique::etats::Commande<idiomatique::etats::Panier> : total 54,90 €
+-- idiomatique::etats::Commande<idiomatique::etats::Payee>
+-- idiomatique::etats::Commande<idiomatique::etats::Expediee> : commande 1042 confiée à Colissimo
+   taille de Commande<Panier> = Commande<Expediee> : 56 octets
+-- le constructeur de la livraison
+   Ok(LivraisonPrete { adresse: "12 rue des Lilas, Lyon", express: true, instructions: None, creneau: (9, 12) })
+   Ok(LivraisonPrete { adresse: "3 place du Marché, Nantes", express: false, instructions: Some("code 4512"), creneau: (8, 18) })
+   Err("adresse manquante")
+   Err("créneau invalide : 18h-9h")
+-- cargo build --features demonstrations --example expedier_panier
+error[E0599]: no method named `expedier` found for struct `Commande<Panier>` in the current scope
+ --> idiomatique/demonstrations/expedier_panier.rs:6:20
+  |
+6 |     let _ = panier.expedier("Colissimo");
+  |                    ^^^^^^^^ method not found in `Commande<Panier>`
+  |
+  = note: the method was found for `Commande<Payee>`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `idiomatique` (example "expedier_panier") due to 1 previous error
+
