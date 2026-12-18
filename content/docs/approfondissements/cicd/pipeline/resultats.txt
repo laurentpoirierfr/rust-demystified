@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. le coût d'une compilation
+-- cargo build -p cicd (axum et tokio, 59 crates)
+   à froid, target/ vide         : 8.5 s
+   à chaud, sans modification    : 0.1 s
+   après modification de main.rs : 0.3 s
+

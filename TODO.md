@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.13 CI/CD** (clippy, cargo-deny, compilation croisée, images)
 - [ ] **V.14 Kubernetes** (opérateur kube-rs)
 - [ ] **V.15 WebAssembly et embarqué** (wasm-bindgen, wasmtime, Embassy)
 - [ ] **V.16 Rust et l'IA** (modèle de langage, serveur MCP)
@@ -411,4 +410,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.12.1 NATS et JetStream : au plus une fois contre flux persistant, relivraison, `Nats-Msg-Id`
   - [x] V.12.2 Une saga chorégraphiée : 3 commandes, 9 événements, stock rendu par compensation, outbox
   - [x] V.12.3 Au moins une fois, donc idempotent : 480 au lieu de 490, puis 490 avec les identifiants traités
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.13 CI/CD** (`content/docs/approfondissements/cicd/`)
+  - [x] Fil rouge : le service de santé, de la CI à l'image
+  - [x] V.13.1 Le pipeline : fmt, clippy, tests, deny ; 8,5 s à froid, 0,3 s avec le cache
+  - [x] V.13.2 La politique des dépendances : 7 erreurs cargo-deny, exceptions motivées, 34 doublons
+  - [x] V.13.3 Compilation croisée et images : ARM64 avec rust-lld, C impossible sans compilateur, 80 Mo contre 1,9 Mo, SIGTERM
   - [x] Relecture, puis fusion dans `develop`

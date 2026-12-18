@@ -1,0 +1,6 @@
+# Chapitre V.13 : le binaire musl, statique, sur une image vide.
+FROM scratch
+COPY cicd-musl /cicd
+USER 65534
+EXPOSE 8080
+ENTRYPOINT ["/cicd"]

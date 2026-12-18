@@ -66,5 +66,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   JetStream, acquittements et dédoublonnage, saga chorégraphiée entre stock,
   paiement et commandes avec compensation, consommateur idempotent.
 
+- **V.13** [CI/CD](cicd/) : livrer le service de santé : pipeline et cache,
+  politique de dépendances cargo-deny (licence copyleft et failles trouvées,
+  exceptions motivées), compilation croisée vers ARM64 avec rust-lld, image
+  vide de 1,9 Mo, SIGTERM et processus 1.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

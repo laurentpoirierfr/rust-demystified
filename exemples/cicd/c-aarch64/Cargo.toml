@@ -1,0 +1,12 @@
+# Chapitre V.13 : une crate qui contient du C, compilée pour ARM64.
+# Projet à part, hors du workspace : cargo build --target aarch64-unknown-linux-musl
+[package]
+name = "c-aarch64"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+aws-lc-rs = "1"
+
+[workspace]

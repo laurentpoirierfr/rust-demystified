@@ -1,0 +1,6 @@
+# Chapitre V.13 : le binaire gnu, sur une image Debian réduite.
+FROM docker.io/library/debian:13-slim
+COPY cicd-gnu /usr/local/bin/cicd
+USER 65534
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/cicd"]

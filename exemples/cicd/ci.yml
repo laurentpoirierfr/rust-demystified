@@ -1,0 +1,47 @@
+# Chapitre V.13 : un pipeline GitHub Actions pour le workspace des exemples.
+# Le fichier illustre le chapitre ; la démonstration en exécute les étapes en local.
+name: exemples
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * *" # chaque nuit : de nouvelles failles sont publiées
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2 # garde target/ et le registre entre deux exécutions
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  dependances:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  image:
+    needs: [verifier, dependances]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked -p cicd --target x86_64-unknown-linux-musl
+      - run: cp target/x86_64-unknown-linux-musl/release/cicd cicd/cicd-musl
+      - run: docker build -f cicd/Containerfile.scratch -t ghcr.io/${{ github.repository }}/cicd:${{ github.sha }} cicd
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: docker push ghcr.io/${{ github.repository }}/cicd:${{ github.sha }}
