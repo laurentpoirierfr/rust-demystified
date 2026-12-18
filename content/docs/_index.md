@@ -57,5 +57,6 @@ séparément.
   - **V.3** [Une API web complète](approfondissements/api-complete/)
   - **V.4** [Accès aux données](approfondissements/acces-donnees/)
   - **V.5** [Architecture hexagonale](approfondissements/hexagonale/)
+  - **V.6** [Sécurité](approfondissements/securite/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

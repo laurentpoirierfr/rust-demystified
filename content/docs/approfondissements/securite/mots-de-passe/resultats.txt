@@ -1,0 +1,18 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. mots de passe et secrets
+-- cargo run --release --bin mots_de_passe
+-- combien d'essais par seconde, sur un cœur ?
+   SHA-256                           2569369 essais/s
+   Argon2id 19 Mio, 2 passes            45.6 essais/s  (22 ms par empreinte)
+   un dictionnaire de 10 millions de mots : 4 s en SHA-256, 2.5 jours en Argon2id
+   Argon2id 64 Mio, 3 passes             7.4 essais/s  (135 ms par empreinte)
+-- une empreinte Argon2id (format PHC)
+   $argon2id$v=19$m=19456,t=2,p=1$<sel : 22 caractères>$<empreinte : 43 caractères>
+   le même mot de passe deux fois, deux empreintes identiques ? false
+   vérifier "moulin-2026" : true
+   vérifier "moulin-2025" : false
+-- un secret qui ne s'affiche pas
+   {:?} : SecretBox<str>([REDACTED])
+   longueur, sans l'afficher : 18
+
