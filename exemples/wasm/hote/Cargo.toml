@@ -1,0 +1,12 @@
+# Chapitre V.15 : la boutique exécute des règles WebAssembly avec wasmtime.
+[package]
+name = "wasm-hote"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+promotions = { path = "../promotions" }
+wasmtime = "51"

@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.15 WebAssembly et embarqué** (wasm-bindgen, wasmtime, Embassy)
 - [ ] **V.16 Rust et l'IA** (modèle de langage, serveur MCP)
 - [ ] **V.17 Rust et les autres langages** (PyO3, C et C++, Go)
 
@@ -421,4 +420,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.14.1 Le client : 409 sur une version périmée, conflit nommé en application côté serveur
   - [x] V.14.2 Une ressource Vitrine : CRD générée par `CustomResource`, 50 répliques refusées (422)
   - [x] V.14.3 L'opérateur : réconciliation idempotente, dérive annulée, Deployment recréé, ownerReferences
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.15 Wasm et embarqué** (`content/docs/approfondissements/wasm-embarque/`)
+  - [x] Fil rouge : la règle de promotion partagée, et la balance connectée de l'entrepôt
+  - [x] V.15.1 Un module WebAssembly : 4,6 Ko sans std, wasm-bindgen et `.d.ts` générés
+  - [x] V.15.2 wasmtime, un bac à sable : 27 ns par appel, boucle, gigaoctet et panique arrêtés
+  - [x] V.15.3 Une balance sans système d'exploitation : `no_std` testé sur le PC, Embassy, 4,8 Ko de flash et 508 octets de RAM
   - [x] Relecture, puis fusion dans `develop`

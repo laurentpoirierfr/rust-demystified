@@ -92,7 +92,7 @@ devient un lien quand il est publié.
 - **V.12** [Architecture événementielle](docs/approfondissements/evenementiel/) : une saga de commande sur NATS, sans double écriture ni doublon.
 - **V.13** [CI/CD](docs/approfondissements/cicd/) : clippy, cargo-deny, cargo-audit, compilation croisée, images de conteneurs.
 - **V.14** [Kubernetes](docs/approfondissements/kubernetes/) : un opérateur avec kube-rs.
-- **V.15** WebAssembly et embarqué : Rust dans le navigateur, wasmtime, et Embassy sur microcontrôleur.
+- **V.15** [WebAssembly et embarqué](docs/approfondissements/wasm-embarque/) : Rust dans le navigateur, wasmtime, et Embassy sur microcontrôleur.
 - **V.16** Rust et l'IA : appeler un modèle de langage, écrire un serveur MCP.
 - **V.17** Rust et les autres langages : Python avec PyO3, C et C++, et Go.
 

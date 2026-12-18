@@ -1,0 +1,15 @@
+# Chapitre V.15 : des règles de promotion, compilées en WebAssembly.
+[package]
+name = "promotions"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Le module WebAssembly autonome : sans std, avec ses fonctions exportées.
+module = []

@@ -100,6 +100,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.12 | `content/docs/approfondissements/evenementiel/nats/demo.sh` | NATS 2.12 avec JetStream en conteneur : garanties de livraison, saga, idempotence (un `resultats.txt` par page) | cargo, Podman ou Docker |
 | V.13 | `content/docs/approfondissements/cicd/pipeline/demo.sh` | compilation à froid et à chaud, cargo-deny avec deux politiques, compilation pour trois cibles, images Debian et vide (un `resultats.txt` par page) | cargo, cargo-deny, jq, cibles musl, Podman ou Docker, réseau |
 | V.14 | `content/docs/approfondissements/kubernetes/client/demo.sh` | cluster minikube jetable : client, CRD, opérateur kube-rs (un `resultats.txt` par page) | cargo, minikube, Podman, cible musl |
+| V.15 | `content/docs/approfondissements/wasm-embarque/module/demo.sh` | modules WebAssembly et wasm-bindgen, wasmtime et ses limites, balance `no_std` et micrologiciel Embassy (un `resultats.txt` par page) | cargo, cibles wasm32 et thumbv6m, wasm-bindgen-cli |
 
 ## Licence
 

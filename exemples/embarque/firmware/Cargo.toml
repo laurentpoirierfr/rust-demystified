@@ -1,0 +1,24 @@
+# Chapitre V.15 : le micrologiciel de la balance, pour un RP2040 (Raspberry Pi
+# Pico), avec Embassy. Projet à part, hors du workspace : il vise une autre
+# cible (thumbv6m-none-eabi, voir .cargo/config.toml).
+[package]
+name = "firmware-balance"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+balance = { path = "../balance" }
+cortex-m-rt = "0.7"
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-rp = { version = "0.10", features = ["rp2040", "time-driver", "critical-section-impl"] }
+embassy-sync = "0.9"
+embassy-time = "0.5"
+panic-halt = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+[workspace]
