@@ -53,5 +53,6 @@ séparément.
   - **IV.5** [De Rust 1.86 à Rust 1.100](evolution/versions/)
 - **[Partie V — Approfondissements](approfondissements/)**
   - **V.1** [Rust idiomatique](approfondissements/idiomatique/)
+  - **V.2** [Concurrence en pratique](approfondissements/concurrence-pratique/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**
