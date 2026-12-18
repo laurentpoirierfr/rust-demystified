@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. le contrat et le format binaire
+-- cargo run --bin fil
+-- Niveau { CAF-0042, 1 disponible, 3490 centimes }
+   protobuf 15 octets : 0a 08 43 41 46 2d 30 30 34 32 10 01 18 a2 1b
+   JSON     60 octets : {"reference":"CAF-0042","disponible":1,"prix_centimes":3490}
+-- Niveau { CAF-0042, 0 disponible, 3490 centimes }
+   protobuf 13 octets : 0a 08 43 41 46 2d 30 30 34 32 18 a2 1b
+   JSON     60 octets : {"reference":"CAF-0042","disponible":0,"prix_centimes":3490}
+-- 1000 niveaux : protobuf 16960 octets, JSON 62899 octets (3.7 fois plus)
+

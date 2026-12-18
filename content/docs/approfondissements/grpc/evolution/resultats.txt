@@ -1,0 +1,14 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. faire évoluer le contrat
+-- cargo run --bin evolution
+-- un serveur v2 envoie à un client v1 (champ ajouté)
+   Ok(ProduitV1 { reference: "CAF-0042", prix_centimes: 3490 })
+-- un serveur v1 envoie à un client v2
+   Ok(ProduitV2 { reference: "CAF-0042", prix_centimes: 3490, devise: "" })
+-- champs renommés, mêmes numéros
+   Ok(ProduitRenomme { code: "CAF-0042", prix: 3490 })
+-- prix devenu une chaîne, même numéro
+   Err(DecodeError { description: UnexpectedWireType { actual: Varint, expected: LengthDelimited }, stack: [("ProduitPrixTexte", "prix_centimes")] })
+-- prix renuméroté de 2 à 3
+   Ok(ProduitRenumerote { reference: "CAF-0042", prix_centimes: 0 })
