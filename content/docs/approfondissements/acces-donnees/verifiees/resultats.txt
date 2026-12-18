@@ -1,0 +1,60 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. des requêtes vérifiées à la compilation
+-- PostgreSQL 18.7 dans un conteneur, port 55440
+-- psql -d dev < migrations/*.sql  (la base de développement, contre laquelle on compile)
+   3 migrations appliquées
+-- DATABASE_URL=…/dev cargo build --example colonne_inconnue
+error: error returned from database: column "prix" does not exist at line …
+ --> acces-donnees/demonstrations/colonne_inconnue.rs:5:13
+  |
+5 |     let _ = sqlx::query!("select prix from produit")
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+
+-- DATABASE_URL=…/dev cargo build --example mauvais_type
+error[E0277]: the trait bound `i32: From<i64>` is not satisfied
+  --> acces-donnees/demonstrations/mauvais_type.rs:11:13
+   |
+11 |     let p = sqlx::query_as!(Prix, "select reference, prix_centimes from produit")
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<i64>` is not implemented for `i32`
+   |
+   = note: required for `i64` to implement `Into<i32>`
+
+-- DATABASE_URL=…/dev cargo build --example colonne_nullable
+error[E0308]: mismatched types
+  --> acces-donnees/demonstrations/colonne_nullable.rs:10:31
+   |
+10 |     let description: String = p.description;
+   |                      ------   ^^^^^^^^^^^^^ expected `String`, found `Option<String>`
+   |                      |
+   |                      expected due to this
+   |
+   = note: expected struct `String`
+                found enum `Option<String>`
+help: consider using `Option::expect` to unwrap the `Option<std::string::String>` value, panicking if the value is an `Option::None`
+   |
+10 |     let description: String = p.description.expect("REASON");
+   |                                            +++++++++++++++++
+
+-- DATABASE_URL=…/dev cargo build --example somme_numeric
+error: SQLx feature `bigdecimal` required for type NUMERIC of column #1 ("total")
+ --> acces-donnees/demonstrations/somme_numeric.rs:5:13
+  |
+5 |     let r = sqlx::query!("select sum(prix_centimes) as total from produit")
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+
+-- le cache hors ligne : 7 requêtes dans .sqlx
+-- SQLX_OFFLINE=true cargo build  (sans base)
+   ok
+-- SQLX_OFFLINE=true cargo build --example colonne_inconnue
+error: `SQLX_OFFLINE=true` but there is no cached data for this query, run `cargo sqlx prepare` to update the query cache or unset `SQLX_OFFLINE`
+-- la base de développement change : alter table produit rename column nom to libelle
+-- DATABASE_URL=…/dev cargo build
+      1 error: could not compile `acces-donnees` (lib) due to 2 previous errors
+      1 error: error returned from database: column "nom" does not exist at line …
+      1 error: error returned from database: column "nom" of relation "produit" does not exist at line …
+-- SQLX_OFFLINE=true cargo build
+   ok : le cache décrit encore l'ancien schéma
+

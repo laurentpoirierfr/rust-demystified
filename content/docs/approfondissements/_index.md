@@ -23,5 +23,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   rassemble les erreurs, réponses *problem details* (RFC 9457), tests sans
   réseau et test du contrat publié.
 
+- **V.4** [Accès aux données](acces-donnees/) : le schéma qui bouge :
+  requêtes `query!` vérifiées à la compilation et le piège du cache `.sqlx`,
+  migrations incluses dans le binaire, modifiées ou ratées, et une base
+  neuve par test avec `#[sqlx::test]`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

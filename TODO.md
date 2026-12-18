@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.4 Accès aux données** (sqlx, migrations, testcontainers)
 - [ ] **V.5 Architecture hexagonale** (ports en traits, adaptateurs)
 - [ ] **V.6 Sécurité** (OIDC et JWT, rustls, secrets, cargo-audit)
 - [ ] **V.7 Observabilité** (OpenTelemetry, traces, métriques)
@@ -367,4 +366,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.3.1 Le contrat tiré du code : utoipa 6, `routes!`, règles métier dans `#[schema]`
   - [x] V.3.2 Des réponses d'erreur : 422 avec 4 champs, RFC 9457, extracteur `Corps` dérivé de `Json`
   - [x] V.3.3 Les tests : `oneshot`, contrat publié comparé au code, 6 différences nommées
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.4 Accès aux données** (`content/docs/approfondissements/acces-donnees/`)
+  - [x] Fil rouge : le schéma qui bouge
+  - [x] V.4.1 Requêtes vérifiées : 4 refus à la compilation, cache `.sqlx` et schéma périmé
+  - [x] V.4.2 Migrations : `migrate!`, somme de contrôle, migration ratée annulée, étendre puis contracter
+  - [x] V.4.3 Une base par test : `#[sqlx::test]`, fixtures, 20 clients pour le dernier moulin
   - [x] Relecture, puis fusion dans `develop`

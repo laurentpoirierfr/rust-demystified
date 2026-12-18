@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select p.reference, coalesce(sum(l.quantite * l.prix_centimes), 0)::bigint as \"total!\"\n           from produit p left join ligne l on l.produit_id = p.id\n           group by p.reference order by p.reference",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reference",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "produit",
+            "name": "reference"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "total!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "d50751d70ec03b4492261187a1d9380f6b74642862d246e1b749339e2e53a3e8"
+}

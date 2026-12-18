@@ -55,5 +55,6 @@ séparément.
   - **V.1** [Rust idiomatique](approfondissements/idiomatique/)
   - **V.2** [Concurrence en pratique](approfondissements/concurrence-pratique/)
   - **V.3** [Une API web complète](approfondissements/api-complete/)
+  - **V.4** [Accès aux données](approfondissements/acces-donnees/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

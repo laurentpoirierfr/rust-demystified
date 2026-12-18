@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. une base par test
+-- SQLX_OFFLINE=true DATABASE_URL=…/postgres cargo test -- --ignored --nocapture
+   commander_baisse_le_stock : base _sqlx_test_…
+   sans_stock_rien_n_est_ecrit : base _sqlx_test_…
+   vingt_clients_pour_le_dernier_moulin : base _sqlx_test_…
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in …s
+-- bases de test restantes : 0
