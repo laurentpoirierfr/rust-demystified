@@ -33,5 +33,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   adaptateurs mémoire, PostgreSQL et HTTP interchangeables, et des tests de
   contrat qui empêchent les faux de mentir.
 
+- **V.6** [Sécurité](securite/) : les comptes clients et le paiement :
+  Argon2id contre SHA-256, secrets masqués, jetons JWT d'un fournisseur
+  OpenID Connect et leurs attaques, TLS avec rustls et échange de clés
+  post-quantique, `cargo audit`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -1,0 +1,23 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. des jetons signés
+-- cargo run --release --bin jetons
+-- JWKS du fournisseur : 1 clé, kid "cle-2026-12", algorithme ES256
+-- un jeton : 313 octets, en trois parties de 63, 162 et 86 caractères
+   en-tête décodé : {"typ":"JWT","alg":"ES256","kid":"cle-2026-12"}
+-- validation : signature, algorithme, iss, aud, exp
+   jeton valide                         accepté : sub alice, scope commandes:lire
+   expiré depuis une heure              refusé : ExpiredSignature
+   pour une autre API (aud)             refusé : InvalidAudience
+   d'un autre émetteur (iss)            refusé : InvalidIssuer
+   charge modifiée : scope admin        refusé : InvalidSignature
+   signé par une autre clé, même kid    refusé : InvalidSignature
+   kid inconnu                          refusé : kid inconnu : cle-pirate
+   alg: none, sans signature            refusé : en-tête illisible : JSON error: unknown variant `none`, expected one of `HS256`, `HS384`, `HS512`, `ES256`, `ES384`, `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`, `EdDSA` at line 1 column 13
+   HS256 avec la clé publique           refusé : InvalidAlgorithm
+-- l'API protégée : 401 sans identité valide, 403 sans le droit
+   sans jeton           401 Unauthorized jeton absent
+   jeton falsifié       401 Unauthorized jeton invalide
+   jeton sans le droit  403 Forbidden droit commandes:lire manquant
+   jeton valide         200 OK commandes de alice
+

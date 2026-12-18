@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.6 Sécurité** (OIDC et JWT, rustls, secrets, cargo-audit)
 - [ ] **V.7 Observabilité** (OpenTelemetry, traces, métriques)
 - [ ] **V.8 Profilage et performance** (criterion, flamegraph, allocations)
 - [ ] **V.9 Les coulisses de Rust** (représentation mémoire, niches, vtables,
@@ -377,4 +376,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.5.1 Un domaine sans dépendance : crate vide de dépendances, E0432, ports en traits, tests sans exécuteur
   - [x] V.5.2 Deux jeux d'adaptateurs : mémoire et PostgreSQL derrière HTTP, 7 lignes identiques
   - [x] V.5.3 Les tests de contrat : une suite par port, le faux naïf repéré
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.6 Sécurité** (`content/docs/approfondissements/securite/`)
+  - [x] Fil rouge : les comptes clients, l'identité déléguée et le paiement
+  - [x] V.6.1 Mots de passe et secrets : 46 essais/s en Argon2id contre 2,6 millions en SHA-256, `secrecy`
+  - [x] V.6.2 Des jetons signés : JWKS, 7 jetons refusés (aud, exp, alg none, confusion HS256), 401 et 403
+  - [x] V.6.3 TLS et dépendances : rustls, X25519MLKEM768, 4 refus de certificat, `cargo audit`
   - [x] Relecture, puis fusion dans `develop`
