@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. WebSocket
+-- cargo run --release --bin websocket
+-- GET /ws : 101 Switching Protocols ("websocket")
+   → {"suivre":1001}
+   → {"suivre":1002}
+   → {"oublier":1001}
+   → {"annuler":1002}
+-- reçu du serveur
+   ← {"id":1,"commande":1001,"statut":"payée"}
+   ← {"id":3,"commande":1002,"statut":"préparée"}
+   ← {"id":5,"commande":1002,"statut":"expédiée"}
+   ← demande invalide : unknown variant `annuler`, expected `suivre` or `oublier` at line 1 column 10
+
