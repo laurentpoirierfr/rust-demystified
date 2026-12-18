@@ -89,6 +89,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.1 | `content/docs/approfondissements/idiomatique/types/demo.sh` | nouveaux types, état dans le type, refus du compilateur, clippy et `clippy --fix` sur un programme d'anti-motifs (un `resultats.txt` par page) | cargo |
 | V.2 | `content/docs/approfondissements/concurrence-pratique/repartition/demo.sh` | calcul inégal réparti par tranches et par rayon, canaux std et crossbeam, contre-pression, `select!`, sémaphore Tokio devant un prestataire simulé (un `resultats.txt` par page) | cargo |
 | V.3 | `content/docs/approfondissements/api-complete/contrat/demo.sh` | contrat OpenAPI tiré du code, requêtes envoyées au routeur sans réseau, tests et test du contrat publié avec un champ renommé (un `resultats.txt` par page) | cargo, python3 |
+| V.4 | `content/docs/approfondissements/acces-donnees/verifiees/demo.sh` | PostgreSQL 18 jetable, requêtes refusées par les macros de sqlx, compilation hors ligne, migrations modifiées ou ratées, tests `#[sqlx::test]` (un `resultats.txt` par page) | cargo, Podman ou Docker |
 
 ## Licence
 

@@ -1,0 +1,39 @@
+# Chapitre V.4 : accès aux données.
+# Les requêtes query! sont vérifiées contre PostgreSQL à la compilation ; sans
+# DATABASE_URL, elles utilisent les données enregistrées dans .sqlx.
+[package]
+name = "acces-donnees"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "postgres", "derive", "macros", "migrate"] }
+tokio = { version = "1", features = ["full"] }
+
+[features]
+# Seulement pour les démonstrations : des requêtes refusées à la compilation,
+# qui demandent une base (DATABASE_URL).
+demonstrations = []
+
+[[example]]
+name = "colonne_inconnue"
+path = "demonstrations/colonne_inconnue.rs"
+required-features = ["demonstrations"]
+
+[[example]]
+name = "mauvais_type"
+path = "demonstrations/mauvais_type.rs"
+required-features = ["demonstrations"]
+
+[[example]]
+name = "colonne_nullable"
+path = "demonstrations/colonne_nullable.rs"
+required-features = ["demonstrations"]
+
+[[example]]
+name = "somme_numeric"
+path = "demonstrations/somme_numeric.rs"
+required-features = ["demonstrations"]

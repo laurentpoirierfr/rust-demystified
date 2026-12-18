@@ -1,0 +1,43 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. les migrations
+-- catalogue, sur une base vierge (migrations incluses par sqlx::migrate!)
+-- migrations intégrées au binaire
+   20261201000001 produit
+   20261201000002 commande
+   20261201000003 description
+   appliquées : 3 (table _sqlx_migrations)
+   relancées : aucune nouvelle, aucune erreur
+-- des requêtes vérifiées à la compilation
+   Some(Produit { id: 1, reference: "CAF-0042", nom: "Moulin à café", prix_centimes: 3490, stock: 2, description: None })
+   None
+   commande de alice, 1 × CAF-0042 : Some(1)
+   commande de bruno, 2 × CAF-0042 : None
+   commande de chloé, 10 × FIL-0007 : Some(2)
+   chiffre d'affaires : [("CAF-0042", 3490), ("FIL-0007", 2000)]
+-- migrer : premier passage
+   ok
+   appliquée : 20261201000001 produit
+   appliquée : 20261201000002 commande
+   appliquée : 20261201000003 description
+-- une nouvelle migration : 20261201000004_index_nom.sql
+   ok
+   appliquée : 20261201000001 produit
+   appliquée : 20261201000002 commande
+   appliquée : 20261201000003 description
+   appliquée : 20261201000004 index nom
+-- on corrige une faute dans un commentaire de 20261201000002_commande.sql
+   erreur : migration 20261201000002 was previously applied but has been modified
+   appliquée : 20261201000001 produit
+   appliquée : 20261201000002 commande
+   appliquée : 20261201000003 description
+   appliquée : 20261201000004 index nom
+-- une migration qui échoue : 20261201000005_description_obligatoire.sql
+   erreur : while executing migration 20261201000005: error returned from database: column "description" of relation "produit" contains null values at line …
+   appliquée : 20261201000001 produit
+   appliquée : 20261201000002 commande
+   appliquée : 20261201000003 description
+   appliquée : 20261201000004 index nom
+-- le schéma après l'échec : description est-elle encore facultative ?
+   description : nullable = YES
+

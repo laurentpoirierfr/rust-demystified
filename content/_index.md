@@ -81,7 +81,7 @@ devient un lien quand il est publié.
 - **V.1** [Rust idiomatique](docs/approfondissements/idiomatique/) : nouveau type, constructeur, état encodé dans le type, `From` et `Into`, anti-motifs.
 - **V.2** [Concurrence en pratique](docs/approfondissements/concurrence-pratique/) : rayon, canaux crossbeam, tâches Tokio, sémaphores, arrêt propre.
 - **V.3** [Une API web complète](docs/approfondissements/api-complete/) : axum, un contrat OpenAPI, validation, erreurs, tests.
-- **V.4** Accès aux données : sqlx et ses requêtes vérifiées à la compilation, migrations, testcontainers.
+- **V.4** [Accès aux données](docs/approfondissements/acces-donnees/) : sqlx et ses requêtes vérifiées à la compilation, migrations, testcontainers.
 - **V.5** Architecture hexagonale : domaine, ports en traits, adaptateurs, chaque cercle testé séparément.
 - **V.6** Sécurité : OpenID Connect et JWT, TLS avec rustls, secrets, mots de passe, audit des dépendances.
 - **V.7** Observabilité : traces, métriques et journaux reliés par OpenTelemetry.
