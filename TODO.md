@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.14 Kubernetes** (opérateur kube-rs)
 - [ ] **V.15 WebAssembly et embarqué** (wasm-bindgen, wasmtime, Embassy)
 - [ ] **V.16 Rust et l'IA** (modèle de langage, serveur MCP)
 - [ ] **V.17 Rust et les autres langages** (PyO3, C et C++, Go)
@@ -416,4 +415,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.13.1 Le pipeline : fmt, clippy, tests, deny ; 8,5 s à froid, 0,3 s avec le cache
   - [x] V.13.2 La politique des dépendances : 7 erreurs cargo-deny, exceptions motivées, 34 doublons
   - [x] V.13.3 Compilation croisée et images : ARM64 avec rust-lld, C impossible sans compilateur, 80 Mo contre 1,9 Mo, SIGTERM
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.14 Kubernetes** (`content/docs/approfondissements/kubernetes/`)
+  - [x] Fil rouge : un opérateur pour la vitrine, dans un cluster minikube jetable
+  - [x] V.14.1 Le client : 409 sur une version périmée, conflit nommé en application côté serveur
+  - [x] V.14.2 Une ressource Vitrine : CRD générée par `CustomResource`, 50 répliques refusées (422)
+  - [x] V.14.3 L'opérateur : réconciliation idempotente, dérive annulée, Deployment recréé, ownerReferences
   - [x] Relecture, puis fusion dans `develop`

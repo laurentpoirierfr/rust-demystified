@@ -65,5 +65,6 @@ séparément.
   - **V.11** [Temps réel](approfondissements/temps-reel/)
   - **V.12** [Événementiel](approfondissements/evenementiel/)
   - **V.13** [CI/CD](approfondissements/cicd/)
+  - **V.14** [Kubernetes](approfondissements/kubernetes/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

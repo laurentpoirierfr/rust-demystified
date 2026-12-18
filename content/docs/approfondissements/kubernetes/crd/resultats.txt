@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. une ressource Vitrine
+-- cargo run --bin crd
+-- CustomResourceDefinition générée par #[derive(CustomResource)]
+   nom vitrines.boutique.exemple, portée Namespaced, nom court ["vit"]
+   schéma de spec : {"description":"Ce que l'équipe décrit : combien de répliques, quelle version.","properties":{"repliques":{"description":"Nombre de répliques du service.","format":"int32","maximum":10.0,"minimum":1.0,"type":"integer"},"version":{"description":"Étiquette de l'image localhost/cicd (chapitre V.13).","type":"string"}},"required":["repliques","version"],"type":"object"}
+-- définition installée et établie : l'API /apis/boutique.exemple/v1 existe
+   repliques  2 : acceptée
+   repliques 50 : refusée, 422 Invalid : Vitrine.boutique.exemple "essai" is invalid: spec.repliques: Invalid value: 50: spec.repliques in body should be less than or equal to 10
+   repliques  0 : refusée, 422 Invalid : Vitrine.boutique.exemple "essai" is invalid: spec.repliques: Invalid value: 0: spec.repliques in body should be greater than or equal to 1
+
