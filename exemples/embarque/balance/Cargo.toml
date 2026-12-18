@@ -1,0 +1,12 @@
+# Chapitre V.15 : la logique de la balance de l'entrepôt, sans bibliothèque
+# standard : elle tourne sur le microcontrôleur, et se teste sur le PC.
+[package]
+name = "balance"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+heapless = "0.9"

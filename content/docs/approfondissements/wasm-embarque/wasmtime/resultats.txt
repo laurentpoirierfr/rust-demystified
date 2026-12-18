@@ -1,0 +1,18 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. wasmtime, un bac à sable
+-- cargo run --release -p wasm-hote -- promotions.wasm
+-- module chargé et compilé en 5 ms
+   importe : []
+   exporte : ["memory", "remise_boucle", "remise_memoire", "remise_panique", "remise_volume"]
+-- remise_volume, appelée par la boutique
+    3 × 3490 centimes : remise 0 centimes (natif : 0)
+   10 × 3490 centimes : remise 3490 centimes (natif : 3490)
+   60 × 3490 centimes : remise 31410 centimes (natif : 31410)
+-- 1 million d'appels : 27 ns par appel en WebAssembly, 1.9 ns en natif
+-- les règles boguées, chacune dans sa propre instance
+   remise_boucle   → arrêtée après 9 ms : wasm trap: all fuel consumed by WebAssembly
+   remise_memoire  → arrêtée après 0 ms : forcing trap when growing memory to 1074855936 bytes
+   remise_panique  → arrêtée après 0 ms : wasm trap: wasm `unreachable` instruction executed
+-- la boutique continue : remise_volume(3490, 10) = 3490
+

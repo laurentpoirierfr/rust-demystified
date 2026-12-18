@@ -1,0 +1,14 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. une balance sans système d'exploitation
+-- cargo test -p balance (sur le PC)
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in …s
+   test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in …s
+-- cargo build --release (micrologiciel, cible thumbv6m-none-eabi)
+   ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux), statically linked, not stripped
+   .vector_table      192   268435712
+   .text             4324   268435904
+   .rodata             16   268440228
+   .data                0   536870912
+   .bss               508   536870912
+   .boot2             256   268435456

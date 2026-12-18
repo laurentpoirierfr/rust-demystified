@@ -1,0 +1,16 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. un module WebAssembly
+-- cargo build --target wasm32-unknown-unknown
+   promotions.wasm (sans std, 4 règles)            4611 octets
+   promotions_navigateur.wasm (std, chaînes)       43783 octets
+-- wasm-bindgen --target web : wasm-bindgen 0.2.130
+   promotions_navigateur_bg.wasm : 24977 octets
+   promotions_navigateur.js : 7606 octets
+   promotions_navigateur.d.ts : 1999 octets
+-- promotions_navigateur.d.ts, les fonctions
+   export function messagePanier(prix_centimes: number, quantite: number): string;
+   export function referenceValide(reference: string): boolean;
+   export function remise(prix_centimes: number, quantite: number): number;
+   export function initSync(module: { module: SyncInitInput } | SyncInitInput): InitOutput;
+

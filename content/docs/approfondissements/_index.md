@@ -76,5 +76,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   Vitrine générée depuis un type Rust et validée par le serveur d'API,
   boucle de réconciliation qui répare, ramasse-miettes.
 
+- **V.15** [Wasm et embarqué](wasm-embarque/) : la règle de promotion et la
+  balance de l'entrepôt : module WebAssembly `no_std`, wasm-bindgen et types
+  TypeScript, wasmtime en bac à sable avec carburant et mémoire limités,
+  micrologiciel Embassy de 4,8 Ko pour un RP2040.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
