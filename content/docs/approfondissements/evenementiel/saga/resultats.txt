@@ -1,0 +1,31 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. une saga chorégraphiée
+-- cargo run --bin saga
+-- commande 1001 : 1 × CAF-0042, carte 4970-ok
+   commandes → commande.creee    commande 1001 : 1 × CAF-0042
+   stock     ← commande.creee    commande 1001 : 1 × CAF-0042
+   stock     → stock.reserve     commande 1001 : 1 × CAF-0042
+   paiement  ← stock.reserve     commande 1001 : 1 × CAF-0042
+   paiement  → paiement.accepte  commande 1001 : 1 × CAF-0042
+   commandes ← paiement.accepte  commande 1001 : 1 × CAF-0042
+   ⇒ commande 1001 confirmée
+-- commande 1002 : 1 × CAF-0042, carte 4970-ok
+   commandes → commande.creee    commande 1002 : 1 × CAF-0042
+   stock     ← commande.creee    commande 1002 : 1 × CAF-0042
+   stock     → stock.refuse      commande 1002 : 1 × CAF-0042
+   commandes ← stock.refuse      commande 1002 : 1 × CAF-0042
+   ⇒ commande 1002 refusée, stock insuffisant
+-- commande 1003 : 10 × FIL-0007, carte 4000-refusee
+   commandes → commande.creee    commande 1003 : 10 × FIL-0007
+   stock     ← commande.creee    commande 1003 : 10 × FIL-0007
+   stock     → stock.reserve     commande 1003 : 10 × FIL-0007
+   paiement  ← stock.reserve     commande 1003 : 10 × FIL-0007
+   paiement  → paiement.refuse   commande 1003 : 10 × FIL-0007
+   stock     ← paiement.refuse   commande 1003 : 10 × FIL-0007
+   stock     → stock.libere      commande 1003 : 10 × FIL-0007
+   commandes ← stock.libere      commande 1003 : 10 × FIL-0007
+   ⇒ commande 1003 annulée, paiement refusé, stock rendu
+-- stock final : CAF-0042 0, FIL-0007 500
+-- 9 événements gardés dans le flux BOUTIQUE
+

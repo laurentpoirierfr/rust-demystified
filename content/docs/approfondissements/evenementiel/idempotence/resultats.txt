@@ -1,0 +1,14 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. au moins une fois, donc idempotent
+-- cargo run --bin idempotence
+-- consommateur naïf, stock initial 500
+   livraison 1 de commande-1003-reserver : 10 réservés, stock 490
+   … le service s'arrête avant d'acquitter ; JetStream relivre après 500 ms
+   livraison 2 de commande-1003-reserver : 10 réservés, stock 480
+   stock final : 480 (attendu : 490)
+-- consommateur idempotent, stock initial 500
+   livraison 1 de commande-1003-reserver : 10 réservés, stock 490
+   … le service s'arrête avant d'acquitter ; JetStream relivre après 500 ms
+   livraison 2 de commande-1003-reserver : déjà traité, ignoré
+   stock final : 490 (attendu : 490)

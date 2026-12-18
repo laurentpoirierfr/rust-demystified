@@ -89,7 +89,7 @@ devient un lien quand il est publié.
 - **V.9** [Les coulisses de Rust](docs/approfondissements/coulisses/) : représentation mémoire, niches, tables virtuelles, MIR et vérificateur d'emprunts.
 - **V.10** [gRPC](docs/approfondissements/grpc/) : un contrat protobuf servi par tonic.
 - **V.11** [Temps réel](docs/approfondissements/temps-reel/) : Server-Sent Events et WebSocket avec axum.
-- **V.12** Architecture événementielle : une saga de commande sur NATS, sans double écriture ni doublon.
+- **V.12** [Architecture événementielle](docs/approfondissements/evenementiel/) : une saga de commande sur NATS, sans double écriture ni doublon.
 - **V.13** CI/CD : clippy, cargo-deny, cargo-audit, compilation croisée, images de conteneurs.
 - **V.14** Kubernetes : un opérateur avec kube-rs.
 - **V.15** WebAssembly et embarqué : Rust dans le navigateur, wasmtime, et Embassy sur microcontrôleur.
