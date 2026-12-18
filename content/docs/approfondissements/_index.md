@@ -58,5 +58,9 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   propagé, flux serveur et client avec tonic, évolution du contrat et numéro
   de champ définitif.
 
+- **V.11** [Temps réel](temps-reel/) : le suivi de commande en direct :
+  Server-Sent Events et reprise avec `Last-Event-ID`, WebSocket et
+  abonnements dynamiques, diffusion à 1 000 clients et abonné trop lent.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

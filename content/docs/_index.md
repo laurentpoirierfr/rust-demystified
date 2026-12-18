@@ -62,5 +62,6 @@ séparément.
   - **V.8** [Profilage](approfondissements/profilage/)
   - **V.9** [Les coulisses](approfondissements/coulisses/)
   - **V.10** [gRPC](approfondissements/grpc/)
+  - **V.11** [Temps réel](approfondissements/temps-reel/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

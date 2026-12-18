@@ -96,6 +96,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.8 | `content/docs/approfondissements/profilage/mesurer/demo.sh` | profils pprof et graphes de flammes, allocations dhat, profils de compilation, banc d'essai criterion (un `resultats.txt` par page) | cargo |
 | V.9 | `content/docs/approfondissements/coulisses/memoire/demo.sh` | disposition des types, vtables, MIR, vérificateur d'emprunts et Polonius (un `resultats.txt` par page) | cargo, chaîne nightly |
 | V.10 | `content/docs/approfondissements/grpc/contrat/demo.sh` | message protobuf face au JSON, serveur et client tonic en HTTP/2 local, évolution d'un message (un `resultats.txt` par page) | cargo |
+| V.11 | `content/docs/approfondissements/temps-reel/sse/demo.sh` | client SSE et reprise, client WebSocket, diffusion à 1 000 clients (un `resultats.txt` par page) | cargo |
 
 ## Licence
 

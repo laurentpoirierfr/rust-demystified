@@ -1,0 +1,10 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. diffuser à beaucoup de clients
+-- cargo run --release --bin diffusion
+-- 1000 connexions WebSocket ouvertes : 146304 Ko de plus en mémoire, 146 Ko par connexion (client et serveur)
+-- 10 événements vers 1000 clients : 10000 réceptions, délai médian 9.2 ms, 99e centile 32.3 ms, maximum 44.2 ms
+-- un canal de diffusion de capacité 16, un abonné qui ne lit pas pendant 40 envois
+   1re lecture : Err(Lagged(24))
+   2e lecture  : Ok(25)
+   puis 15 valeurs encore lisibles

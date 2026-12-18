@@ -1,0 +1,32 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. Server-Sent Events
+-- cargo run --release --bin sse
+-- GET /evenements : 200 OK, content-type "text/event-stream"
+   | id: 1
+   | event: statut
+   | data: {"id":1,"commande":1001,"statut":"payée"}
+   |
+   | id: 2
+   | event: statut
+   | data: {"id":2,"commande":1001,"statut":"préparée"}
+   |
+   | id: 3
+   | event: statut
+   | data: {"id":3,"commande":1001,"statut":"expédiée"}
+   |
+-- le client se déconnecte après l'événement 3 ; deux événements passent sans lui
+-- reconnexion avec Last-Event-ID: 3
+   | id: 4
+   | event: statut
+   | data: {"id":4,"commande":1001,"statut":"en livraison"}
+   |
+   | id: 5
+   | event: statut
+   | data: {"id":5,"commande":1002,"statut":"payée"}
+   |
+   | id: 6
+   | event: statut
+   | data: {"id":6,"commande":1001,"statut":"livrée"}
+   |
+

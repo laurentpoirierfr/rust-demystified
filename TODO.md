@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.11 Temps réel** (SSE, WebSocket avec axum)
 - [ ] **V.12 Architecture événementielle** (saga de commande sur NATS)
 - [ ] **V.13 CI/CD** (clippy, cargo-deny, compilation croisée, images)
 - [ ] **V.14 Kubernetes** (opérateur kube-rs)
@@ -401,4 +400,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.10.1 Le contrat et le format binaire : `.proto`, protox, 15 octets contre 60 en JSON
   - [x] V.10.2 Appels unaires et flux : statuts, délai de 100 ms propagé, Suivre et Reserver en même temps
   - [x] V.10.3 Faire évoluer le contrat : champ ajouté et renommé compatibles, type changé refusé, numéro changé silencieux
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.11 Temps réel** (`content/docs/approfondissements/temps-reel/`)
+  - [x] Fil rouge : le suivi de commande en direct, sans rater d'étape
+  - [x] V.11.1 Server-Sent Events : flux texte brut, reprise des événements 4 et 5 après une coupure
+  - [x] V.11.2 WebSocket : 101 Switching Protocols, suivre et oublier en cours de connexion
+  - [x] V.11.3 Diffuser à beaucoup de clients : 1 000 connexions, 9 ms médianes, `Lagged(24)`
   - [x] Relecture, puis fusion dans `develop`
