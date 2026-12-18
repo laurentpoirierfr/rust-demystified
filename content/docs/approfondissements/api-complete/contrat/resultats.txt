@@ -1,0 +1,48 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. le contrat tiré du code
+-- cargo run --bin contrat
+-- Catalogue de la boutique 1.0.0 (OpenAPI 3.1.0)
+   GET    /produits              lister   réponses 200 400 422
+   POST   /produits              creer    réponses 201 400 409 415 422
+   GET    /produits/{reference}  lire     réponses 200 404
+   schémas : ErreurChamp, NouveauProduit, Probleme, Produit
+   8110 octets de JSON
+-- openapi.json : le schéma NouveauProduit
+   {
+     "type": "object",
+     "description": "Le corps d'une création, tel que le client l'envoie : rien n'est encore vérifié.\nLes règles sont décrites pour le contrat, et vérifiées par `TryFrom`.",
+     "required": [
+       "reference",
+       "nom",
+       "prix_centimes",
+       "stock"
+     ],
+     "properties": {
+       "nom": {
+         "type": "string",
+         "example": "Moulin à café",
+         "maxLength": 80,
+         "minLength": 1
+       },
+       "prix_centimes": {
+         "type": "integer",
+         "format": "int64",
+         "example": 3490,
+         "minimum": 1
+       },
+       "reference": {
+         "type": "string",
+         "example": "CAF-0042",
+         "pattern": "^[A-Z]{3}-[0-9]{4}$"
+       },
+       "stock": {
+         "type": "integer",
+         "format": "int32",
+         "example": 12,
+         "maximum": 10000,
+         "minimum": 0
+       }
+     }
+   }
+

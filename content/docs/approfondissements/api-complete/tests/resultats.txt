@@ -1,0 +1,20 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. les tests
+-- cargo test -- --test-threads=1
+   test domaine::tests::le_nom_est_rogne ... ok
+   test domaine::tests::un_nom_de_81_caracteres_est_refuse ... ok
+   test chaque_erreur_est_un_probleme ... ok
+   test creer_puis_lire ... ok
+   test la_validation_rapporte_tous_les_champs ... ok
+   test le_contrat_publie_correspond_au_code ... ok
+-- CONTRAT=publie.json cargo test le_contrat   (le contrat publié dit « prix »)
+thread 'le_contrat_publie_correspond_au_code' (…) panicked at api-boutique/tests/api.rs:136:5:
+le code et le contrat publié divergent :
+seulement dans le code    : /components/schemas/NouveauProduit/properties/prix_centimes
+seulement dans le contrat : /components/schemas/NouveauProduit/properties/prix
+valeur différente         : /components/schemas/NouveauProduit/required
+seulement dans le code    : /components/schemas/Produit/properties/prix_centimes
+seulement dans le contrat : /components/schemas/Produit/properties/prix
+valeur différente         : /components/schemas/Produit/required
+si le changement est voulu : cargo run --bin contrat -- --json > openapi.json

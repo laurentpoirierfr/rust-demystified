@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.3 Une API web complète** (axum, OpenAPI, validation, erreurs)
 - [ ] **V.4 Accès aux données** (sqlx, migrations, testcontainers)
 - [ ] **V.5 Architecture hexagonale** (ports en traits, adaptateurs)
 - [ ] **V.6 Sécurité** (OIDC et JWT, rustls, secrets, cargo-audit)
@@ -362,4 +361,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.2.1 Répartir un calcul inégal : tranches × 1,8, `par_iter` × 2,6, `with_max_len(1)` × 5,9
   - [x] V.2.2 Des canaux entre threads : mpsc partagé 4 fois plus lent que crossbeam, contre-pression, `select!`
   - [x] V.2.3 Limiter les appels simultanés : `Semaphore(8)` 0 refus contre 92, guide de choix
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.3 Une API web complète** (`content/docs/approfondissements/api-complete/`)
+  - [x] Fil rouge : le catalogue ouvert aux revendeurs
+  - [x] V.3.1 Le contrat tiré du code : utoipa 6, `routes!`, règles métier dans `#[schema]`
+  - [x] V.3.2 Des réponses d'erreur : 422 avec 4 champs, RFC 9457, extracteur `Corps` dérivé de `Json`
+  - [x] V.3.3 Les tests : `oneshot`, contrat publié comparé au code, 6 différences nommées
   - [x] Relecture, puis fusion dans `develop`
