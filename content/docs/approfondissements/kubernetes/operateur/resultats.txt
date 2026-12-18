@@ -1,0 +1,18 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. l'opérateur
+-- cargo run --bin operateur
+-- kubectl apply : une vitrine de 2 répliques
+   [   4 s] Deployment créé, statut de la vitrine : 2 prêtes
+-- la vitrine passe à 3 répliques
+   [   5 s] statut : 3 prêtes
+-- quelqu'un ramène le Deployment à 1 réplique, à la main
+   réponse du serveur : replicas Some(1)
+   [   5 s] l'opérateur a remis 3 répliques
+-- quelqu'un supprime le Deployment
+   [   5 s] l'opérateur l'a recréé (nouvel uid)
+   [   6 s] statut : 3 prêtes
+-- kubectl delete vitrine
+   [  21 s] Deployment supprimé par le ramasse-miettes (ownerReferences)
+-- 26 réconciliations en tout
+-- minikube delete -p rd-v14

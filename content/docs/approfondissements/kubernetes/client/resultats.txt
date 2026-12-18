@@ -1,0 +1,19 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. le client
+-- minikube start -p rd-v14 : 1 nœud
+-- image chargée dans le cluster : localhost/cicd:scratch
+-- cargo run --bin client
+-- serveur d'API : Kubernetes 1.37
+   nœud rd-v14 : Debian GNU/Linux 12 (bookworm), containerd://2.3.4
+-- ConfigMap boutique/promotions créée, resourceVersion …
+-- deux administrateurs lisent la même version, puis la remplacent
+   alice (lu en …) : accepté, nouvelle version …
+   bruno (lu en …) : refusé, 409 Conflict : Operation cannot be fulfilled on configmaps "promotions": the object has been modified; please apply your changes to the latest version and try again
+-- application côté serveur : chaque gestionnaire possède ses champs
+   equipe-marketing veut remise=25 : refusé, 409 Conflict :
+     Apply failed with 1 conflict: conflict with "console-admin" using v1: .data.remise
+   données : {"livraison": "offerte", "remise": "15"}
+   gestionnaire equipe-logistique  Apply   f:livraison
+   gestionnaire console-admin      Update  f:remise
+

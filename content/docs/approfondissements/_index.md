@@ -71,5 +71,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   exceptions motivées), compilation croisée vers ARM64 avec rust-lld, image
   vide de 1,9 Mo, SIGTERM et processus 1.
 
+- **V.14** [Kubernetes](kubernetes/) : un opérateur pour la vitrine : client
+  kube-rs, concurrence optimiste et application côté serveur, ressource
+  Vitrine générée depuis un type Rust et validée par le serveur d'API,
+  boucle de réconciliation qui répare, ramasse-miettes.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

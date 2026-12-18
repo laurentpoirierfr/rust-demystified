@@ -99,6 +99,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.11 | `content/docs/approfondissements/temps-reel/sse/demo.sh` | client SSE et reprise, client WebSocket, diffusion à 1 000 clients (un `resultats.txt` par page) | cargo |
 | V.12 | `content/docs/approfondissements/evenementiel/nats/demo.sh` | NATS 2.12 avec JetStream en conteneur : garanties de livraison, saga, idempotence (un `resultats.txt` par page) | cargo, Podman ou Docker |
 | V.13 | `content/docs/approfondissements/cicd/pipeline/demo.sh` | compilation à froid et à chaud, cargo-deny avec deux politiques, compilation pour trois cibles, images Debian et vide (un `resultats.txt` par page) | cargo, cargo-deny, jq, cibles musl, Podman ou Docker, réseau |
+| V.14 | `content/docs/approfondissements/kubernetes/client/demo.sh` | cluster minikube jetable : client, CRD, opérateur kube-rs (un `resultats.txt` par page) | cargo, minikube, Podman, cible musl |
 
 ## Licence
 
