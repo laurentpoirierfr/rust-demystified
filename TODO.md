@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.10 gRPC** (tonic, prost)
 - [ ] **V.11 Temps réel** (SSE, WebSocket avec axum)
 - [ ] **V.12 Architecture événementielle** (saga de commande sur NATS)
 - [ ] **V.13 CI/CD** (clippy, cargo-deny, compilation croisée, images)
@@ -396,4 +395,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.9.1 La disposition en mémoire : 16 octets contre 24 en `repr(C)`, niches, `-Zprint-type-sizes`
   - [x] V.9.2 Pointeurs larges et vtables : 5 entrées lues, un appel dynamique fait à la main, conversion vers un trait parent
   - [x] V.9.3 Le MIR et le vérificateur d'emprunts : `?` désucré, NLL, le cache accepté par Polonius
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.10 gRPC** (`content/docs/approfondissements/grpc/`)
+  - [x] Fil rouge : le service de stock interne, consulté, suivi et réservé
+  - [x] V.10.1 Le contrat et le format binaire : `.proto`, protox, 15 octets contre 60 en JSON
+  - [x] V.10.2 Appels unaires et flux : statuts, délai de 100 ms propagé, Suivre et Reserver en même temps
+  - [x] V.10.3 Faire évoluer le contrat : champ ajouté et renommé compatibles, type changé refusé, numéro changé silencieux
   - [x] Relecture, puis fusion dans `develop`

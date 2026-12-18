@@ -1,0 +1,17 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. appels unaires et flux
+-- cargo run --bin scenario
+-- appels unaires : Consulter
+   CAF-0042  → Niveau { reference: "CAF-0042", disponible: 1, prix_centimes: 3490 }
+   THE-0001  → NotFound : produit THE-0001 inconnu
+             → InvalidArgument : référence vide
+   LENT-0001, délai 100 ms → Cancelled : Timeout expired (après ~100 ms)
+-- flux serveur (Suivre) et flux client (Reserver), en même temps
+   Reserver, 5 réservations envoyées en flux → Bilan { acceptees: 3, refusees: 2 }
+   Suivre ← CAF-0042 : 1 disponibles
+   Suivre ← FIL-0007 : 500 disponibles
+   Suivre ← CAF-0042 : 0 disponibles
+   Suivre ← FIL-0007 : 490 disponibles
+   Suivre ← FIL-0007 : 485 disponibles
+

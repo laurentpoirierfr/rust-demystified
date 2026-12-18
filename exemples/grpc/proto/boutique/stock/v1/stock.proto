@@ -1,0 +1,37 @@
+// Le contrat du service de stock, partagé par le serveur et ses clients.
+syntax = "proto3";
+
+package boutique.stock.v1;
+
+service Stock {
+  // Le niveau de stock d'un produit.
+  rpc Consulter(ConsulterRequete) returns (Niveau);
+  // Les niveaux de plusieurs produits, envoyés à chaque changement.
+  rpc Suivre(SuivreRequete) returns (stream Niveau);
+  // Des réservations envoyées en flux, un bilan à la fin.
+  rpc Reserver(stream Reservation) returns (Bilan);
+}
+
+message ConsulterRequete {
+  string reference = 1;
+}
+
+message Niveau {
+  string reference = 1;
+  uint32 disponible = 2;
+  uint64 prix_centimes = 3;
+}
+
+message SuivreRequete {
+  repeated string references = 1;
+}
+
+message Reservation {
+  string reference = 1;
+  uint32 quantite = 2;
+}
+
+message Bilan {
+  uint32 acceptees = 1;
+  uint32 refusees = 2;
+}

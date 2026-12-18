@@ -95,6 +95,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.7 | `content/docs/approfondissements/observabilite/traces/demo.sh` | Jaeger 2 en conteneur, services vitrine et stock : traces, métriques Prometheus, journaux JSON (un `resultats.txt` par page) | cargo, curl, Podman ou Docker |
 | V.8 | `content/docs/approfondissements/profilage/mesurer/demo.sh` | profils pprof et graphes de flammes, allocations dhat, profils de compilation, banc d'essai criterion (un `resultats.txt` par page) | cargo |
 | V.9 | `content/docs/approfondissements/coulisses/memoire/demo.sh` | disposition des types, vtables, MIR, vérificateur d'emprunts et Polonius (un `resultats.txt` par page) | cargo, chaîne nightly |
+| V.10 | `content/docs/approfondissements/grpc/contrat/demo.sh` | message protobuf face au JSON, serveur et client tonic en HTTP/2 local, évolution d'un message (un `resultats.txt` par page) | cargo |
 
 ## Licence
 

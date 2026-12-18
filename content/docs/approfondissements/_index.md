@@ -53,5 +53,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   pointeurs larges et vtables lues à la main, MIR de l'opérateur `?`, NLL et
   Polonius.
 
+- **V.10** [gRPC](grpc/) : le service de stock interne : contrat `.proto`
+  compilé avec protox, message protobuf octet par octet, statuts, délai
+  propagé, flux serveur et client avec tonic, évolution du contrat et numéro
+  de champ définitif.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

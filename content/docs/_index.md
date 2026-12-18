@@ -61,5 +61,6 @@ séparément.
   - **V.7** [Observabilité](approfondissements/observabilite/)
   - **V.8** [Profilage](approfondissements/profilage/)
   - **V.9** [Les coulisses](approfondissements/coulisses/)
+  - **V.10** [gRPC](approfondissements/grpc/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**
