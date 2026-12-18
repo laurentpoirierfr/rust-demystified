@@ -28,5 +28,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   migrations incluses dans le binaire, modifiées ou ratées, et une base
   neuve par test avec `#[sqlx::test]`.
 
+- **V.5** [Architecture hexagonale](hexagonale/) : passer une commande : un
+  domaine dans une crate sans dépendance, des ports en traits, des
+  adaptateurs mémoire, PostgreSQL et HTTP interchangeables, et des tests de
+  contrat qui empêchent les faux de mentir.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

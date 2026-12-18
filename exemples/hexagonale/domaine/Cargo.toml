@@ -1,0 +1,20 @@
+# Chapitre V.5 : le domaine de la commande. Aucune dépendance : ni base, ni web,
+# ni exécuteur asynchrone.
+[package]
+name = "hexa-domaine"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+
+[features]
+# Seulement pour la démonstration : du code de domaine qui voudrait utiliser sqlx.
+demonstrations = []
+
+[[example]]
+name = "fuite"
+path = "demonstrations/fuite.rs"
+required-features = ["demonstrations"]

@@ -1,0 +1,26 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. les tests de contrat
+-- DATABASE_URL=…/postgres cargo test -p hexa-service -- --include-ignored
+   test catalogue_memoire ... ok
+   test catalogue_postgres ... ok
+   test commandes_memoire ... ok
+   test commandes_postgres ... ok
+   test une_panne_devient_503_sans_detail_technique ... ok
+-- cargo test -p hexa-service --features faux-naif
+   test catalogue_memoire ... FAILED
+   test catalogue_postgres ... ignored, demande un PostgreSQL (DATABASE_URL)
+   test commandes_memoire ... ok
+   test commandes_postgres ... ignored, demande un PostgreSQL (DATABASE_URL)
+   thread 'catalogue_memoire' (…) panicked at hexagonale/service/tests/contrat.rs:18:5:
+   réserver plus que le stock
+-- cargo run --features faux-naif --bin scenario -- memoire
+-- adaptateurs en mémoire
+   POST /commandes (alice) → 201 Created {"numero":1,"total_centimes":5490}
+   POST /commandes (bruno) → 201 Created {"numero":2,"total_centimes":5490}
+   POST /commandes (chloé) → 422 Unprocessable Entity {"erreur":"produit inconnu : THE-0001"}
+   POST /commandes (david) → 422 Unprocessable Entity {"erreur":"commande vide"}
+   stock CAF-0042 : 0
+   stock FIL-0007 : 480
+   notification à alice : commande 1 confirmée, 54,90 €
+   notification à bruno : commande 2 confirmée, 54,90 €

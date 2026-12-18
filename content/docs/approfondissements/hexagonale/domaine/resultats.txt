@@ -1,0 +1,33 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. un domaine sans dépendance
+-- cargo tree -p hexa-domaine
+   hexa-domaine v0.1.0
+-- cargo tree -p hexa-service --depth 1
+   hexa-service v0.1.0
+   ├── axum v0.8.9
+   ├── hexa-domaine v0.1.0
+   ├── http-body-util v0.1.5
+   ├── serde v1.0.230
+   ├── serde_json v1.0.157
+   ├── sqlx v0.9.1
+   ├── tokio v1.54.2
+   └── tower v0.5.3
+   crates en tout sous hexa-service : 140
+-- cargo build -p hexa-domaine --example fuite
+error[E0432]: unresolved import `sqlx`
+ --> hexagonale/domaine/demonstrations/fuite.rs:2:5
+  |
+2 | use sqlx::PgPool;
+  |     ^^^^ use of unresolved module or unlinked crate `sqlx`
+  |
+  = help: if you wanted to use a crate named `sqlx`, use `cargo add sqlx` to add it to your `Cargo.toml`
+
+-- cargo test -p hexa-domaine
+   test un_produit_inconnu_est_refuse ... ok
+   test un_stock_insuffisant_rend_les_lignes_deja_reservees ... ok
+   test une_commande_acceptee_est_enregistree_puis_confirmee ... ok
+   test une_commande_vide_est_refusee ... ok
+   test une_panne_remonte_sans_etre_confondue_avec_une_regle ... ok
+   test une_quantite_nulle_est_refusee ... ok
+
