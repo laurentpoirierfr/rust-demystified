@@ -64,5 +64,6 @@ séparément.
   - **V.10** [gRPC](approfondissements/grpc/)
   - **V.11** [Temps réel](approfondissements/temps-reel/)
   - **V.12** [Événementiel](approfondissements/evenementiel/)
+  - **V.13** [CI/CD](approfondissements/cicd/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

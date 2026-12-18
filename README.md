@@ -98,6 +98,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.10 | `content/docs/approfondissements/grpc/contrat/demo.sh` | message protobuf face au JSON, serveur et client tonic en HTTP/2 local, évolution d'un message (un `resultats.txt` par page) | cargo |
 | V.11 | `content/docs/approfondissements/temps-reel/sse/demo.sh` | client SSE et reprise, client WebSocket, diffusion à 1 000 clients (un `resultats.txt` par page) | cargo |
 | V.12 | `content/docs/approfondissements/evenementiel/nats/demo.sh` | NATS 2.12 avec JetStream en conteneur : garanties de livraison, saga, idempotence (un `resultats.txt` par page) | cargo, Podman ou Docker |
+| V.13 | `content/docs/approfondissements/cicd/pipeline/demo.sh` | compilation à froid et à chaud, cargo-deny avec deux politiques, compilation pour trois cibles, images Debian et vide (un `resultats.txt` par page) | cargo, cargo-deny, jq, cibles musl, Podman ou Docker, réseau |
 
 ## Licence
 

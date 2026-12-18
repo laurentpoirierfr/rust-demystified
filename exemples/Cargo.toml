@@ -47,10 +47,11 @@ members = [
     "grpc",
     "temps-reel",
     "evenementiel",
+    "cicd",
 ]
 # Le projet du chapitre I.4 fixe sa propre version de Rust : il reste hors de
 # l'espace de travail, et se construit dans un conteneur (voir son demo.sh).
-exclude = ["installation", "outils-cargo"]
+exclude = ["installation", "outils-cargo", "cicd/c-aarch64"]
 
 [workspace.package]
 rust-version = "1.100"

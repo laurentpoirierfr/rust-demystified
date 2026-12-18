@@ -1,0 +1,21 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. compilation croisée et images
+-- --target x86_64-unknown-linux-gnu : 1.8Mo
+   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, not stripped
+-- --target x86_64-unknown-linux-musl : 1.9Mo
+   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, not stripped
+-- --target aarch64-unknown-linux-musl : 2.1Mo
+   ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, not stripped
+-- exécution du binaire musl x86-64
+   cicd 0.1.0, x86_64-unknown-linux-musl, release
+-- une crate avec du C (aws-lc-rs), pour aarch64-unknown-linux-musl
+   failed to find tool "aarch64-linux-musl-gcc"
+-- images
+   cicd:debian  80Mo
+   cicd:scratch  1.9Mo
+-- /usr/bin/podman run cicd:scratch, puis curl /sante
+   cicd 0.1.0, x86_64-unknown-linux-musl, release
+   utilisateur : 65534
+   sh dans le conteneur : crun: executable file `/bin/sh` not found: No such file or directory: OCI runtime attempted to invoke a command that was not found
+-- /usr/bin/podman stop (SIGTERM) : 0.1 s

@@ -1,0 +1,35 @@
+# Chapitre V.13 : la politique des dépendances du workspace, vérifiée par
+# cargo deny check à chaque modification et chaque nuit. Chaque exception
+# dit pourquoi elle est acceptable.
+
+[graph]
+all-features = true
+
+[advisories]
+unmaintained = "workspace"
+ignore = [
+    { id = "RUSTSEC-2026-0194", reason = "quick-xml, via le graphe de flammes de pprof (V.8) : n'analyse que notre propre XML" },
+    { id = "RUSTSEC-2026-0195", reason = "quick-xml, même raison" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1 : le backend AVX-512 n'y est pas activé" },
+]
+
+[licenses]
+# Des licences permissives seulement.
+allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "BSL-1.0", "Unlicense", "CC0-1.0"]
+exceptions = [
+    # Copyleft, mais seulement dans l'outil de profilage du chapitre V.8, jamais livré.
+    { crate = "inferno", allow = ["CDDL-1.0"] },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Les dépendances internes par chemin, dans des crates non publiées.
+allow-wildcard-paths = true
+deny = [
+    { crate = "openssl-sys", reason = "TLS par rustls (V.6)" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
