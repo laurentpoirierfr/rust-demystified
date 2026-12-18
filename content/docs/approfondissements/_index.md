@@ -62,5 +62,9 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   Server-Sent Events et reprise avec `Last-Event-ID`, WebSocket et
   abonnements dynamiques, diffusion à 1 000 clients et abonné trop lent.
 
+- **V.12** [Événementiel](evenementiel/) : la saga de commande : NATS et
+  JetStream, acquittements et dédoublonnage, saga chorégraphiée entre stock,
+  paiement et commandes avec compensation, consommateur idempotent.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -63,5 +63,6 @@ séparément.
   - **V.9** [Les coulisses](approfondissements/coulisses/)
   - **V.10** [gRPC](approfondissements/grpc/)
   - **V.11** [Temps réel](approfondissements/temps-reel/)
+  - **V.12** [Événementiel](approfondissements/evenementiel/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

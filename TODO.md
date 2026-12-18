@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.12 Architecture événementielle** (saga de commande sur NATS)
 - [ ] **V.13 CI/CD** (clippy, cargo-deny, compilation croisée, images)
 - [ ] **V.14 Kubernetes** (opérateur kube-rs)
 - [ ] **V.15 WebAssembly et embarqué** (wasm-bindgen, wasmtime, Embassy)
@@ -406,4 +405,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.11.1 Server-Sent Events : flux texte brut, reprise des événements 4 et 5 après une coupure
   - [x] V.11.2 WebSocket : 101 Switching Protocols, suivre et oublier en cours de connexion
   - [x] V.11.3 Diffuser à beaucoup de clients : 1 000 connexions, 9 ms médianes, `Lagged(24)`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.12 Événementiel** (`content/docs/approfondissements/evenementiel/`)
+  - [x] Fil rouge : la saga de commande entre trois services
+  - [x] V.12.1 NATS et JetStream : au plus une fois contre flux persistant, relivraison, `Nats-Msg-Id`
+  - [x] V.12.2 Une saga chorégraphiée : 3 commandes, 9 événements, stock rendu par compensation, outbox
+  - [x] V.12.3 Au moins une fois, donc idempotent : 480 au lieu de 490, puis 490 avec les identifiants traités
   - [x] Relecture, puis fusion dans `develop`

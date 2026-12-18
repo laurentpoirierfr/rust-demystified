@@ -1,0 +1,22 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. NATS et JetStream
+-- NATS v2.12.15, JetStream activé
+-- cargo run --bin livraison
+-- NATS de base : 3 messages publiés, un abonné présent, un abonné arrivé après
+   abonné présent : 3 reçus ; abonné arrivé après : 0 reçu
+-- JetStream : les mêmes 3 messages, gardés dans un flux
+   publié, accusé de réception : séquence 1
+   publié, accusé de réception : séquence 2
+   publié, accusé de réception : séquence 3
+   consommateur créé après coup : commandes.1001.creee "CAF-0042"
+   consommateur créé après coup : commandes.1002.creee "FIL-0007"
+   consommateur créé après coup : commandes.1003.creee "THE-0001"
+-- un message reçu mais jamais acquitté (le consommateur plante)
+   livraison n° 1 de commandes.1004.creee, pas d'acquittement
+   livraison n° 2 de commandes.1004.creee, après le délai d'acquittement (1 s)
+-- publier deux fois avec le même Nats-Msg-Id (une nouvelle tentative après un accusé perdu)
+   séquence 5, doublon : false
+   séquence 5, doublon : true
+   messages dans le flux : 5
+
