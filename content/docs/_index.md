@@ -58,5 +58,6 @@ séparément.
   - **V.4** [Accès aux données](approfondissements/acces-donnees/)
   - **V.5** [Architecture hexagonale](approfondissements/hexagonale/)
   - **V.6** [Sécurité](approfondissements/securite/)
+  - **V.7** [Observabilité](approfondissements/observabilite/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

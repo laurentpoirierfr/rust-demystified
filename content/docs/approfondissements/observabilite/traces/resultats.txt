@@ -1,0 +1,50 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. une trace, deux services
+-- curl /fiche/CAF-0042
+   CAF-0042 : 3490 centimes, stock 1 [200]
+-- curl /fiche/THE-0001
+    [404]
+-- curl /fiche/FIL-0007?lent
+   FIL-0007 : 3490 centimes, stock 500 [200]
+-- traces vitrine
+-- Jaeger : 3 trace(s) pour le service vitrine
+   trace 9e4ad09f… : 5 spans, services stock et vitrine
+   vitrine  GET /fiche/{reference}                 30 ms
+              · INFO fiche demandée
+   vitrine    calcul_prix                           6 ms
+   vitrine    GET /stock/{reference}               23 ms
+   stock        GET /stock/{reference}             22 ms
+   stock          lecture_base                     21 ms
+   trace c02cc948… : 5 spans, services stock et vitrine
+   vitrine  GET /fiche/{reference}                 30 ms  ERREUR
+              · INFO fiche demandée
+              · WARN produit sans stock connu
+   vitrine    calcul_prix                           6 ms
+   vitrine    GET /stock/{reference}               23 ms
+   stock        GET /stock/{reference}             22 ms  ERREUR
+                  · WARN référence inconnue
+   stock          lecture_base                     22 ms
+   trace de7b7cfa… : 5 spans, services stock et vitrine
+   vitrine  GET /fiche/{reference}                310 ms
+              · INFO fiche demandée
+   vitrine    calcul_prix                           6 ms
+   vitrine    GET /stock/{reference}              304 ms
+   stock        GET /stock/{reference}            302 ms
+   stock          lecture_base                    301 ms
+-- sans propagation de traceparent (PROPAGER=non), sur un Jaeger neuf
+-- curl /fiche/CAF-0042
+   CAF-0042 : 3490 centimes, stock 1 [200]
+-- traces vitrine
+-- Jaeger : 1 trace(s) pour le service vitrine
+   trace 3579feea… : 3 spans, services vitrine
+   vitrine  GET /fiche/{reference}                 30 ms
+              · INFO fiche demandée
+   vitrine    calcul_prix                           6 ms
+   vitrine    GET /stock/{reference}               23 ms
+-- traces stock
+-- Jaeger : 1 trace(s) pour le service stock
+   trace 37af4132… : 2 spans, services stock
+   stock    GET /stock/{reference}                 22 ms
+   stock      lecture_base                         21 ms
+

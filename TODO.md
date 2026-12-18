@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.7 Observabilité** (OpenTelemetry, traces, métriques)
 - [ ] **V.8 Profilage et performance** (criterion, flamegraph, allocations)
 - [ ] **V.9 Les coulisses de Rust** (représentation mémoire, niches, vtables,
   MIR, vérificateur d'emprunts)
@@ -382,4 +381,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.6.1 Mots de passe et secrets : 46 essais/s en Argon2id contre 2,6 millions en SHA-256, `secrecy`
   - [x] V.6.2 Des jetons signés : JWKS, 7 jetons refusés (aud, exp, alg none, confusion HS256), 401 et 403
   - [x] V.6.3 TLS et dépendances : rustls, X25519MLKEM768, 4 refus de certificat, `cargo audit`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.7 Observabilité** (`content/docs/approfondissements/observabilite/`)
+  - [x] Fil rouge : la fiche produit lente, vitrine et stock
+  - [x] V.7.1 Des traces distribuées : 5 spans sur deux services, 301 ms en base sur 310, trace coupée sans `traceparent`
+  - [x] V.7.2 Des métriques : compteur et histogramme RED, 12 séries par route contre 2 400 par chemin
+  - [x] V.7.3 Des journaux reliés aux traces : JSON avec `trace_id`, un grep sur deux services, spans perdus sans `shutdown()`
   - [x] Relecture, puis fusion dans `develop`

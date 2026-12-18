@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. des journaux reliés aux traces
+-- journal de vitrine, une ligne JSON
+   {"timestamp":"2026-12-18T12:15:11.537330Z","level":"INFO","message":"fiche demandée","reference":"THE-0001","span":{"http.request.method":"GET","http.route":"/fiche/{reference}","otel.kind":"server","otel.name":"GET /fiche/{reference}","trace_id":"c02cc94806c81ab1dc3a1c01fe5fc5be","name":"requete"}}
+-- grep c02cc94806c81ab1dc3a1c01fe5fc5be dans les journaux des deux services
+   INFO  fiche demandée  (/fiche/{reference})
+   WARN  produit sans stock connu  (/fiche/{reference})
+   WARN  référence inconnue  (/stock/{reference})
+-- courte avec
+-- courte sans
+-- services connus de Jaeger : {"services":["courte-avec"]}

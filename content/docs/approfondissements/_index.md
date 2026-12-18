@@ -38,5 +38,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   OpenID Connect et leurs attaques, TLS avec rustls et échange de clés
   post-quantique, `cargo audit`.
 
+- **V.7** [Observabilité](observabilite/) : une fiche produit lente : traces
+  distribuées entre deux services avec OpenTelemetry et Jaeger, propagation
+  de `traceparent`, métriques RED et cardinalité, journaux JSON reliés aux
+  traces, `shutdown()`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
