@@ -48,5 +48,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   %, allocations comptées avec dhat, profils de compilation et LTO,
   vérification avec criterion.
 
+- **V.9** [Les coulisses](coulisses/) : les types de la boutique vus de
+  l'intérieur : ordre des champs et `repr(C)`, niches, taille des enums,
+  pointeurs larges et vtables lues à la main, MIR de l'opérateur `?`, NLL et
+  Polonius.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

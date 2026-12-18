@@ -1,0 +1,8 @@
+# Chapitre V.9 : les coulisses de Rust.
+[package]
+name = "coulisses"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false

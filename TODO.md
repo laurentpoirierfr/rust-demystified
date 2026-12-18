@@ -61,8 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.9 Les coulisses de Rust** (représentation mémoire, niches, vtables,
-  MIR, vérificateur d'emprunts)
 - [ ] **V.10 gRPC** (tonic, prost)
 - [ ] **V.11 Temps réel** (SSE, WebSocket avec axum)
 - [ ] **V.12 Architecture événementielle** (saga de commande sur NATS)
@@ -392,4 +390,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.8.1 Où passe le temps : pprof, graphe de flammes, `to_lowercase` à 80 %, fonctions intégrées
   - [x] V.8.2 Les allocations : dhat, 200 078 allocations ramenées à 16
   - [x] V.8.3 Profils de compilation et banc d'essai : dev, release, LTO, criterion 58,9 ms contre 5,8 ms
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.9 Les coulisses** (`content/docs/approfondissements/coulisses/`)
+  - [x] Fil rouge : une ligne de commande, l'état d'une commande, les moyens de paiement
+  - [x] V.9.1 La disposition en mémoire : 16 octets contre 24 en `repr(C)`, niches, `-Zprint-type-sizes`
+  - [x] V.9.2 Pointeurs larges et vtables : 5 entrées lues, un appel dynamique fait à la main, conversion vers un trait parent
+  - [x] V.9.3 Le MIR et le vérificateur d'emprunts : `?` désucré, NLL, le cache accepté par Polonius
   - [x] Relecture, puis fusion dans `develop`

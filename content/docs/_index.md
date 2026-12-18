@@ -60,5 +60,6 @@ séparément.
   - **V.6** [Sécurité](approfondissements/securite/)
   - **V.7** [Observabilité](approfondissements/observabilite/)
   - **V.8** [Profilage](approfondissements/profilage/)
+  - **V.9** [Les coulisses](approfondissements/coulisses/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

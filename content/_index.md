@@ -86,7 +86,7 @@ devient un lien quand il est publié.
 - **V.6** [Sécurité](docs/approfondissements/securite/) : OpenID Connect et JWT, TLS avec rustls, secrets, mots de passe, audit des dépendances.
 - **V.7** [Observabilité](docs/approfondissements/observabilite/) : traces, métriques et journaux reliés par OpenTelemetry.
 - **V.8** [Profilage et performance](docs/approfondissements/profilage/) : mesurer avec criterion, profiler, et corriger étape par étape.
-- **V.9** Les coulisses de Rust : représentation mémoire, niches, tables virtuelles, MIR et vérificateur d'emprunts.
+- **V.9** [Les coulisses de Rust](docs/approfondissements/coulisses/) : représentation mémoire, niches, tables virtuelles, MIR et vérificateur d'emprunts.
 - **V.10** gRPC : un contrat protobuf servi par tonic.
 - **V.11** Temps réel : Server-Sent Events et WebSocket avec axum.
 - **V.12** Architecture événementielle : une saga de commande sur NATS, sans double écriture ni doublon.
