@@ -31,8 +31,9 @@ un échange classique (X25519) combiné à ML-KEM, l'algorithme
 **post-quantique** normalisé par le NIST en 2024. Une conversation
 enregistrée aujourd'hui ne pourra pas être déchiffrée par un futur
 ordinateur quantique. Ce fournisseur, `aws-lc-rs`, est celui de rustls
-par défaut ; l'autre, `ring`, est déprécié depuis rustls 0.23.49
-justement parce qu'il n'a pas ces algorithmes.
+par défaut ; l'autre, `ring`, est marqué déprécié dans la version de
+rustls utilisée ici (0.23.49), justement parce qu'il n'a pas ces
+algorithmes.
 
 ## Ce que le client doit refuser
 

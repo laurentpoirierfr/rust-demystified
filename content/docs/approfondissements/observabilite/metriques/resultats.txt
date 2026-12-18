@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. des métriques
+-- 4 requêtes, puis curl /metrics (vitrine)
+   http_requetes_total{route="/fiche/{reference}",statut="200"} 3
+   http_requetes_total{route="/fiche/{reference}",statut="404"} 1
+   http_duree_secondes_bucket{route="/fiche/{reference}",le="0.025"} 0
+   http_duree_secondes_bucket{route="/fiche/{reference}",le="0.05"} 4
+   http_duree_secondes_count{route="/fiche/{reference}"} 4
+-- 200 références différentes, étiquette « route » : 12 séries temporelles
+-- 200 références différentes, étiquette « chemin » : 2400 séries temporelles
+

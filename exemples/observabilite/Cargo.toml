@@ -1,0 +1,23 @@
+# Chapitre V.7 : observabilité avec OpenTelemetry.
+[package]
+name = "observabilite"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+axum = "0.8"
+metrics = "0.25"
+metrics-exporter-prometheus = { version = "0.19", default-features = false }
+opentelemetry = "0.33"
+opentelemetry-http = "0.33"
+opentelemetry-otlp = "0.33"
+opentelemetry_sdk = "0.33"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-opentelemetry = "0.34"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
