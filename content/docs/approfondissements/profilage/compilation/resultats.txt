@@ -1,0 +1,11 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. profils de compilation et banc d'essai
+-- cargo run --profile <profil> --bin chrono
+   dev        naif  154.5 ms   rapide   58.1 ms   binaire  21.8 Mo
+   release    naif   72.9 ms   rapide    5.9 ms   binaire   2.9 Mo
+   optimise   naif   45.4 ms   rapide    5.9 ms   binaire   2.1 Mo
+-- cargo bench --bench recherche
+   recherche café/naif    time:   [58.687 ms 58.889 ms 59.096 ms]
+   Found 2 outliers among 100 measurements (2.00%)
+   recherche café/rapide  time:   [5.7196 ms 5.7786 ms 5.8365 ms]

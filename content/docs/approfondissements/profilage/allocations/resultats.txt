@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. les allocations
+-- cargo run --release --bin allocations
+   naif     200078 allocations,     22294288 octets alloués, 10 résultats
+   rapide       16 allocations,      2097093 octets alloués, 10 résultats
+
