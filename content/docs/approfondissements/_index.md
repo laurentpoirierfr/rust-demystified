@@ -43,5 +43,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   de `traceparent`, métriques RED et cardinalité, journaux JSON reliés aux
   traces, `shutdown()`.
 
+- **V.8** [Profilage](profilage/) : la recherche dans le catalogue : profil
+  par échantillonnage avec pprof et graphe de flammes, `to_lowercase` à 80
+  %, allocations comptées avec dhat, profils de compilation et LTO,
+  vérification avec criterion.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

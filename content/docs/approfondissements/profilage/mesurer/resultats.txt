@@ -1,0 +1,51 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. où passe le temps
+-- cargo run --profile profilage --bin profil naif (deux passages)
+-- naif : 100 recherches en 6.42 s, 1000 résultats, 5083 échantillons
+   en propre (sommet de la pile)
+    67.1 %  <iter::CharIndices as iterator::Iterator>::next
+    11.9 %  <char>::is_ascii_uppercase
+     3.2 %  <packedpair::Finder<__m256i>>::find_in_chunk
+     3.1 %  <iter::Searcher>::into_half_matches_iter::<<regex::FindMatches as iterator::Iterator>::count::{closure#0}>
+     1.8 %  copy_nonoverlapping::<(usize, &profilage::Produit)>
+     1.5 %  <raw_vec::RawVecInner>::non_null::<u8>
+   en tout (n'importe où dans la pile)
+   100.0 %  rechercher_naif
+    80.4 %  <str>::to_lowercase
+    67.1 %  <iter::CharIndices as iterator::Iterator>::next
+    11.9 %  <char>::is_ascii_uppercase
+    11.9 %  <char>::to_ascii_lowercase
+    11.9 %  to_lower
+-- naif : 100 recherches en 6.38 s, 1000 résultats, 5125 échantillons
+   en propre (sommet de la pile)
+    66.4 %  <vec::Vec<u8>>::set_len
+    12.0 %  to_lower
+     3.6 %  _mm256_cmpeq_epi8
+     2.8 %  <&mut rechercher_naif::{closure#0} as function::FnMut<(&profilage::Produit,)>>::call_mut
+     1.8 %  copy_nonoverlapping::<(usize, &profilage::Produit)>
+     1.3 %  <raw_vec::RawVecInner>::non_null::<u8>
+   en tout (n'importe où dans la pile)
+   100.0 %  rechercher_naif
+    79.7 %  <str>::to_lowercase
+    66.4 %  <string::String>::push
+    66.4 %  <vec::Vec<u8>>::set_len
+    12.0 %  to_lower
+     6.1 %  format
+-- cargo run --profile profilage --bin profil rapide
+-- rapide : 100 recherches en 0.68 s, 1000 résultats, 456 échantillons
+   en propre (sommet de la pile)
+    67.3 %  <packedpair::Finder<__m256i>>::find_in_chunk
+    11.4 %  partition_lomuto_branchless_cyclic::<(usize, &profilage::Produit), <[(usize, &profilage::Produit)]>::select_nth_unstable_by<rechercher::{closure#1}>::{closure#0}>
+     6.8 %  <rabinkarp::Hash>::forward
+     6.4 %  <vec::Vec<(usize, &profilage::Produit)>>::extend_desugared::<filter_map::FilterMap<iter::Iter<profilage::Produit>, rechercher::{closure#0}>>
+     6.1 %  <memmem::FindIter as iterator::Iterator>::next
+     0.9 %  <searcher::Searcher>::find
+   en tout (n'importe où dans la pile)
+   100.0 %  rechercher
+    82.0 %  <memmem::FindIter as iterator::Iterator>::count
+    81.4 %  <memmem::FindIter as iterator::Iterator>::next
+    75.2 %  <searcher::Searcher>::find
+    67.3 %  <packedpair::Finder<__m256i>>::find
+    67.3 %  <packedpair::Finder<__m256i>>::find_in_chunk
+

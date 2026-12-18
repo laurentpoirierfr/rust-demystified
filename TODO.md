@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.8 Profilage et performance** (criterion, flamegraph, allocations)
 - [ ] **V.9 Les coulisses de Rust** (représentation mémoire, niches, vtables,
   MIR, vérificateur d'emprunts)
 - [ ] **V.10 gRPC** (tonic, prost)
@@ -387,4 +386,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.7.1 Des traces distribuées : 5 spans sur deux services, 301 ms en base sur 310, trace coupée sans `traceparent`
   - [x] V.7.2 Des métriques : compteur et histogramme RED, 12 séries par route contre 2 400 par chemin
   - [x] V.7.3 Des journaux reliés aux traces : JSON avec `trace_id`, un grep sur deux services, spans perdus sans `shutdown()`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.8 Profilage** (`content/docs/approfondissements/profilage/`)
+  - [x] Fil rouge : la recherche dans un catalogue de 50 000 produits
+  - [x] V.8.1 Où passe le temps : pprof, graphe de flammes, `to_lowercase` à 80 %, fonctions intégrées
+  - [x] V.8.2 Les allocations : dhat, 200 078 allocations ramenées à 16
+  - [x] V.8.3 Profils de compilation et banc d'essai : dev, release, LTO, criterion 58,9 ms contre 5,8 ms
   - [x] Relecture, puis fusion dans `develop`

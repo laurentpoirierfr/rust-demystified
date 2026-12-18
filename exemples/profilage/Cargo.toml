@@ -1,0 +1,21 @@
+# Chapitre V.8 : profilage et performance.
+[package]
+name = "profilage"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+dhat = "0.3"
+memchr = "2"
+pprof = { version = "0.15", features = ["flamegraph"] }
+regex = "1"
+
+[dev-dependencies]
+criterion = "0.8"
+
+[[bench]]
+name = "recherche"
+harness = false

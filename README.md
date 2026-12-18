@@ -93,6 +93,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.5 | `content/docs/approfondissements/hexagonale/domaine/demo.sh` | dépendances du domaine, refus du compilateur, même scénario HTTP avec adaptateurs en mémoire et PostgreSQL 18, tests de contrat et faux naïf (un `resultats.txt` par page) | cargo, Podman ou Docker |
 | V.6 | `content/docs/approfondissements/securite/mots-de-passe/demo.sh` | empreintes SHA-256 et Argon2id, jetons JWT d'un fournisseur simulé et attaques, connexions rustls acceptées et refusées, `cargo audit` (un `resultats.txt` par page) | cargo, cargo-audit, réseau |
 | V.7 | `content/docs/approfondissements/observabilite/traces/demo.sh` | Jaeger 2 en conteneur, services vitrine et stock : traces, métriques Prometheus, journaux JSON (un `resultats.txt` par page) | cargo, curl, Podman ou Docker |
+| V.8 | `content/docs/approfondissements/profilage/mesurer/demo.sh` | profils pprof et graphes de flammes, allocations dhat, profils de compilation, banc d'essai criterion (un `resultats.txt` par page) | cargo |
 
 ## Licence
 
