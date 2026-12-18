@@ -1,0 +1,37 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. pointeurs larges et vtables
+-- cargo run --bin vtables
+-- tailles des pointeurs
+   &Carte 8, &dyn Paiement 16, Box<dyn Paiement> 16, &[u8] 16, &str 16
+-- &dyn Paiement vers Carte
+   mot 1, la valeur : l'adresse de la valeur
+   vtable[0] destructeur : aucun (pointeur nul)
+   vtable[1] taille      : 18 (size_of : 18)
+   vtable[2] alignement  : 2 (align_of : 2)
+   vtable[3] payer       : true
+   vtable[4] nom         : true
+   appel à la main par vtable[3] : 4990 centimes sur la carte …4242 (1228)
+   appel normal p.payer(4990)    : 4990 centimes sur la carte …4242 (1228)
+-- &dyn Paiement vers Especes
+   mot 1, la valeur : l'adresse de la valeur
+   vtable[0] destructeur : aucun (pointeur nul)
+   vtable[1] taille      : 0 (size_of : 0)
+   vtable[2] alignement  : 1 (align_of : 1)
+   vtable[3] payer       : true
+   vtable[4] nom         : true
+   appel à la main par vtable[3] : 4990 centimes en espèces
+   appel normal p.payer(4990)    : 4990 centimes en espèces
+-- &dyn Paiement vers Virement
+   mot 1, la valeur : l'adresse de la valeur
+   vtable[0] destructeur : une fonction
+   vtable[1] taille      : 24 (size_of : 24)
+   vtable[2] alignement  : 8 (align_of : 8)
+   vtable[3] payer       : true
+   vtable[4] nom         : true
+   appel à la main par vtable[3] : 4990 centimes par virement depuis FR76 3000 6000 0112 3456 7890 189
+   appel normal p.payer(4990)    : 4990 centimes par virement depuis FR76 3000 6000 0112 3456 7890 189
+-- &dyn Moyen vers &dyn Paiement : carte, Carte(…4242)
+   vtable : celle de &dyn Paiement direct ? false
+   vtable : celle de &dyn Moyen ? true
+

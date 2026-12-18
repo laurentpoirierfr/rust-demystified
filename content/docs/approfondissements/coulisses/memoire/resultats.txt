@@ -1,0 +1,39 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. la disposition en mémoire
+-- cargo run --bin disposition
+-- une ligne de commande : u8, u64, u16, u32 (15 octets utiles)
+   Ligne   taille 16, alignement 8 : quantite à 14, prix_centimes à  0, remise_pourcent à 12, produit à  8
+   LigneC  taille 24, alignement 8 : quantite à  0, prix_centimes à  8, remise_pourcent à 16, produit à 20
+-- des niches : Option sans octet de plus
+   &Produit                      8 octets
+   Option<&Produit>              8 octets
+   Box<Produit>                  8 octets
+   Option<Box<Produit>>          8 octets
+   String                       24 octets
+   Option<String>               24 octets
+   NonZeroU32                    4 octets
+   Option<NonZeroU32>            4 octets
+   u32                           4 octets
+   Option<u32>                   8 octets
+   bool                          1 octets
+   Option<bool>                  1 octets
+   Option<Option<bool>>          1 octets
+   char                          4 octets
+   Option<char>                  4 octets
+   Etat                          1 octets
+   Option<Etat>                  1 octets
+-- l'octet d'un bool et de ses Option
+   Some(false) 0, Some(true) 1, None 2, Some(None) 2, None (Option<Option<bool>>) 255
+-- rustc 1.102.0-nightly (09a4ad6b6 2026-12-16)
+-- rustc +nightly -Zprint-type-sizes rustc/tailles.rs
+   print-type-size type: `Paiement`: 32 bytes, alignment: 8 bytes
+   print-type-size     discriminant: 2 bytes
+   print-type-size     variant `Virement`: 30 bytes
+   print-type-size         padding: 6 bytes
+   print-type-size         field `.iban`: 24 bytes, alignment: 8 bytes
+   print-type-size     variant `Carte`: 18 bytes
+   print-type-size         field `.expiration`: 2 bytes
+   print-type-size         field `.numero`: 16 bytes
+   print-type-size     variant `Especes`: 0 bytes
+
