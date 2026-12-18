@@ -18,5 +18,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   mal sans `with_max_len`, des canaux crossbeam à plusieurs consommateurs et
   bornés, un sémaphore Tokio devant un prestataire limité.
 
+- **V.3** [Une API web complète](api-complete/) : le catalogue ouvert aux
+  revendeurs : contrat OpenAPI tiré du code par utoipa, validation qui
+  rassemble les erreurs, réponses *problem details* (RFC 9457), tests sans
+  réseau et test du contrat publié.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

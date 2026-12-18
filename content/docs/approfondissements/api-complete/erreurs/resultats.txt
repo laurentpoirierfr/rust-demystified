@@ -1,0 +1,110 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. des réponses d'erreur
+-- cargo run --bin requetes -- succes
+-- POST /produits  {"reference":"CAF-0042","nom":" Moulin à café ","prix_centimes":3490,"stock":12}
+   201 Created application/json ; Location: /produits/CAF-0042
+   {
+     "nom": "Moulin à café",
+     "prix_centimes": 3490,
+     "reference": "CAF-0042",
+     "stock": 12
+   }
+-- POST /produits  {"reference":"CAF-0042","nom":"Autre moulin","prix_centimes":2990,"stock":3}
+   409 Conflict application/problem+json
+   {
+     "detail": "le produit CAF-0042 existe déjà",
+     "status": 409,
+     "title": "Produit existant",
+     "type": "/problemes/conflit"
+   }
+-- GET /produits/CAF-0042
+   200 OK application/json
+   {
+     "nom": "Moulin à café",
+     "prix_centimes": 3490,
+     "reference": "CAF-0042",
+     "stock": 12
+   }
+-- GET /produits/THE-0001
+   404 Not Found application/problem+json
+   {
+     "detail": "aucun produit THE-0001",
+     "status": 404,
+     "title": "Produit introuvable",
+     "type": "/problemes/introuvable"
+   }
+-- cargo run --bin requetes -- validation
+-- POST /produits  {"reference":"caf-42","nom":"","prix_centimes":0,"stock":50000}
+   422 Unprocessable Entity application/problem+json
+   {
+     "detail": "4 champ(s) à corriger",
+     "erreurs": [
+       {
+         "champ": "reference",
+         "message": "attendu : trois majuscules, un tiret, quatre chiffres"
+       },
+       {
+         "champ": "nom",
+         "message": "obligatoire"
+       },
+       {
+         "champ": "prix_centimes",
+         "message": "doit être strictement positif"
+       },
+       {
+         "champ": "stock",
+         "message": "10 000 au plus"
+       }
+     ],
+     "status": 422,
+     "title": "Données invalides",
+     "type": "/problemes/validation"
+   }
+-- POST /produits  {"reference":"CAF-0043","nom":"Moulin","prix_centimes":"34,90","stock":1}
+   422 Unprocessable Entity application/problem+json
+   {
+     "detail": "Failed to deserialize the JSON body into the target type: prix_centimes: invalid type: string \"34,90\", expected u64 at line 1 column 62",
+     "status": 422,
+     "title": "Requête illisible",
+     "type": "/problemes/illisible"
+   }
+-- POST /produits  {"reference":"CAF-0043","nom":"Moulin"
+   400 Bad Request application/problem+json
+   {
+     "detail": "Failed to parse the request body as JSON: EOF while parsing an object at line 1 column 38",
+     "status": 400,
+     "title": "Requête illisible",
+     "type": "/problemes/illisible"
+   }
+-- POST /produits  {"reference":"CAF-0043"}
+   415 Unsupported Media Type application/problem+json
+   {
+     "detail": "Expected request with `Content-Type: application/json`",
+     "status": 415,
+     "title": "Requête illisible",
+     "type": "/problemes/illisible"
+   }
+-- GET /produits?limite=0
+   422 Unprocessable Entity application/problem+json
+   {
+     "detail": "1 champ(s) à corriger",
+     "erreurs": [
+       {
+         "champ": "limite",
+         "message": "de 1 à 100, reçu 0"
+       }
+     ],
+     "status": 422,
+     "title": "Données invalides",
+     "type": "/problemes/validation"
+   }
+-- GET /produits?limite=beaucoup
+   400 Bad Request application/problem+json
+   {
+     "detail": "Failed to deserialize query string: limite: invalid digit found in string",
+     "status": 400,
+     "title": "Requête illisible",
+     "type": "/problemes/illisible"
+   }
+
