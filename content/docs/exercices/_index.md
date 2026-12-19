@@ -33,5 +33,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   quantités, l'état d'une commande sans états impossibles, et un code promo
   lu par `let … else` et `@`.
 
+- **VI.7** [La gestion des erreurs](langage/erreurs/) : un prix illisible
+  qui dit pourquoi, une ligne de commande dont l'erreur garde sa cause, et
+  l'import du fichier avec thiserror.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

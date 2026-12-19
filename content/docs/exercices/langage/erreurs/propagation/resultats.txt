@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Propager sans perdre la cause
+-- cargo test vi07_erreurs::propagation::
+   test vi07_erreurs::propagation::tests::la_cause_est_gardee ... ok
+   test vi07_erreurs::propagation::tests::une_ligne_valide ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

@@ -473,3 +473,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.6.2 L'état d'une commande : énumération à données, transitions, `matches!`, `if let`
   - [x] VI.6.3 Le code promo : `let … else`, `@`, motifs alternatifs
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.7 La gestion des erreurs** (`content/docs/exercices/langage/erreurs/`)
+  - [x] VI.7.1 Un prix illisible : énumération d'erreurs, `Display`, `Error`, `#[must_use]`
+  - [x] VI.7.2 Propager sans perdre la cause : `?`, `From`, `source()`
+  - [x] VI.7.3 Avec thiserror : `#[derive(Error)]`, `#[error]`, `#[source]`
+  - [x] Relecture, puis fusion dans `develop`
