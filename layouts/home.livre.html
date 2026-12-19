@@ -91,6 +91,9 @@
     a.classList.add("renvoi");
   }
 })();
+// Sur papier, rien n'est replié : les indices et solutions des exercices
+// (blocs <details>) sont imprimés ouverts.
+for (const d of document.querySelectorAll("details")) d.open = true;
 window.PagedConfig = { after: () => { window.livrePagine = true; } };
 </script>
 <script src="/paged.polyfill.min.js"></script>

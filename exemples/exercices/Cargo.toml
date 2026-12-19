@@ -1,0 +1,11 @@
+# Partie VI : les solutions des exercices, un module par chapitre, chacune
+# avec les tests de son énoncé (cargo test -p exercices).
+[package]
+name = "exercices"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]

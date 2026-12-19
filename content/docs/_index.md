@@ -71,4 +71,5 @@ séparément.
   - **V.17** [Organiser un projet](approfondissements/organisation/)
   - **V.18** [Rust et les autres langages](approfondissements/langages/)
 - **[Partie VI — Exercices corrigés](exercices/)**
+  - **VI.1** [Variables, mutabilité et types](exercices/langage/variables/)
 - **[Annexes](annexes/)**

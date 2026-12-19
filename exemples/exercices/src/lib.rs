@@ -1,0 +1,4 @@
+//! Les solutions des exercices de la partie VI. Chaque module de chapitre
+//! (`vi01_variables`, …) contient un fichier par exercice : la solution,
+//! puis le module `tests` qui en est l'énoncé exécutable.
+pub mod vi01_variables;

@@ -99,6 +99,33 @@ devient un lien quand il est publié.
 
 ### Partie VI — Exercices corrigés
 
+- **VI.1** [Variables, mutabilité et types](docs/exercices/langage/variables/) : trois exercices du chapitre II.1.
+- **VI.2** Expressions et contrôle de flux : trois exercices du chapitre II.2.
+- **VI.3** La possession : trois exercices du chapitre II.3.
+- **VI.4** Les emprunts : trois exercices du chapitre II.4.
+- **VI.5** Les durées de vie : trois exercices du chapitre II.5.
+- **VI.6** Structures, énumérations et filtrage par motif : trois exercices du chapitre II.6.
+- **VI.7** La gestion des erreurs : trois exercices du chapitre II.7.
+- **VI.8** Les traits : trois exercices du chapitre II.8.
+- **VI.9** Les génériques : trois exercices du chapitre II.9.
+- **VI.10** Closures et itérateurs : trois exercices du chapitre II.10.
+- **VI.11** Collections et chaînes : trois exercices du chapitre II.11.
+- **VI.12** Les pointeurs intelligents : trois exercices du chapitre II.12.
+- **VI.13** La concurrence : trois exercices du chapitre II.13.
+- **VI.14** La programmation asynchrone : trois exercices du chapitre II.14.
+- **VI.15** Modules et crates : trois exercices du chapitre II.15.
+- **VI.16** Les macros : trois exercices du chapitre II.16.
+- **VI.17** FFI, unsafe et Miri : trois exercices du chapitre II.17.
+- **VI.18** Le texte : trois exercices du chapitre III.1.
+- **VI.19** Fichiers et flux : trois exercices du chapitre III.2.
+- **VI.20** Le temps : trois exercices du chapitre III.3.
+- **VI.21** La sérialisation : trois exercices du chapitre III.4.
+- **VI.22** Tokio : trois exercices du chapitre III.5.
+- **VI.23** HTTP : trois exercices du chapitre III.6.
+- **VI.24** Les traces : trois exercices du chapitre III.7.
+- **VI.25** Les tests : trois exercices du chapitre III.8.
+- **VI.26** Tour d'horizon : trois exercices du chapitre III.9.
+
 ### Annexes
 
 - **A** Aide-mémoire : la syntaxe et les commandes de Rust sur quelques pages.
