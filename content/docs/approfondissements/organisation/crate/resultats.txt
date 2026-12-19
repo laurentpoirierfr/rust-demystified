@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. une crate
+-- organisation/monolithe : les fichiers
+   Cargo.toml
+   examples/panier.rs
+   src/api.rs
+   src/bin/import.rs
+   src/catalogue.rs
+   src/lib.rs
+   src/main.rs
+   src/panier.rs
+   tests/http.rs
+-- cargo metadata : les cibles que Cargo a trouvées seul
+   lib      boutique   src/lib.rs
+   bin      boutique   src/main.rs
+   bin      import     src/bin/import.rs
+   example  panier     examples/panier.rs
+   test     http       tests/http.rs
+-- un test d’intégration qui touche un module privé
+   error[E0603]: module `panier` is private
+    --> tests/interdit.rs:3:23
+   note: the module `panier` is defined here
+    --> src/lib.rs:6:1
+

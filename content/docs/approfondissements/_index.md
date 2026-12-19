@@ -86,5 +86,11 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   recherche par plongements évaluée sur des questions de clients, serveur
   MCP avec rmcp et agent qui appelle ses outils.
 
+- **V.17** [Organiser un projet](organisation/) : la boutique grandit :
+  arborescence découverte par Cargo, `main.rs` mince et modules par métier,
+  API publique choisie, une crate contre un espace de travail mesurés,
+  héritage des métadonnées et des lints, règle d'architecture vérifiée par
+  `cargo xtask`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

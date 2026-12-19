@@ -48,7 +48,7 @@ exemples: ## Formate, analyse et teste les exemples Rust (Cargo) et Go (go.work)
 		cargo clippy --workspace --all-targets -- -D warnings && \
 		cargo test --workspace; fi
 	@# Espaces de travail à part (exclus de exemples/Cargo.toml), toutes fonctionnalités actives
-	@for w in exemples/outils-cargo; do \
+	@for w in exemples/outils-cargo exemples/organisation/monolithe exemples/organisation/espace; do \
 		echo "== $$w"; \
 		(cd $$w && cargo fmt --all --check && \
 		cargo clippy --workspace --all-targets --all-features -- -D warnings && \

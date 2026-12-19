@@ -1,0 +1,30 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. un espace de travail
+-- organisation/espace : les fichiers
+   .cargo/config.toml
+   Cargo.toml
+   crates/boutique-api/Cargo.toml
+   crates/boutique-api/src/lib.rs
+   crates/boutique-api/src/main.rs
+   crates/boutique-api/tests/http.rs
+   crates/boutique-domaine/Cargo.toml
+   crates/boutique-domaine/src/catalogue.rs
+   crates/boutique-domaine/src/lib.rs
+   crates/boutique-domaine/src/panier.rs
+   xtask/Cargo.toml
+   xtask/src/main.rs
+-- paquets compilés (dépendances normales, sans doublon)
+   boutique            48
+   boutique-domaine     8
+   boutique-api        49
+-- tester le domaine, depuis zéro
+   monolithe : cargo test --lib                  8.2 s
+   espace    : cargo test -p boutique-domaine    3.4 s
+-- après une modification du service HTTP
+   monolithe : 0.3 s, recompilé : boutique 
+   espace    : 0.3 s, recompilé : boutique-api 
+-- après une modification du panier
+   monolithe : 0.3 s, recompilé : boutique 
+   espace    : 0.3 s, recompilé : boutique-domaine boutique-api 
+

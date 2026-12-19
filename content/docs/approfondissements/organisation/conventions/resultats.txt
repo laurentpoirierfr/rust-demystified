@@ -1,0 +1,18 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. les conventions
+-- ce que chaque paquet hérite de l’espace
+   boutique-api       0.1.0  édition 2024  rust 1.100  MIT
+   boutique-domaine   0.1.0  édition 2024  rust 1.100  MIT
+   xtask              0.1.0  édition 2024  rust 1.100  MIT
+-- [workspace.lints] : du code unsafe dans le domaine
+   error: usage of an `unsafe` block
+   = note: requested on the command line with `-F unsafe-code`
+   error: could not compile `boutique-domaine` (lib) due to 1 previous error
+-- cargo xtask architecture
+   boutique-domaine dépend de 7 paquets : ["proc-macro2", "quote", "serde", "serde_core", "serde_derive", "syn", "unicode-ident"]
+   architecture respectée
+-- quelqu’un ajoute tokio au domaine
+   boutique-domaine dépend de 16 paquets : ["libc", "mio", "pin-project-lite", "proc-macro2", "quote", "serde", "serde_core", "serde_derive", "socket2", "syn", "tokio", "tokio-macros", "unicode-ident", "wasi", "windows-link", "windows-sys"]
+   règle enfreinte : boutique-domaine dépend de tokio
+   code de sortie : 1

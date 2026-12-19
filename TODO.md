@@ -61,7 +61,7 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.17 Rust et les autres langages** (PyO3, C et C++, Go)
+- [ ] **V.18 Rust et les autres langages** (PyO3, C et C++, Go)
 
 ### Partie VI — Exercices corrigés
 
@@ -431,4 +431,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.16.1 Un modèle de langage : jetons, boucle de génération, 6 jetons par seconde, un prix inventé
   - [x] V.16.2 Chercher par le sens : plongements e5 en trois tailles, 3, 2 et 4 sur 6 contre 1 par mots
   - [x] V.16.3 Un serveur MCP : rmcp, JSON-RPC à la main, agent local, la règle de stock dans le serveur
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.17 Organiser un projet** (`content/docs/approfondissements/organisation/`)
+  - [x] Fil rouge : la même boutique en une crate et en espace de travail
+  - [x] V.17.1 Une crate : cibles découvertes par Cargo, `main.rs` mince, modules par métier, E0603 depuis `tests/`
+  - [x] V.17.2 Un espace de travail : quand découper, 48 paquets contre 8, 8,2 s contre 3,4 s, incrémental inchangé
+  - [x] V.17.3 Les conventions : `[workspace.package]`, dépendances et lints hérités, `cargo xtask architecture`, liste à reprendre
   - [x] Relecture, puis fusion dans `develop`

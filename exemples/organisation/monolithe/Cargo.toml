@@ -1,0 +1,20 @@
+# Chapitre V.17 : la même boutique en une seule crate. Projet à part, exclu de
+# l'espace de travail des exemples.
+[package]
+name = "boutique"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[dependencies]
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+[workspace]
