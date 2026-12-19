@@ -123,7 +123,7 @@ devient un lien quand il est publié.
 - **VI.22** [Tokio](docs/exercices/bibliotheque/tokio/) : trois exercices du chapitre III.5.
 - **VI.23** [HTTP](docs/exercices/bibliotheque/http/) : trois exercices du chapitre III.6.
 - **VI.24** [Les traces](docs/exercices/bibliotheque/traces/) : trois exercices du chapitre III.7.
-- **VI.25** Les tests : trois exercices du chapitre III.8.
+- **VI.25** [Les tests](docs/exercices/bibliotheque/tests/) : trois exercices du chapitre III.8.
 - **VI.26** Tour d'horizon : trois exercices du chapitre III.9.
 
 ### Annexes

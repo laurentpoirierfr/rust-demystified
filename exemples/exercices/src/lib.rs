@@ -25,3 +25,4 @@ pub mod vi21_serialisation;
 pub mod vi22_tokio;
 pub mod vi23_http;
 pub mod vi24_traces;
+pub mod vi25_tests;

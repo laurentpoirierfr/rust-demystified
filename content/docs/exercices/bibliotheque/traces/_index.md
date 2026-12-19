@@ -8,7 +8,7 @@ weight: 24
 
 *Exercices du chapitre [III.7 Les traces](../../../bibliotheque/traces/).*
 
-Trois exercices avec tracing : un refus de paiement en événement structuré, le numéro de commande porté par un span, et un numéro de carte qui ne doit pas finir dans les journaux. Les tests installent un abonné qui écrit dans un tampon, pour vérifier ce qui sort vraiment : il est dans `exemples/exercices/src/vi24_traces/capture.rs`, une cinquantaine de lignes.
+Trois exercices avec tracing : un refus de paiement en événement structuré, le numéro de commande porté par un span, et un numéro de carte qui ne doit pas finir dans les journaux. Les tests installent un abonné qui écrit dans un tampon, pour vérifier ce qui sort vraiment : il est dans `exemples/exercices/src/vi24_traces/capture.rs`, une soixantaine de lignes.
 
 ## Les exercices
 

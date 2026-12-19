@@ -95,4 +95,5 @@ séparément.
   - **VI.22** [Tokio](exercices/bibliotheque/tokio/)
   - **VI.23** [HTTP](exercices/bibliotheque/http/)
   - **VI.24** [Les traces](exercices/bibliotheque/traces/)
+  - **VI.25** [Les tests](exercices/bibliotheque/tests/)
 - **[Annexes](annexes/)**

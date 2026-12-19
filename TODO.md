@@ -563,3 +563,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.24.2 Le contexte de la commande : `#[instrument]`, `skip`, `fields`
   - [x] VI.24.3 Le numéro de carte : `Debug` masqué, `#[instrument]` sans `skip`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.25 Les tests** (`content/docs/exercices/bibliotheque/tests/`)
+  - [x] VI.25.1 Les frais de port : table de cas, bornes, message d'échec
+  - [x] VI.25.2 La remise répartie : proptest, propriétés, valeurs extrêmes
+  - [x] VI.25.3 Les e-mails de confirmation : trait injecté, doublure de test, panne simulée
+  - [x] Relecture, puis fusion dans `develop`

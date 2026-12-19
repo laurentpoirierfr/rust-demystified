@@ -1,0 +1,10 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. La remise répartie
+-- cargo test vi25_tests::proprietes::
+   test vi25_tests::proprietes::tests::aucune_ligne_negative ... ok
+   test vi25_tests::proprietes::tests::la_somme_est_exacte ... ok
+   test vi25_tests::proprietes::tests::un_exemple ... ok
+   test vi25_tests::proprietes::tests::valeurs_extremes ... ok
+   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
