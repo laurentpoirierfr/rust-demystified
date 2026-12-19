@@ -508,3 +508,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.13.2 Le dernier moulin : `Arc<Mutex<_>>`, section critique
   - [x] VI.13.3 Les colis par canal : `mpsc`, émetteurs clonés, fermeture
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.14 La programmation asynchrone** (`content/docs/exercices/langage/asynchrone/`)
+  - [x] VI.14.1 La fiche produit en un temps : `async fn`, `tokio::join!`, temps simulé
+  - [x] VI.14.2 Le paiement trop lent : `timeout`, `?` sur un résultat imbriqué
+  - [x] VI.14.3 Trois requêtes à la fois : `JoinSet`, `Semaphore`, futur non `Send`
+  - [x] Relecture, puis fusion dans `develop`

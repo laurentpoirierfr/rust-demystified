@@ -62,5 +62,10 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   sur des emprunts avec `thread::scope`, le dernier moulin disputé sous un
   verrou, et des colis qui circulent par un canal.
 
+- **VI.14** [La programmation asynchrone](langage/asynchrone/) : trois
+  services attendus ensemble par `join!`, un paiement abandonné après un
+  délai, et trois requêtes simultanées au plus grâce à un sémaphore, dans le
+  temps simulé de tokio.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
