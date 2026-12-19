@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. La nuit du changement d'heure
+-- cargo test vi20_temps::ete::
+   test vi20_temps::ete::tests::demain_n_est_pas_toujours_dans_24_heures ... ok
+   test vi20_temps::ete::tests::des_jours_de_23_et_25_heures ... ok
+   test vi20_temps::ete::tests::l_heure_qui_n_existe_pas ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

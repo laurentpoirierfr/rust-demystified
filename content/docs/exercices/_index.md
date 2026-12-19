@@ -87,5 +87,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   à ligne depuis tout `BufRead`, un export dont l'erreur du dernier vidage
   n'est pas perdue, et des erreurs qui disent le fichier et la ligne.
 
+- **VI.20** [Le temps](bibliotheque/temps/) : un panier réservé quinze
+  minutes sur l'horloge monotone, le délai de rétractation en jours civils,
+  et la nuit où 2 h 30 n'existe pas.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

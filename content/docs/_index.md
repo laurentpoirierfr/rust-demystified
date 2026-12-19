@@ -90,4 +90,5 @@ séparément.
   - **VI.17** [FFI, unsafe et Miri](exercices/langage/ffi/)
   - **VI.18** [Le texte](exercices/bibliotheque/texte/)
   - **VI.19** [Fichiers et flux](exercices/bibliotheque/fichiers/)
+  - **VI.20** [Le temps](exercices/bibliotheque/temps/)
 - **[Annexes](annexes/)**

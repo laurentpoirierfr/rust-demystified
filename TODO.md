@@ -538,3 +538,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.19.2 L'export qui ne perd rien : `BufWriter`, `into_inner`, erreur au vidage
   - [x] VI.19.3 Le fichier et la ligne : `Path`, `PathBuf`, erreur avec contexte
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.20 Le temps** (`content/docs/exercices/bibliotheque/temps/`)
+  - [x] VI.20.1 Le panier réservé quinze minutes : `Instant`, `Duration`, E0277, horloge injectée
+  - [x] VI.20.2 Le délai de rétractation : `civil::Date`, `ToSpan`, jours ouvrés
+  - [x] VI.20.3 La nuit du changement d'heure : `Zoned`, heure inexistante, `1.day()` et `24.hours()`
+  - [x] Relecture, puis fusion dans `develop`
