@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.16 Rust et l'IA** (modèle de langage, serveur MCP)
 - [ ] **V.17 Rust et les autres langages** (PyO3, C et C++, Go)
 
 ### Partie VI — Exercices corrigés
@@ -426,4 +425,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.15.1 Un module WebAssembly : 4,6 Ko sans std, wasm-bindgen et `.d.ts` générés
   - [x] V.15.2 wasmtime, un bac à sable : 27 ns par appel, boucle, gigaoctet et panique arrêtés
   - [x] V.15.3 Une balance sans système d'exploitation : `no_std` testé sur le PC, Embassy, 4,8 Ko de flash et 508 octets de RAM
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.16 Rust et l'IA** (`content/docs/approfondissements/ia/`)
+  - [x] Fil rouge : un assistant pour la boutique, modèles publics sur le processeur
+  - [x] V.16.1 Un modèle de langage : jetons, boucle de génération, 6 jetons par seconde, un prix inventé
+  - [x] V.16.2 Chercher par le sens : plongements e5 en trois tailles, 3, 2 et 4 sur 6 contre 1 par mots
+  - [x] V.16.3 Un serveur MCP : rmcp, JSON-RPC à la main, agent local, la règle de stock dans le serveur
   - [x] Relecture, puis fusion dans `develop`

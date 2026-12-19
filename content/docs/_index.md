@@ -67,5 +67,6 @@ séparément.
   - **V.13** [CI/CD](approfondissements/cicd/)
   - **V.14** [Kubernetes](approfondissements/kubernetes/)
   - **V.15** [Wasm et embarqué](approfondissements/wasm-embarque/)
+  - **V.16** [Rust et l'IA](approfondissements/ia/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

@@ -1,0 +1,20 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. un modèle de langage sur le processeur
+-- cargo run --release -p ia --bin generer
+-- Qwen/Qwen2.5-0.5B-Instruct chargé en 1.6 s (poids en f32 sur le processeur)
+-- le texte devient des jetons
+   Moulin à café manuel   7 jetons : «M» «ou» «lin» « à» « café» « man» «uel»
+   Coffee grinder         2 jetons : «Coffee» « grinder»
+   CAF-0042               6 jetons : «CAF» «-» «0» «0» «4» «2»
+-- génération gloutonne (toujours le jeton le plus probable)
+   passage 1 : "Un moulin à café manuel en bois, une pièce de cuisine à la fois chic et pratique."
+   passage 2 : "Un moulin à café manuel en bois, une pièce de cuisine à la fois chic et pratique."
+   56 jetons lus, 22 produits, premier jeton en 393 ms, 6 jetons par seconde ensuite
+-- tirage à température 0,8, graines 1 et 2
+   graine 1 : "Trouvez votre granddeste écrin caoutchouc pour un café manuel en bois à l'avantage du soleil."
+   graine 2 : "Un moulin à café manuel en bois est la pierre d'une armure du temps."
+-- ce que le modèle ne peut pas savoir
+   Le moulin à café CAF-0042 est vendu à environ 150€. Il reste en stock.
+   (catalogue : 3490 centimes, 4 en stock)
+
