@@ -100,7 +100,7 @@ devient un lien quand il est publié.
 ### Partie VI — Exercices corrigés
 
 - **VI.1** [Variables, mutabilité et types](docs/exercices/langage/variables/) : trois exercices du chapitre II.1.
-- **VI.2** Expressions et contrôle de flux : trois exercices du chapitre II.2.
+- **VI.2** [Expressions et contrôle de flux](docs/exercices/langage/expressions/) : trois exercices du chapitre II.2.
 - **VI.3** La possession : trois exercices du chapitre II.3.
 - **VI.4** Les emprunts : trois exercices du chapitre II.4.
 - **VI.5** Les durées de vie : trois exercices du chapitre II.5.

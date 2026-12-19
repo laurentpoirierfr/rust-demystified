@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Le premier créneau libre
+-- cargo test vi02_expressions::creneau::
+   test vi02_expressions::creneau::tests::le_premier_dans_l_ordre ... ok
+   test vi02_expressions::creneau::tests::tout_est_pris ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

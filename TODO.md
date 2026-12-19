@@ -448,3 +448,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.1.2 Le total qui déborde : `checked_` et `saturating_`
   - [x] VI.1.3 Nettoyer une saisie : E0384 et le masquage
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.2 Expressions et contrôle de flux** (`content/docs/exercices/langage/expressions/`)
+  - [x] VI.2.1 Les frais de port : `if` expression, point-virgule, E0308
+  - [x] VI.2.2 Le choix du transporteur : `match` sur un tuple, intervalles, gardes
+  - [x] VI.2.3 Le premier créneau libre : boucles imbriquées, `break` étiqueté avec une valeur
+  - [x] Relecture, puis fusion dans `develop`

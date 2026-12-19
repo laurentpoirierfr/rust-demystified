@@ -72,4 +72,5 @@ séparément.
   - **V.18** [Rust et les autres langages](approfondissements/langages/)
 - **[Partie VI — Exercices corrigés](exercices/)**
   - **VI.1** [Variables, mutabilité et types](exercices/langage/variables/)
+  - **VI.2** [Expressions et contrôle de flux](exercices/langage/expressions/)
 - **[Annexes](annexes/)**
