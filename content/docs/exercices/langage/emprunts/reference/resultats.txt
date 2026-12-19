@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. La ligne la plus chère
+-- cargo test vi04_emprunts::reference::
+   test vi04_emprunts::reference::tests::augmenter_en_place ... ok
+   test vi04_emprunts::reference::tests::la_plus_chere_est_une_reference_dans_le_panier ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

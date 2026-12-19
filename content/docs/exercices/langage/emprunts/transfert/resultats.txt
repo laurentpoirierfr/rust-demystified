@@ -1,0 +1,24 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Le transfert entre entrepôts
+-- rustc --edition 2024 refus/vi04_transfert.rs
+error[E0499]: cannot borrow `stocks[_]` as mutable more than once at a time
+ --> refus/vi04_transfert.rs:4:17
+  |
+3 |     let source = &mut stocks[de];
+  |                  --------------- first mutable borrow occurs here
+4 |     let cible = &mut stocks[vers];
+  |                 ^^^^^^^^^^^^^^^^^ second mutable borrow occurs here
+5 |     *source -= quantite;
+  |     ------------------- first borrow later used here
+  |
+  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+(code de sortie : 1)
+-- cargo test vi04_emprunts::transfert::
+   test vi04_emprunts::transfert::tests::refus_sans_rien_modifier ... ok
+   test vi04_emprunts::transfert::tests::un_transfert ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

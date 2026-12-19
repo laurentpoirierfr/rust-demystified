@@ -20,5 +20,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   sans la prendre, copier un montant et cloner une fiche, et une réservation
   de stock rendue par `Drop`, même pendant une panique.
 
+- **VI.4** [Les emprunts](langage/emprunts/) : ajouter un cadeau après avoir
+  lu le panier, rendre une référence vers la ligne la plus chère, et deux
+  `&mut` disjoints pour un transfert entre entrepôts.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

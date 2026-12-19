@@ -458,3 +458,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.3.2 Copier ou cloner : `Copy`, `Clone`, `derive`
   - [x] VI.3.3 La réservation qui se rend seule : `Drop`, `self` consommé, panique
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.4 Les emprunts** (`content/docs/exercices/langage/emprunts/`)
+  - [x] VI.4.1 Un cadeau dans le panier : `&` et `&mut`, E0502
+  - [x] VI.4.2 La ligne la plus chère : référence rendue, `iter_mut`
+  - [x] VI.4.3 Le transfert entre entrepôts : E0499, `get_disjoint_mut`
+  - [x] Relecture, puis fusion dans `develop`
