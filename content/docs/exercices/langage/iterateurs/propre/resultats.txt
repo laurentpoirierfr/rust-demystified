@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Les créneaux de livraison
+-- cargo test vi10_iterateurs::propre::
+   test vi10_iterateurs::propre::tests::tous_les_adaptateurs_viennent_avec ... ok
+   test vi10_iterateurs::propre::tests::une_matinee ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

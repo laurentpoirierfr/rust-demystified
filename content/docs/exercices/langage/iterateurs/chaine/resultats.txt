@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Le chiffre d'affaires d'une catégorie
+-- cargo test vi10_iterateurs::chaine::
+   test vi10_iterateurs::chaine::tests::hors_remboursements ... ok
+   test vi10_iterateurs::chaine::tests::les_trois_premieres ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

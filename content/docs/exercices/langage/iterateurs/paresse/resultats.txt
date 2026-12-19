@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Le premier produit disponible
+-- cargo test vi10_iterateurs::paresse::
+   test vi10_iterateurs::paresse::tests::rien_sous_ce_prix ... ok
+   test vi10_iterateurs::paresse::tests::s_arrete_au_premier ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

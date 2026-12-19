@@ -45,5 +45,10 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   pour tout type comparable, un dépôt générique dont l'inventaire demande
   `Display`, et des identifiants typés par `PhantomData`.
 
+- **VI.10** [Les closures et les itérateurs](langage/iterateurs/) : le
+  chiffre d'affaires en une chaîne d'adaptateurs, le premier produit
+  disponible sans appel inutile à l'entrepôt, et un itérateur de créneaux de
+  livraison.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

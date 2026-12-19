@@ -113,6 +113,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.7 | `content/docs/exercices/langage/erreurs/prix/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.8 | `content/docs/exercices/langage/traits/paiement/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.9 | `content/docs/exercices/langage/generiques/moins-cher/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.10 | `content/docs/exercices/langage/iterateurs/chaine/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 
