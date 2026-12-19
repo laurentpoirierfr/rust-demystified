@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. L'export qui ne perd rien
+-- cargo test vi19_fichiers::ecrire::
+   test vi19_fichiers::ecrire::tests::dans_un_vecteur ... ok
+   test vi19_fichiers::ecrire::tests::le_disque_plein_est_signale ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

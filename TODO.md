@@ -533,3 +533,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.18.2 Le bon de préparation en colonnes : `unicode-width`, graphèmes, troncature
   - [x] VI.18.3 L'adresse web d'un produit : NFD, marques combinantes, `with_capacity`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.19 Fichiers et flux** (`content/docs/exercices/bibliotheque/fichiers/`)
+  - [x] VI.19.1 Le journal des commandes : `BufRead`, `read_line`, tampon réutilisé
+  - [x] VI.19.2 L'export qui ne perd rien : `BufWriter`, `into_inner`, erreur au vidage
+  - [x] VI.19.3 Le fichier et la ligne : `Path`, `PathBuf`, erreur avec contexte
+  - [x] Relecture, puis fusion dans `develop`

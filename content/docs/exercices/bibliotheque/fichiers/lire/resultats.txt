@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Le journal des commandes
+-- cargo test vi19_fichiers::lire::
+   test vi19_fichiers::lire::tests::depuis_la_memoire ... ok
+   test vi19_fichiers::lire::tests::depuis_un_fichier ... ok
+   test vi19_fichiers::lire::tests::ligne_illisible ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

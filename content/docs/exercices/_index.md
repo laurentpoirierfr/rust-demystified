@@ -83,5 +83,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   leurs deux formes Unicode, un bon de préparation aligné en colonnes
   d'écran, et des adresses web sans accents.
 
+- **VI.19** [Fichiers et flux](bibliotheque/fichiers/) : un journal lu ligne
+  à ligne depuis tout `BufRead`, un export dont l'erreur du dernier vidage
+  n'est pas perdue, et des erreurs qui disent le fichier et la ligne.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
