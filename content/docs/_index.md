@@ -94,4 +94,5 @@ séparément.
   - **VI.21** [La sérialisation](exercices/bibliotheque/serialisation/)
   - **VI.22** [Tokio](exercices/bibliotheque/tokio/)
   - **VI.23** [HTTP](exercices/bibliotheque/http/)
+  - **VI.24** [Les traces](exercices/bibliotheque/traces/)
 - **[Annexes](annexes/)**

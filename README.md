@@ -127,6 +127,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.21 | `content/docs/exercices/bibliotheque/serialisation/webhook/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.22 | `content/docs/exercices/bibliotheque/tokio/acteur/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.23 | `content/docs/exercices/bibliotheque/http/fiche/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.24 | `content/docs/exercices/bibliotheque/traces/evenements/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 

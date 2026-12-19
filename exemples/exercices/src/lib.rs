@@ -24,3 +24,4 @@ pub mod vi20_temps;
 pub mod vi21_serialisation;
 pub mod vi22_tokio;
 pub mod vi23_http;
+pub mod vi24_traces;
