@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Deux descriptions, une référence
+-- rustc --edition 2024 refus/vi05_annotation.rs
+error[E0106]: missing lifetime specifier
+ --> refus/vi05_annotation.rs:2:51
+  |
+2 | fn description(fiche: &str, fournisseur: &str) -> &str {
+  |                       ----               ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `fiche` or `fournisseur`
+help: consider introducing a named lifetime parameter
+  |
+2 | fn description<'a>(fiche: &'a str, fournisseur: &'a str) -> &'a str {
+  |               ++++         ++                    ++          ++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0106`.
+(code de sortie : 1)
+-- cargo test vi05_durees_de_vie::annotation::
+   test vi05_durees_de_vie::annotation::tests::la_fiche_d_abord ... ok
+   test vi05_durees_de_vie::annotation::tests::le_resultat_vit_autant_que_les_deux ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

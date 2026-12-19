@@ -24,5 +24,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   lu le panier, rendre une référence vers la ligne la plus chère, et deux
   `&mut` disjoints pour un transfert entre entrepôts.
 
+- **VI.5** [Les durées de vie](langage/durees-de-vie/) : rendre par valeur
+  ce qu'on crée, annoter une fonction qui choisit entre deux références, et
+  importer un fichier de prix sans copier le texte.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

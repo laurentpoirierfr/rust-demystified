@@ -463,3 +463,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.4.2 La ligne la plus chère : référence rendue, `iter_mut`
   - [x] VI.4.3 Le transfert entre entrepôts : E0499, `get_disjoint_mut`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.5 Les durées de vie** (`content/docs/exercices/langage/durees-de-vie/`)
+  - [x] VI.5.1 Le libellé qui ne survit pas : E0515, rendre par valeur
+  - [x] VI.5.2 Deux descriptions, une référence : `'a`, E0106, élision
+  - [x] VI.5.3 L'import sans copie : structure avec `'a`, `split`, `filter_map`
+  - [x] Relecture, puis fusion dans `develop`
