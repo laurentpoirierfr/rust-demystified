@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Le journal des événements
+-- cargo test vi21_serialisation::evenements::
+   test vi21_serialisation::evenements::tests::etiquette_interne ... ok
+   test vi21_serialisation::evenements::tests::un_type_connu_mal_forme_reste_une_erreur ... ok
+   test vi21_serialisation::evenements::tests::un_type_inconnu_est_ignore ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

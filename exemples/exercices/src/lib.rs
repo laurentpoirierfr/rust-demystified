@@ -21,3 +21,4 @@ pub mod vi17_ffi;
 pub mod vi18_texte;
 pub mod vi19_fichiers;
 pub mod vi20_temps;
+pub mod vi21_serialisation;

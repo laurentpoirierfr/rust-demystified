@@ -124,6 +124,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.18 | `content/docs/exercices/bibliotheque/texte/comparer/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.19 | `content/docs/exercices/bibliotheque/fichiers/lire/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.20 | `content/docs/exercices/bibliotheque/temps/expiration/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.21 | `content/docs/exercices/bibliotheque/serialisation/webhook/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 

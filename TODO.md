@@ -543,3 +543,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.20.2 Le délai de rétractation : `civil::Date`, `ToSpan`, jours ouvrés
   - [x] VI.20.3 La nuit du changement d'heure : `Zoned`, heure inexistante, `1.day()` et `24.hours()`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.21 La sérialisation** (`content/docs/exercices/bibliotheque/serialisation/`)
+  - [x] VI.21.1 La notification de paiement : `rename_all`, `default`, `deny_unknown_fields`
+  - [x] VI.21.2 Le journal des événements : `tag`, `#[serde(other)]`, JSON par ligne
+  - [x] VI.21.3 Un prix, deux écritures : `deserialize_with`, `untagged`, `de::Error::custom`
+  - [x] Relecture, puis fusion dans `develop`

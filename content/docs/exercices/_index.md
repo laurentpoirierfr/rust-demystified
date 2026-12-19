@@ -91,5 +91,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   minutes sur l'horloge monotone, le délai de rétractation en jours civils,
   et la nuit où 2 h 30 n'existe pas.
 
+- **VI.21** [La sérialisation](bibliotheque/serialisation/) : une
+  notification de paiement lue strictement, un journal d'événements tolérant
+  aux types inconnus, et un prix accepté en centimes ou en euros.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
