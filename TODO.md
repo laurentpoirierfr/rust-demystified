@@ -528,3 +528,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.17.2 `strlen` de la libc : `extern "C"`, `CString`, `NulError`
   - [x] VI.17.3 `qsort` et un rappel en Rust : `extern "C" fn`, pointeurs bruts, `c_void`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.18 Le texte** (`content/docs/exercices/bibliotheque/texte/`)
+  - [x] VI.18.1 Deux « Café » différents : NFC, `to_lowercase`, clé de comparaison
+  - [x] VI.18.2 Le bon de préparation en colonnes : `unicode-width`, graphèmes, troncature
+  - [x] VI.18.3 L'adresse web d'un produit : NFD, marques combinantes, `with_capacity`
+  - [x] Relecture, puis fusion dans `develop`

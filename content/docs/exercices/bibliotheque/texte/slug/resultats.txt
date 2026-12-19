@@ -1,0 +1,6 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. L'adresse web d'un produit
+-- cargo test vi18_texte::slug::
+   test vi18_texte::slug::tests::des_adresses_propres ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

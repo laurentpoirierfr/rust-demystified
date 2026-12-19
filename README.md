@@ -121,6 +121,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.15 | `content/docs/exercices/langage/modules/encapsulation/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.16 | `content/docs/exercices/langage/macros/catalogue/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.17 | `content/docs/exercices/langage/ffi/enveloppe/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.18 | `content/docs/exercices/bibliotheque/texte/comparer/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 
