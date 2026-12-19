@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. L'arrêt propre du préparateur
+-- cargo test vi22_tokio::arret::
+   test vi22_tokio::arret::tests::finit_le_colis_en_cours ... ok
+   test vi22_tokio::arret::tests::s_arrete_quand_la_file_est_fermee ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

@@ -95,5 +95,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   notification de paiement lue strictement, un journal d'événements tolérant
   aux types inconnus, et un prix accepté en centimes ou en euros.
 
+- **VI.22** [Tokio](bibliotheque/tokio/) : un stock tenu par un acteur avec
+  `mpsc` et `oneshot`, une remise diffusée par `watch`, et un préparateur
+  qui s'arrête sans couper un colis.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
