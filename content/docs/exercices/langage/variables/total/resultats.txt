@@ -1,0 +1,10 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Le total qui déborde
+-- cargo test vi01_variables::total::
+   test vi01_variables::total::tests::le_dernier_moulin_ne_se_vend_pas_deux_fois ... ok
+   test vi01_variables::total::tests::total_ordinaire ... ok
+   test vi01_variables::total::tests::total_trop_grand ... ok
+   test vi01_variables::total::tests::une_remise_ne_rend_pas_un_prix_negatif ... ok
+   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

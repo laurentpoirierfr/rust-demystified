@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. La quantité venue de l'entrepôt
+-- cargo test vi01_variables::quantite::
+   test vi01_variables::quantite::tests::une_quantite_negative_est_refusee ... ok
+   test vi01_variables::quantite::tests::une_quantite_ordinaire_passe ... ok
+   test vi01_variables::quantite::tests::une_quantite_trop_grande_est_refusee ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

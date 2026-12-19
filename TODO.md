@@ -443,3 +443,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.18.2 C et C++ : en-tête cbindgen, 1,9 ns par appel, fuite de 192 octets, cxx et son refus
   - [x] V.18.3 Go avec cgo : 34 ns par appel contre 1,8 ns, appeler par lots, choisir
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.1 Variables, mutabilité et types** (`content/docs/exercices/langage/variables/`)
+  - [x] VI.1.1 La quantité venue de l'entrepôt : `TryFrom` plutôt que `as`
+  - [x] VI.1.2 Le total qui déborde : `checked_` et `saturating_`
+  - [x] VI.1.3 Nettoyer une saisie : E0384 et le masquage
+  - [x] Relecture, puis fusion dans `develop`

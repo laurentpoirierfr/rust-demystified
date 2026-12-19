@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Nettoyer une saisie
+-- rustc --edition 2024 refus/vi01_saisie.rs
+error[E0384]: cannot assign twice to immutable variable `saisie`
+ --> refus/vi01_saisie.rs:4:5
+  |
+3 |     let saisie = " 12 ";
+  |         ------ first assignment to `saisie`
+4 |     saisie = saisie.trim();
+  |     ^^^^^^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable
+  |
+help: consider making this binding mutable
+  |
+3 |     let mut saisie = " 12 ";
+  |         +++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0384`.
+(code de sortie : 1)
+-- cargo test vi01_variables::saisie::
+   test vi01_variables::saisie::tests::espaces_acceptes ... ok
+   test vi01_variables::saisie::tests::zero_et_texte_refuses ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
