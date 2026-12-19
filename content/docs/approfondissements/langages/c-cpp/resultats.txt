@@ -1,0 +1,28 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. C et C++
+-- cargo build --release -p boutique-c : en-tête et bibliothèques
+   include/boutique.h : 5 fonctions, 1 type opaque
+   libboutique_c.a : 23642288 octets
+   libboutique_c.so : 416096 octets
+-- gcc -O2 main.c libboutique_c.a
+   boutique_remise(3490, 10) = 3490
+   ajouter CAF-0042 : 0
+   ajouter caf-42   : -1
+   total : 31410 centimes
+   10 millions d'appels : 1.9 ns par appel
+   programme C, sans symboles : 1016952 octets
+-- gcc -fsanitize=address oubli.c : le panier n’est jamais libéré
+   ==…==ERROR: LeakSanitizer: detected memory leaks
+   Direct leak of 24 byte(s) in 1 object(s) allocated from:
+   #1 0x… in boutique_panier_nouveau
+   Indirect leak of 160 byte(s) in 1 object(s) allocated from:
+   Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+   SUMMARY: AddressSanitizer: 192 byte(s) leaked in 3 allocation(s).
+-- cargo run --release -p boutique-cpp : Rust et C++ avec cxx
+   prix_achat(CAF-0042) = 2100
+   prix_achat(XYZ-9999) : Err("tarif inconnu : XYZ-9999")
+   prix_lot(CAF-0042, 10) = 37800 (C++ appelle la remise Rust)
+-- le pont déclare Result<u32> pour prix_achat, qui rend un uint64_t en C++
+   error: cannot convert 'uint64_t (fournisseur::Tarifs::*)(rust::cxxbridge1::Str) const' to 'uint32_t (fournisseur::Tarifs::*)(rust::cxxbridge1::Str) const'
+

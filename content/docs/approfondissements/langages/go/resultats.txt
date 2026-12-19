@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. Go avec cgo
+-- CGO_LDFLAGS=libboutique_c.a go run .
+   C.boutique_remise(3490, 10) = 3490
+   ajouter CAF-0042 : 0
+   ajouter caf-42 : -1
+   total : 31410 centimes
+   10 millions d'appels : 33.9 ns par appel par cgo, 1.8 ns en Go

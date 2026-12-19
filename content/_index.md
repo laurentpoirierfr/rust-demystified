@@ -95,7 +95,7 @@ devient un lien quand il est publié.
 - **V.15** [WebAssembly et embarqué](docs/approfondissements/wasm-embarque/) : Rust dans le navigateur, wasmtime, et Embassy sur microcontrôleur.
 - **V.16** [Rust et l'IA](docs/approfondissements/ia/) : exécuter un modèle de langage en local, chercher par le sens, écrire un serveur MCP.
 - **V.17** [Organiser un projet](docs/approfondissements/organisation/) : où ranger quoi, quand découper en crates, les conventions d'un espace de travail.
-- **V.18** Rust et les autres langages : Python avec PyO3, C et C++, et Go.
+- **V.18** [Rust et les autres langages](docs/approfondissements/langages/) : Python avec PyO3, C et C++, et Go.
 
 ### Partie VI — Exercices corrigés
 

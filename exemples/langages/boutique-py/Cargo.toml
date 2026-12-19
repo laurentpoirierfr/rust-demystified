@@ -1,0 +1,18 @@
+# Chapitre V.18 : un module Python écrit en Rust, avec PyO3 ; maturin le
+# construit et l'installe (voir pyproject.toml).
+[package]
+name = "boutique-py"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "boutique_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+boutique-tarif = { path = "../boutique-tarif" }
+# abi3 : un seul module pour toutes les versions de Python à partir de 3.10.
+pyo3 = { version = "0.30", features = ["abi3-py310"] }

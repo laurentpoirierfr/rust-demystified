@@ -4,4 +4,5 @@ use (
 	./exemples/emprunts/go
 	// Les programmes Go des exemples (chapitre I.3), contrôlés par verifie.sh.
 	./exemples/go-et-rust/go
+	./exemples/langages/go
 )

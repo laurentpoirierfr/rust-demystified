@@ -92,5 +92,11 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   héritage des métadonnées et des lints, règle d'architecture vérifiée par
   `cargo xtask`.
 
+- **V.18** [Rust et les autres langages](langages/) : les règles de prix
+  écrites une fois et appelées par Python (PyO3, maturin), C (cbindgen), C++
+  (cxx) et Go (cgo) : coût de la frontière mesuré, mémoire manuelle et fuite
+  détectée, signature fausse refusée, et comment choisir entre bibliothèque,
+  service et WebAssembly.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -1,0 +1,9 @@
+# Chapitre V.18 : les règles de prix de la boutique, que Python, C, C++ et Go
+# vont appeler. Une bibliothèque Rust ordinaire, sans rien de spécial.
+[package]
+name = "boutique-tarif"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false

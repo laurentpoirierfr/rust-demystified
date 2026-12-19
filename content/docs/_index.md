@@ -69,5 +69,6 @@ séparément.
   - **V.15** [Wasm et embarqué](approfondissements/wasm-embarque/)
   - **V.16** [Rust et l'IA](approfondissements/ia/)
   - **V.17** [Organiser un projet](approfondissements/organisation/)
+  - **V.18** [Rust et les autres langages](approfondissements/langages/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**
