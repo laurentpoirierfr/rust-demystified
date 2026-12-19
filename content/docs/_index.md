@@ -83,4 +83,5 @@ séparément.
   - **VI.10** [Les closures et les itérateurs](exercices/langage/iterateurs/)
   - **VI.11** [Les collections](exercices/langage/collections/)
   - **VI.12** [Les pointeurs intelligents](exercices/langage/pointeurs/)
+  - **VI.13** [La concurrence](exercices/langage/concurrence/)
 - **[Annexes](annexes/)**
