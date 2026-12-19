@@ -1,0 +1,24 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 3. un serveur MCP pour la boutique
+-- mcp-serveur, à la main : une requête JSON-RPC par ligne
+   ← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"boutique","version":"0.1.0"},"instructions":"Le catalogue et le stock de la boutique en ligne."}}
+   ← {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"failed to deserialize parameters: missing field `reference`"}],"isError":true}}
+   ← {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"reference\":\"THE-0007\",\"nom\":\"Théière en fonte\",\"description\":\"Fonte émaillée, 0,8 litre, infuseur amovible.\",\"prix_centimes\":4590,\"stock\":2}"}],"isError":false}}
+-- cargo run --release -p ia --bin agent
+-- serveur MCP « boutique » lancé, 3 outils
+   consulter_produit    lecture   ["reference"]
+   rechercher_produits  lecture   ["mot"]
+   reserver             écriture  ["quantite", "reference"]
+-- « Quel est le prix du moulin à café CAF-0042, et combien en reste-t-il ? »
+   le modèle appelle consulter_produit {"reference":"CAF-0042"}
+   le serveur répond : {"reference":"CAF-0042","nom":"Moulin à café manuel","description":"Meule conique en céramique, corps en hêtre, réglage de la mouture.","prix_centimes":3490,"stock":4}
+   réponse : Le moulin à café CAF-0042 a un prix de 3490 centimes. Il reste 4 articles dans le stock.
+-- « Réserve 3 moulins CAF-0042. »
+   le modèle appelle reserver {"quantite":3,"reference":"CAF-0042"}
+   le serveur répond : 3 CAF-0042 réservés, reste 1
+   réponse : Voici les résultats : - 3 CAF-0042 réservés. - Le stock reste à 1.
+-- « Réserve 5 théières THE-0007. »
+   le modèle appelle reserver {"quantite":5,"reference":"THE-0007"}
+   le serveur répond (erreur) : stock insuffisant : 5 demandés, 2 en stock
+   réponse : Voici les informations : - Vous avez demandé 5 théières THE-0007. - Le stock actuel est suffisant pour répondre à 5 demandes, mais il y a 2 théières en stock. Pour réserver plus de théières, vous pouvez demander plus de demandes ou réserver plus de théières en stock.

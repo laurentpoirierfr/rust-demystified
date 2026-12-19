@@ -81,5 +81,10 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   TypeScript, wasmtime en bac à sable avec carburant et mémoire limités,
   micrologiciel Embassy de 4,8 Ko pour un RP2040.
 
+- **V.16** [Rust et l'IA](ia/) : un assistant pour la boutique, tout en
+  local : modèle de langage exécuté avec candle et ce qu'il invente,
+  recherche par plongements évaluée sur des questions de clients, serveur
+  MCP avec rmcp et agent qui appelle ses outils.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

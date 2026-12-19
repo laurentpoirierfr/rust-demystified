@@ -1,0 +1,30 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 2. chercher par le sens
+-- cargo run --release -p ia --bin rechercher
+-- recherche par mots : 1 produits attendus sur 6 trouvés
+-- intfloat/multilingual-e5-small : 384 nombres, chargé en 1.1 s, 12 produits plongés en 828 ms
+   de quoi moudre mon café le matin                     → 0.863 Moulin à café manuel       ✓
+   un cadeau pour quelqu'un qui aime le thé             → 0.834 Café en grains d'Éthiopie  ✗ attendu THE-0007 au rang 4
+   pour cultiver des herbes aromatiques sur mon balcon  → 0.860 Arrosoir en zinc           ✗ attendu JAR-0084 au rang 2
+   se tenir au chaud sur le canapé                      → 0.828 Balance de cuisine         ✗ attendu MAI-0247 au rang 11
+   peser la farine pour un gâteau                       → 0.810 Balance de cuisine         ✓
+   préparer un café filtre sans machine                 → 0.872 Cafetière à piston         ✓
+   produit attendu en tête : 3 sur 6
+-- intfloat/multilingual-e5-base : 768 nombres, chargé en 1.3 s, 12 produits plongés en 1354 ms
+   de quoi moudre mon café le matin                     → 0.862 Moulin à café manuel       ✓
+   un cadeau pour quelqu'un qui aime le thé             → 0.828 Balance de cuisine         ✗ attendu THE-0007 au rang 4
+   pour cultiver des herbes aromatiques sur mon balcon  → 0.883 Arrosoir en zinc           ✗ attendu JAR-0084 au rang 2
+   se tenir au chaud sur le canapé                      → 0.858 Balance de cuisine         ✗ attendu MAI-0247 au rang 6
+   peser la farine pour un gâteau                       → 0.866 Balance de cuisine         ✓
+   préparer un café filtre sans machine                 → 0.872 Théière en fonte           ✗ attendu CAF-0108 au rang 2
+   produit attendu en tête : 2 sur 6
+-- intfloat/multilingual-e5-large : 1024 nombres, chargé en 1.5 s, 12 produits plongés en 3522 ms
+   de quoi moudre mon café le matin                     → 0.849 Moulin à café manuel       ✓
+   un cadeau pour quelqu'un qui aime le thé             → 0.850 Théière en fonte           ✓
+   pour cultiver des herbes aromatiques sur mon balcon  → 0.862 Arrosoir en zinc           ✗ attendu JAR-0084 au rang 2
+   se tenir au chaud sur le canapé                      → 0.828 Balance de cuisine         ✗ attendu MAI-0247 au rang 6
+   peser la farine pour un gâteau                       → 0.860 Balance de cuisine         ✓
+   préparer un café filtre sans machine                 → 0.864 Cafetière à piston         ✓
+   produit attendu en tête : 4 sur 6
+
