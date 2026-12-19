@@ -558,3 +558,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.23.2 Ajouter une ligne au panier : extracteur `Json`, 415, 400, 422, 201
   - [x] VI.23.3 Réessayer, ou pas : politique de nouvelles tentatives, idempotence, `Retry-After`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.24 Les traces** (`content/docs/exercices/bibliotheque/traces/`)
+  - [x] VI.24.1 Le refus de paiement : `info!`, `warn!`, champs, texte et JSON
+  - [x] VI.24.2 Le contexte de la commande : `#[instrument]`, `skip`, `fields`
+  - [x] VI.24.3 Le numéro de carte : `Debug` masqué, `#[instrument]` sans `skip`
+  - [x] Relecture, puis fusion dans `develop`

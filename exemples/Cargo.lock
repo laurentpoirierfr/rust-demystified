@@ -2483,6 +2483,8 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tower",
+ "tracing",
+ "tracing-subscriber",
  "unicode-normalization",
  "unicode-segmentation",
  "unicode-width 0.2.3",

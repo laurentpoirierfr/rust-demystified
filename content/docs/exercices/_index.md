@@ -103,5 +103,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   erreurs typées testée sans réseau, les statuts d'un corps JSON refusé, et
   la décision de réessayer un paiement.
 
+- **VI.24** [Les traces](bibliotheque/traces/) : un refus de paiement en
+  événement structuré, en texte et en JSON, le contexte d'une commande porté
+  par un span, et un numéro de carte qui ne fuit pas.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

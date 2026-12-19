@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Le contexte de la commande
+-- cargo test vi24_traces::spans::
+   test vi24_traces::spans::tests::le_contexte_suit ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
