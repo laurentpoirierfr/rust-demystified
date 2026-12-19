@@ -9,4 +9,7 @@ weight: 7
 Des outils de consultation plutôt que des concepts : l'aide-mémoire de la
 syntaxe et des commandes, et le glossaire français-anglais.
 
-*Les annexes sont en cours de rédaction.*
+- **A** [Aide-mémoire](aide-memoire/) : la syntaxe, les idiomes et les
+  commandes de Rust sur trois pages, chaque extrait compilé et testé.
+
+*Le glossaire est en cours de rédaction.*

@@ -69,7 +69,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Annexes
 
-- [ ] **A Aide-mémoire** : syntaxe, idiomes, commandes `cargo`
 - [ ] **B Glossaire français-anglais** : possession (*ownership*), emprunt
   (*borrow*), durée de vie (*lifetime*), trait, crate…
 
@@ -572,4 +571,9 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.26.1 L'outil d'import des tarifs : clap `derive`, `ValueEnum`, `try_parse_from`
   - [x] VI.26.2 Les numéros dans les messages : `Regex`, groupes nommés, `LazyLock`, `replace_all`
   - [x] VI.26.3 Des commandes de test, en parallèle : `StdRng`, graine, `par_iter`
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **A Aide-mémoire** (`content/docs/annexes/aide-memoire/`)
+  - [x] A.1 La syntaxe : variables, fonctions, structures, énumérations, boucles, fermetures, traits, erreurs, modules
+  - [x] A.2 Les idiomes : conversions, texte, `Option` et `Result`, itérateurs, possession, quel pointeur choisir
+  - [x] A.3 Les commandes : rustup, cargo, qualité, sécurité et publication, avec le chapitre de chacune
   - [x] Relecture, puis fusion dans `develop`

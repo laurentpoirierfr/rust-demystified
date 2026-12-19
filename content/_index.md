@@ -128,7 +128,7 @@ devient un lien quand il est publié.
 
 ### Annexes
 
-- **A** Aide-mémoire : la syntaxe et les commandes de Rust sur quelques pages.
+- **A** [Aide-mémoire](docs/annexes/aide-memoire/) : la syntaxe et les commandes de Rust sur quelques pages.
 - **B** Glossaire : les termes anglais de l'écosystème Rust et leur traduction dans ce livre.
 
 Chaque partie s'ouvre aussi depuis la [liste des chapitres](docs/).

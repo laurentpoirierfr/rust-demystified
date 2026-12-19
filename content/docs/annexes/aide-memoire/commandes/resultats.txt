@@ -1,0 +1,16 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. les commandes
+-- les versions
+   $ rustup --version
+   rustup 1.29.4 (373310ae7 2026-12-15)
+   $ rustc --version
+   rustc 1.100.1 (20ddd0171 2026-11-25)
+   $ cargo --version
+   cargo 1.100.1 (3acc79c0c 2026-11-05)
+   $ cargo fmt --version
+   rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+   $ cargo clippy --version
+   clippy 0.1.100 (20ddd01716 2026-11-25)
+   $ rustdoc --version
+   rustdoc 1.100.1 (20ddd0171 2026-11-25)

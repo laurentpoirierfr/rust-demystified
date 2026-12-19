@@ -1,0 +1,12 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. les idiomes
+-- cargo test -p aide-memoire idiomes::
+   test idiomes::tests::construction_ ... ok
+   test idiomes::tests::conversions_ ... ok
+   test idiomes::tests::iterateurs_ ... ok
+   test idiomes::tests::options_ ... ok
+   test idiomes::tests::possession_ ... ok
+   test idiomes::tests::textes_ ... ok
+   test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
