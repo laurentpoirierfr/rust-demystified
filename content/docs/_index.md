@@ -91,4 +91,5 @@ séparément.
   - **VI.18** [Le texte](exercices/bibliotheque/texte/)
   - **VI.19** [Fichiers et flux](exercices/bibliotheque/fichiers/)
   - **VI.20** [Le temps](exercices/bibliotheque/temps/)
+  - **VI.21** [La sérialisation](exercices/bibliotheque/serialisation/)
 - **[Annexes](annexes/)**
