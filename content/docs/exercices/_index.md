@@ -71,5 +71,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   protégé par un champ privé, une façade qui réexporte un seul niveau, et un
   trait de paiement scellé.
 
+- **VI.16** [Les macros](langage/macros/) : un catalogue écrit comme une
+  table, trois types d'unités générés par une macro, et une règle qui cite
+  sa condition grâce à `stringify!`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -86,4 +86,5 @@ séparément.
   - **VI.13** [La concurrence](exercices/langage/concurrence/)
   - **VI.14** [La programmation asynchrone](exercices/langage/asynchrone/)
   - **VI.15** [Les modules et la visibilité](exercices/langage/modules/)
+  - **VI.16** [Les macros](exercices/langage/macros/)
 - **[Annexes](annexes/)**

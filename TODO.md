@@ -518,3 +518,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.15.2 La façade de la boutique : `pub use`, `pub(super)`, modules privés
   - [x] VI.15.3 Le trait scellé : supertrait privé, E0603
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.16 Les macros** (`content/docs/exercices/langage/macros/`)
+  - [x] VI.16.1 Le catalogue en table : `macro_rules!`, répétition, `#[macro_export]`
+  - [x] VI.16.2 Les types d'unités : `$nom:ident`, génération de types
+  - [x] VI.16.3 La règle qui se cite : `stringify!`, `concat!`, hygiène, E0425
+  - [x] Relecture, puis fusion dans `develop`
