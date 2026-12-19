@@ -64,7 +64,7 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie VI — Exercices corrigés
 
-- [ ] Trois exercices par chapitre des parties II et III, solutions testées
+- [x] Trois exercices par chapitre des parties II et III, solutions testées
   dans `exemples/exercices/`, sommaire dans la partie VI
 
 ### Annexes
@@ -567,4 +567,9 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.25.1 Les frais de port : table de cas, bornes, message d'échec
   - [x] VI.25.2 La remise répartie : proptest, propriétés, valeurs extrêmes
   - [x] VI.25.3 Les e-mails de confirmation : trait injecté, doublure de test, panne simulée
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.26 Tour d'horizon** (`content/docs/exercices/bibliotheque/horizon/`)
+  - [x] VI.26.1 L'outil d'import des tarifs : clap `derive`, `ValueEnum`, `try_parse_from`
+  - [x] VI.26.2 Les numéros dans les messages : `Regex`, groupes nommés, `LazyLock`, `replace_all`
+  - [x] VI.26.3 Des commandes de test, en parallèle : `StdRng`, graine, `par_iter`
   - [x] Relecture, puis fusion dans `develop`

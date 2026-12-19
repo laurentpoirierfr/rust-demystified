@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Les numéros dans les messages
+-- cargo test vi26_horizon::motifs::
+   test vi26_horizon::motifs::tests::les_numeros ... ok
+   test vi26_horizon::motifs::tests::les_telephones ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
