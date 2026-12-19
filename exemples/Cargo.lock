@@ -2476,9 +2476,13 @@ name = "exercices"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "clap",
  "http-body-util",
  "jiff 0.2.46",
  "proptest",
+ "rand 0.10.5",
+ "rayon",
+ "regex",
  "serde",
  "serde_json",
  "thiserror 2.0.21",

@@ -1,0 +1,10 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. L'outil d'import des tarifs
+-- cargo test vi26_horizon::ligne_de_commande::
+   test vi26_horizon::ligne_de_commande::tests::la_description_est_valide ... ok
+   test vi26_horizon::ligne_de_commande::tests::les_refus_sont_precis ... ok
+   test vi26_horizon::ligne_de_commande::tests::toutes_les_options ... ok
+   test vi26_horizon::ligne_de_commande::tests::valeurs_par_defaut ... ok
+   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

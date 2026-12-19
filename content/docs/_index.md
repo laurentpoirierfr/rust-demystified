@@ -96,4 +96,5 @@ séparément.
   - **VI.23** [HTTP](exercices/bibliotheque/http/)
   - **VI.24** [Les traces](exercices/bibliotheque/traces/)
   - **VI.25** [Les tests](exercices/bibliotheque/tests/)
+  - **VI.26** [Tour d'horizon](exercices/bibliotheque/horizon/)
 - **[Annexes](annexes/)**

@@ -111,5 +111,6 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   une table de cas, une remise répartie vérifiée par proptest, et des
   e-mails de confirmation testés par une doublure.
 
-*Les chapitres suivants sont en cours de rédaction : voir la table des
-matières prévue dans la [préface](../../).*
+- **VI.26** [Tour d'horizon](bibliotheque/horizon/) : les options d'un outil
+  d'import décrites par clap, les numéros de commande retrouvés par regex,
+  et des commandes de test reproductibles totalisées par rayon.
