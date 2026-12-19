@@ -9,3 +9,4 @@ pub mod vi05_durees_de_vie;
 pub mod vi06_enumerations;
 pub mod vi07_erreurs;
 pub mod vi08_traits;
+pub mod vi09_generiques;

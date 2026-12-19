@@ -79,4 +79,5 @@ séparément.
   - **VI.6** [Structures, énumérations et filtrage par motif](exercices/langage/enumerations/)
   - **VI.7** [La gestion des erreurs](exercices/langage/erreurs/)
   - **VI.8** [Les traits](exercices/langage/traits/)
+  - **VI.9** [Les génériques](exercices/langage/generiques/)
 - **[Annexes](annexes/)**

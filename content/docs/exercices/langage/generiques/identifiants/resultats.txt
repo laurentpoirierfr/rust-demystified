@@ -1,0 +1,31 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Des identifiants qu'on ne mélange pas
+-- rustc --edition 2024 refus/vi09_identifiants.rs
+error[E0308]: arguments to this function are incorrect
+  --> refus/vi09_identifiants.rs:23:20
+   |
+23 |     println!("{}", commander(produit, client));
+   |                    ^^^^^^^^^ -------  ------ expected `Id<Produit>`, found `Id<Client>`
+   |                              |
+   |                              expected `Id<Client>`, found `Id<Produit>`
+   |
+note: function defined here
+  --> refus/vi09_identifiants.rs:16:4
+   |
+16 | fn commander(client: Id<Client>, produit: Id<Produit>) -> u32 {
+   |    ^^^^^^^^^
+help: swap these arguments
+   |
+23 -     println!("{}", commander(produit, client));
+23 +     println!("{}", commander(client, produit));
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+(code de sortie : 1)
+-- cargo test vi09_generiques::identifiants::
+   test vi09_generiques::identifiants::tests::copie_et_egalite_sans_exiger_rien_de_t ... ok
+   test vi09_generiques::identifiants::tests::ne_coute_rien ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

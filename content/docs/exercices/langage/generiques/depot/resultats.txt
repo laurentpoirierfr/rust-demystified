@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Un dépôt générique
+-- cargo test vi09_generiques::depot::
+   test vi09_generiques::depot::tests::ajouter_et_retrouver ... ok
+   test vi09_generiques::depot::tests::meme_sans_display ... ok
+   test vi09_generiques::depot::tests::plein ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
