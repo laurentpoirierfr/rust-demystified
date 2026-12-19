@@ -483,3 +483,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.8.2 Le reçu, en texte ou en CSV : `dyn Trait`, E0038, `&mut dyn Write`
   - [x] VI.8.3 Un produit bien élevé : `derive`, `Display`, `Ord`, `Hash`, `From`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.9 Les génériques** (`content/docs/exercices/langage/generiques/`)
+  - [x] VI.9.1 Le plus petit, pour tout type : fonction générique, E0369, `PartialOrd`
+  - [x] VI.9.2 Un dépôt générique : `struct Depot<T>`, `impl<T: Display>`, constante associée
+  - [x] VI.9.3 Des identifiants qu'on ne mélange pas : `PhantomData`, implémentations à la main
+  - [x] Relecture, puis fusion dans `develop`

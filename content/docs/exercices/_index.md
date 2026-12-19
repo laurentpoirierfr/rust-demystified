@@ -41,5 +41,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   méthodes par défaut, un reçu au format choisi à l'exécution derrière
   `dyn`, et un produit qui s'affiche, se trie et se déduplique.
 
+- **VI.9** [Les génériques](langage/generiques/) : le plus petit élément
+  pour tout type comparable, un dépôt générique dont l'inventaire demande
+  `Display`, et des identifiants typés par `PhantomData`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

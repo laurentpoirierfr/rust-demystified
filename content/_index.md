@@ -107,7 +107,7 @@ devient un lien quand il est publié.
 - **VI.6** [Structures, énumérations et filtrage par motif](docs/exercices/langage/enumerations/) : trois exercices du chapitre II.6.
 - **VI.7** [La gestion des erreurs](docs/exercices/langage/erreurs/) : trois exercices du chapitre II.7.
 - **VI.8** [Les traits](docs/exercices/langage/traits/) : trois exercices du chapitre II.8.
-- **VI.9** Les génériques : trois exercices du chapitre II.9.
+- **VI.9** [Les génériques](docs/exercices/langage/generiques/) : trois exercices du chapitre II.9.
 - **VI.10** Closures et itérateurs : trois exercices du chapitre II.10.
 - **VI.11** Collections et chaînes : trois exercices du chapitre II.11.
 - **VI.12** Les pointeurs intelligents : trois exercices du chapitre II.12.
