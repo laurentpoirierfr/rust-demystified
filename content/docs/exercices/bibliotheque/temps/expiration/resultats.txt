@@ -1,0 +1,29 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Le panier réservé quinze minutes
+-- rustc --edition 2024 refus/vi20_expiration.rs
+error[E0277]: cannot subtract `SystemTime` from `Instant`
+   --> refus/vi20_expiration.rs:6:33
+    |
+  6 |     let ecoule = Instant::now() - ouvert_le;
+    |                                 ^ no implementation for `Instant - SystemTime`
+    |
+    = help: the trait `Sub<SystemTime>` is not implemented for `Instant`
+help: `Instant` implements trait `Sub<Rhs>`
+   --> ~/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/time.rs:440:1
+    |
+440 | impl Sub<Duration> for Instant {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Sub<Duration>`
+...
+457 | impl Sub<Instant> for Instant {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Sub`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+(code de sortie : 1)
+-- cargo test vi20_temps::expiration::
+   test vi20_temps::expiration::tests::le_compte_a_rebours ... ok
+   test vi20_temps::expiration::tests::un_instant_anterieur_ne_panique_pas ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

@@ -2475,6 +2475,7 @@ dependencies = [
 name = "exercices"
 version = "0.1.0"
 dependencies = [
+ "jiff 0.2.46",
  "thiserror 2.0.21",
  "tokio",
  "unicode-normalization",
