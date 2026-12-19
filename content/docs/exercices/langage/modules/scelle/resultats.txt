@@ -1,0 +1,25 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Le trait scellé
+-- rustc --edition 2024 refus/vi15_scelle.rs
+error[E0603]: module `prive` is private
+  --> refus/vi15_scelle.rs:14:16
+   |
+14 | impl paiement::prive::Scelle for Bitcoin {}
+   |                ^^^^^  ------ trait `Scelle` is not publicly re-exported
+   |                |
+   |                private module
+   |
+note: the module `prive` is defined here
+  --> refus/vi15_scelle.rs:3:5
+   |
+ 3 |     mod prive {
+   |     ^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0603`.
+(code de sortie : 1)
+-- cargo test vi15_modules::scelle::
+   test vi15_modules::scelle::tests::les_moyens_connus ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

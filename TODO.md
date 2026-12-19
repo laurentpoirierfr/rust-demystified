@@ -513,3 +513,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.14.2 Le paiement trop lent : `timeout`, `?` sur un résultat imbriqué
   - [x] VI.14.3 Trois requêtes à la fois : `JoinSet`, `Semaphore`, futur non `Send`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.15 Les modules et la visibilité** (`content/docs/exercices/langage/modules/`)
+  - [x] VI.15.1 Le prix toujours valide : champ privé, E0451, constructeur
+  - [x] VI.15.2 La façade de la boutique : `pub use`, `pub(super)`, modules privés
+  - [x] VI.15.3 Le trait scellé : supertrait privé, E0603
+  - [x] Relecture, puis fusion dans `develop`
