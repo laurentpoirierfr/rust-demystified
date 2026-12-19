@@ -84,4 +84,5 @@ séparément.
   - **VI.11** [Les collections](exercices/langage/collections/)
   - **VI.12** [Les pointeurs intelligents](exercices/langage/pointeurs/)
   - **VI.13** [La concurrence](exercices/langage/concurrence/)
+  - **VI.14** [La programmation asynchrone](exercices/langage/asynchrone/)
 - **[Annexes](annexes/)**
