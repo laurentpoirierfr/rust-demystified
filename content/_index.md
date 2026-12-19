@@ -102,7 +102,7 @@ devient un lien quand il est publié.
 - **VI.1** [Variables, mutabilité et types](docs/exercices/langage/variables/) : trois exercices du chapitre II.1.
 - **VI.2** [Expressions et contrôle de flux](docs/exercices/langage/expressions/) : trois exercices du chapitre II.2.
 - **VI.3** [La possession](docs/exercices/langage/possession/) : trois exercices du chapitre II.3.
-- **VI.4** Les emprunts : trois exercices du chapitre II.4.
+- **VI.4** [Les emprunts](docs/exercices/langage/emprunts/) : trois exercices du chapitre II.4.
 - **VI.5** Les durées de vie : trois exercices du chapitre II.5.
 - **VI.6** Structures, énumérations et filtrage par motif : trois exercices du chapitre II.6.
 - **VI.7** La gestion des erreurs : trois exercices du chapitre II.7.

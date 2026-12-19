@@ -4,3 +4,4 @@
 pub mod vi01_variables;
 pub mod vi02_expressions;
 pub mod vi03_possession;
+pub mod vi04_emprunts;
