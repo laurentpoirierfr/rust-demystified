@@ -97,6 +97,3 @@ Rust appliqué : une API web, l'accès aux données, l'architecture, la sécurit
   (cxx) et Go (cgo) : coût de la frontière mesuré, mémoire manuelle et fuite
   détectée, signature fausse refusée, et comment choisir entre bibliothèque,
   service et WebAssembly.
-
-*Les chapitres suivants sont en cours de rédaction : voir la table des
-matières prévue dans la [préface](../../).*
