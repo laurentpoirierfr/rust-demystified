@@ -79,5 +79,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   de `get_unchecked`, vérifiée par Miri, `strlen` appelée par `CString`, et
   `qsort` avec une comparaison écrite en Rust.
 
+- **VI.18** [Le texte](bibliotheque/texte/) : des libellés comparés malgré
+  leurs deux formes Unicode, un bon de préparation aligné en colonnes
+  d'écran, et des adresses web sans accents.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
