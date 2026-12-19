@@ -2,3 +2,4 @@
 //! (`vi01_variables`, …) contient un fichier par exercice : la solution,
 //! puis le module `tests` qui en est l'énoncé exécutable.
 pub mod vi01_variables;
+pub mod vi02_expressions;

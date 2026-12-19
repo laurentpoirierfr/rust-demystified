@@ -12,5 +12,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   la quantité de l'entrepôt sans la tronquer, un total et un stock qui ne
   débordent pas, et le masquage pour nettoyer une saisie.
 
+- **VI.2** [Expressions et contrôle de flux](langage/expressions/) : des
+  frais de port en une expression, le transporteur choisi par un `match` sur
+  un tuple, et le premier créneau libre trouvé par un bloc étiqueté.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

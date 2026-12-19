@@ -105,6 +105,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | V.17 | `content/docs/approfondissements/organisation/crate/demo.sh` | une crate contre un espace de travail : cibles, temps de compilation, lints hérités, `cargo xtask` (un `resultats.txt` par page) | cargo, jq, bc |
 | V.18 | `content/docs/approfondissements/langages/python/demo.sh` | boutique-tarif appelée par Python, C, C++ et Go : coût d'un appel, fuite détectée, refus de cxx (un `resultats.txt` par page) | cargo, uv, Python 3.10+, gcc, g++, Go |
 | VI.1 | `content/docs/exercices/langage/variables/quantite/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.2 | `content/docs/exercices/langage/expressions/frais/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 
