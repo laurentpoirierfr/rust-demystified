@@ -553,3 +553,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.22.2 La remise du jour : `watch`, `changed`, `borrow_and_update`
   - [x] VI.22.3 L'arrêt propre du préparateur : `select!`, `biased`, délai de grâce
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.23 HTTP** (`content/docs/exercices/bibliotheque/http/`)
+  - [x] VI.23.1 La fiche produit : `Router`, `Path`, `State`, `IntoResponse`
+  - [x] VI.23.2 Ajouter une ligne au panier : extracteur `Json`, 415, 400, 422, 201
+  - [x] VI.23.3 Réessayer, ou pas : politique de nouvelles tentatives, idempotence, `Retry-After`
+  - [x] Relecture, puis fusion dans `develop`

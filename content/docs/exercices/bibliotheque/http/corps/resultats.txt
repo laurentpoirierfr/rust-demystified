@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Ajouter une ligne au panier
+-- cargo test vi23_http::corps::
+   test vi23_http::corps::tests::chaque_faute_son_statut ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

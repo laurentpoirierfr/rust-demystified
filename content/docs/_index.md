@@ -93,4 +93,5 @@ séparément.
   - **VI.20** [Le temps](exercices/bibliotheque/temps/)
   - **VI.21** [La sérialisation](exercices/bibliotheque/serialisation/)
   - **VI.22** [Tokio](exercices/bibliotheque/tokio/)
+  - **VI.23** [HTTP](exercices/bibliotheque/http/)
 - **[Annexes](annexes/)**

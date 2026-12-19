@@ -2475,11 +2475,14 @@ dependencies = [
 name = "exercices"
 version = "0.1.0"
 dependencies = [
+ "axum",
+ "http-body-util",
  "jiff 0.2.46",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
  "tokio",
+ "tower",
  "unicode-normalization",
  "unicode-segmentation",
  "unicode-width 0.2.3",

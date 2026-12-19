@@ -99,5 +99,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   `mpsc` et `oneshot`, une remise diffusée par `watch`, et un préparateur
   qui s'arrête sans couper un colis.
 
+- **VI.23** [HTTP](bibliotheque/http/) : une fiche produit axum avec ses
+  erreurs typées testée sans réseau, les statuts d'un corps JSON refusé, et
+  la décision de réessayer un paiement.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
