@@ -75,4 +75,5 @@ séparément.
   - **VI.2** [Expressions et contrôle de flux](exercices/langage/expressions/)
   - **VI.3** [La possession](exercices/langage/possession/)
   - **VI.4** [Les emprunts](exercices/langage/emprunts/)
+  - **VI.5** [Les durées de vie](exercices/langage/durees-de-vie/)
 - **[Annexes](annexes/)**

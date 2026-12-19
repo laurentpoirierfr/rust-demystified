@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. L'import sans copie
+-- cargo test vi05_durees_de_vie::import::
+   test vi05_durees_de_vie::import::tests::champ_en_trop_refuse ... ok
+   test vi05_durees_de_vie::import::tests::deux_lignes_valides ... ok
+   test vi05_durees_de_vie::import::tests::rien_n_est_copie ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
