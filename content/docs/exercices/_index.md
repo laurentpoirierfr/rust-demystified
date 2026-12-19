@@ -50,5 +50,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   disponible sans appel inutile à l'entrepôt, et un itérateur de créneaux de
   livraison.
 
+- **VI.11** [Les collections](langage/collections/) : des ventes regroupées
+  avec `entry`, une file de préparation par `BinaryHeap` et `Reverse`, et
+  les références à réapprovisionner par différence d'ensembles.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

@@ -81,4 +81,5 @@ séparément.
   - **VI.8** [Les traits](exercices/langage/traits/)
   - **VI.9** [Les génériques](exercices/langage/generiques/)
   - **VI.10** [Les closures et les itérateurs](exercices/langage/iterateurs/)
+  - **VI.11** [Les collections](exercices/langage/collections/)
 - **[Annexes](annexes/)**
