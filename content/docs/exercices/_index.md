@@ -67,5 +67,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   délai, et trois requêtes simultanées au plus grâce à un sémaphore, dans le
   temps simulé de tokio.
 
+- **VI.15** [Les modules et la visibilité](langage/modules/) : un prix
+  protégé par un champ privé, une façade qui réexporte un seul niveau, et un
+  trait de paiement scellé.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

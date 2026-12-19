@@ -15,3 +15,4 @@ pub mod vi11_collections;
 pub mod vi12_pointeurs;
 pub mod vi13_concurrence;
 pub mod vi14_asynchrone;
+pub mod vi15_modules;

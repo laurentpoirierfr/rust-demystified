@@ -1,0 +1,19 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Le prix toujours valide
+-- rustc --edition 2024 refus/vi15_encapsulation.rs
+error[E0451]: field `centimes` of struct `Prix` is private
+  --> refus/vi15_encapsulation.rs:19:33
+   |
+19 |     let gratuit = tarif::Prix { centimes: 0 };
+   |                                 ^^^^^^^^ private field
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0451`.
+(code de sortie : 1)
+-- cargo test vi15_modules::encapsulation::
+   test vi15_modules::encapsulation::tests::la_remise_garde_l_invariant ... ok
+   test vi15_modules::encapsulation::tests::seuls_les_prix_valides ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

@@ -118,6 +118,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.12 | `content/docs/exercices/langage/pointeurs/regles/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.13 | `content/docs/exercices/langage/concurrence/portees/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.14 | `content/docs/exercices/langage/asynchrone/ensemble/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.15 | `content/docs/exercices/langage/modules/encapsulation/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 

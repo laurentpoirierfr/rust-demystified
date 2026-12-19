@@ -85,4 +85,5 @@ séparément.
   - **VI.12** [Les pointeurs intelligents](exercices/langage/pointeurs/)
   - **VI.13** [La concurrence](exercices/langage/concurrence/)
   - **VI.14** [La programmation asynchrone](exercices/langage/asynchrone/)
+  - **VI.15** [Les modules et la visibilité](exercices/langage/modules/)
 - **[Annexes](annexes/)**
