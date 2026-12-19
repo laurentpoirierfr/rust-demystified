@@ -1,0 +1,21 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. L'enveloppe sûre
+-- rustc --edition 2024 refus/vi17_enveloppe.rs
+error[E0133]: call to unsafe function `core::slice::<impl [T]>::get_unchecked` is unsafe and requires unsafe block
+ --> refus/vi17_enveloppe.rs:3:33
+  |
+3 |     (debut..debut + n).map(|i| *ventes.get_unchecked(i)).sum()
+  |                                 ^^^^^^^^^^^^^^^^^^^^^^^ call to unsafe function
+  |
+  = note: consult the function's documentation for information on how to avoid undefined behavior
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0133`.
+(code de sortie : 1)
+-- cargo test vi17_ffi::enveloppe::
+   test vi17_ffi::enveloppe::tests::dans_le_tableau ... ok
+   test vi17_ffi::enveloppe::tests::hors_du_tableau ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

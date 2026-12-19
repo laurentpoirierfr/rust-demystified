@@ -87,4 +87,5 @@ séparément.
   - **VI.14** [La programmation asynchrone](exercices/langage/asynchrone/)
   - **VI.15** [Les modules et la visibilité](exercices/langage/modules/)
   - **VI.16** [Les macros](exercices/langage/macros/)
+  - **VI.17** [FFI, unsafe et Miri](exercices/langage/ffi/)
 - **[Annexes](annexes/)**

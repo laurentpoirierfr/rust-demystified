@@ -115,7 +115,7 @@ devient un lien quand il est publié.
 - **VI.14** [La programmation asynchrone](docs/exercices/langage/asynchrone/) : trois exercices du chapitre II.14.
 - **VI.15** [Modules et crates](docs/exercices/langage/modules/) : trois exercices du chapitre II.15.
 - **VI.16** [Les macros](docs/exercices/langage/macros/) : trois exercices du chapitre II.16.
-- **VI.17** FFI, unsafe et Miri : trois exercices du chapitre II.17.
+- **VI.17** [FFI, unsafe et Miri](docs/exercices/langage/ffi/) : trois exercices du chapitre II.17.
 - **VI.18** Le texte : trois exercices du chapitre III.1.
 - **VI.19** Fichiers et flux : trois exercices du chapitre III.2.
 - **VI.20** Le temps : trois exercices du chapitre III.3.

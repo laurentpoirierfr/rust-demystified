@@ -75,5 +75,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   table, trois types d'unités générés par une macro, et une règle qui cite
   sa condition grâce à `stringify!`.
 
+- **VI.17** [FFI, unsafe et Miri](langage/ffi/) : une fonction sûre autour
+  de `get_unchecked`, vérifiée par Miri, `strlen` appelée par `CString`, et
+  `qsort` avec une comparaison écrite en Rust.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
