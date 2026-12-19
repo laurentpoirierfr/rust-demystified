@@ -453,3 +453,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.2.2 Le choix du transporteur : `match` sur un tuple, intervalles, gardes
   - [x] VI.2.3 Le premier créneau libre : boucles imbriquées, `break` étiqueté avec une valeur
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.3 La possession** (`content/docs/exercices/langage/possession/`)
+  - [x] VI.3.1 La commande confirmée puis archivée : déplacement, E0382, emprunt
+  - [x] VI.3.2 Copier ou cloner : `Copy`, `Clone`, `derive`
+  - [x] VI.3.3 La réservation qui se rend seule : `Drop`, `self` consommé, panique
+  - [x] Relecture, puis fusion dans `develop`

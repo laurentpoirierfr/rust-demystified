@@ -73,4 +73,5 @@ séparément.
 - **[Partie VI — Exercices corrigés](exercices/)**
   - **VI.1** [Variables, mutabilité et types](exercices/langage/variables/)
   - **VI.2** [Expressions et contrôle de flux](exercices/langage/expressions/)
+  - **VI.3** [La possession](exercices/langage/possession/)
 - **[Annexes](annexes/)**

@@ -3,3 +3,4 @@
 //! puis le module `tests` qui en est l'énoncé exécutable.
 pub mod vi01_variables;
 pub mod vi02_expressions;
+pub mod vi03_possession;
