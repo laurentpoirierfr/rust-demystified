@@ -111,7 +111,7 @@ devient un lien quand il est publié.
 - **VI.10** [Closures et itérateurs](docs/exercices/langage/iterateurs/) : trois exercices du chapitre II.10.
 - **VI.11** [Collections et chaînes](docs/exercices/langage/collections/) : trois exercices du chapitre II.11.
 - **VI.12** [Les pointeurs intelligents](docs/exercices/langage/pointeurs/) : trois exercices du chapitre II.12.
-- **VI.13** La concurrence : trois exercices du chapitre II.13.
+- **VI.13** [La concurrence](docs/exercices/langage/concurrence/) : trois exercices du chapitre II.13.
 - **VI.14** La programmation asynchrone : trois exercices du chapitre II.14.
 - **VI.15** Modules et crates : trois exercices du chapitre II.15.
 - **VI.16** Les macros : trois exercices du chapitre II.16.

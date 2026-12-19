@@ -58,5 +58,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   port offert récursives avec `Box`, un stock partagé entre deux paniers par
   `Rc<RefCell<_>>`, et un arbre de catégories sans fuite grâce à `Weak`.
 
+- **VI.13** [La concurrence](langage/concurrence/) : un total en parallèle
+  sur des emprunts avec `thread::scope`, le dernier moulin disputé sous un
+  verrou, et des colis qui circulent par un canal.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

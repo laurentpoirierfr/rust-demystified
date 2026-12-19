@@ -503,3 +503,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.12.2 Un stock, deux paniers : `Rc`, `RefCell`, `try_borrow_mut`
   - [x] VI.12.3 L'arbre des catégories : `Weak`, `upgrade`, comptes de références
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.13 La concurrence** (`content/docs/exercices/langage/concurrence/`)
+  - [x] VI.13.1 Le total en parallèle : `thread::scope`, E0521, `chunks`
+  - [x] VI.13.2 Le dernier moulin : `Arc<Mutex<_>>`, section critique
+  - [x] VI.13.3 Les colis par canal : `mpsc`, émetteurs clonés, fermeture
+  - [x] Relecture, puis fusion dans `develop`
