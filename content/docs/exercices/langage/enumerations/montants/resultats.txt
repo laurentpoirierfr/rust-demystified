@@ -1,0 +1,31 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Centimes et quantités
+-- rustc --edition 2024 refus/vi06_montants.rs
+error[E0308]: arguments to this function are incorrect
+  --> refus/vi06_montants.rs:10:17
+   |
+10 |     let total = total_ligne(Quantite(3), Centimes(3490));
+   |                 ^^^^^^^^^^^ -----------  -------------- expected `Quantite`, found `Centimes`
+   |                             |
+   |                             expected `Centimes`, found `Quantite`
+   |
+note: function defined here
+  --> refus/vi06_montants.rs:5:4
+   |
+ 5 | fn total_ligne(prix: Centimes, quantite: Quantite) -> Centimes {
+   |    ^^^^^^^^^^^
+help: swap these arguments
+   |
+10 -     let total = total_ligne(Quantite(3), Centimes(3490));
+10 +     let total = total_ligne(Centimes(3490), Quantite(3));
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+(code de sortie : 1)
+-- cargo test vi06_enumerations::montants::
+   test vi06_enumerations::montants::tests::total_et_affichage ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

@@ -468,3 +468,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.5.2 Deux descriptions, une référence : `'a`, E0106, élision
   - [x] VI.5.3 L'import sans copie : structure avec `'a`, `split`, `filter_map`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.6 Structures, énumérations et filtrage par motif** (`content/docs/exercices/langage/enumerations/`)
+  - [x] VI.6.1 Centimes et quantités : types enveloppes, `Display`, E0308
+  - [x] VI.6.2 L'état d'une commande : énumération à données, transitions, `matches!`, `if let`
+  - [x] VI.6.3 Le code promo : `let … else`, `@`, motifs alternatifs
+  - [x] Relecture, puis fusion dans `develop`

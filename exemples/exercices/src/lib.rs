@@ -6,3 +6,4 @@ pub mod vi02_expressions;
 pub mod vi03_possession;
 pub mod vi04_emprunts;
 pub mod vi05_durees_de_vie;
+pub mod vi06_enumerations;
