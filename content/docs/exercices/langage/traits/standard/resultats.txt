@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Un produit bien élevé
+-- cargo test vi08_traits::standard::
+   test vi08_traits::standard::tests::affichage_et_conversion ... ok
+   test vi08_traits::standard::tests::doublons_retires ... ok
+   test vi08_traits::standard::tests::tri_par_prix_puis_nom ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

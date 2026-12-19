@@ -37,5 +37,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   qui dit pourquoi, une ligne de commande dont l'erreur garde sa cause, et
   l'import du fichier avec thiserror.
 
+- **VI.8** [Les traits](langage/traits/) : des moyens de paiement avec
+  méthodes par défaut, un reçu au format choisi à l'exécution derrière
+  `dyn`, et un produit qui s'affiche, se trie et se déduplique.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
