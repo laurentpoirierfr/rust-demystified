@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Copier ou cloner
+-- cargo test vi03_possession::copie::
+   test vi03_possession::copie::tests::centimes_se_copie ... ok
+   test vi03_possession::copie::tests::la_fiche_originale_ne_change_pas ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. La réservation qui se rend seule
+-- cargo test vi03_possession::reservation::
+   test vi03_possession::reservation::tests::abandonnee_elle_rend_le_stock ... ok
+   test vi03_possession::reservation::tests::confirmee_elle_le_garde ... ok
+   test vi03_possession::reservation::tests::meme_pendant_une_panique ... ok
+   test vi03_possession::reservation::tests::pas_plus_que_le_stock ... ok
+   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s

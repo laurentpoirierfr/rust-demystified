@@ -16,5 +16,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   frais de port en une expression, le transporteur choisi par un `match` sur
   un tuple, et le premier créneau libre trouvé par un bloc étiqueté.
 
+- **VI.3** [La possession](langage/possession/) : confirmer une commande
+  sans la prendre, copier un montant et cloner une fiche, et une réservation
+  de stock rendue par `Drop`, même pendant une panique.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
