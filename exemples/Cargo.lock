@@ -2478,6 +2478,7 @@ dependencies = [
  "axum",
  "http-body-util",
  "jiff 0.2.46",
+ "proptest",
  "serde",
  "serde_json",
  "thiserror 2.0.21",

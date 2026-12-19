@@ -107,5 +107,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   événement structuré, en texte et en JSON, le contexte d'une commande porté
   par un span, et un numéro de carte qui ne fuit pas.
 
+- **VI.25** [Les tests](bibliotheque/tests/) : des frais de port testés par
+  une table de cas, une remise répartie vérifiée par proptest, et des
+  e-mails de confirmation testés par une doublure.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*

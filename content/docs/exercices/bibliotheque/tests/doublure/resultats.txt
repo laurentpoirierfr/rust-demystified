@@ -1,0 +1,7 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 3. Les e-mails de confirmation
+-- cargo test vi25_tests::doublure::
+   test vi25_tests::doublure::tests::la_panne_est_remontee ... ok
+   test vi25_tests::doublure::tests::un_e_mail_par_commande_payee ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
