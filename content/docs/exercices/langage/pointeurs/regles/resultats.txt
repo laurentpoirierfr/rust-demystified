@@ -1,0 +1,26 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Les règles de port offert
+-- rustc --edition 2024 refus/vi12_regles.rs
+error[E0072]: recursive type `Regle` has infinite size
+ --> refus/vi12_regles.rs:2:1
+  |
+2 | enum Regle {
+  | ^^^^^^^^^^
+3 |     MontantMin(u64),
+4 |     Et(Regle, Regle),
+  |        ----- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
+  |
+4 |     Et(Box<Regle>, Regle),
+  |        ++++     +
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0072`.
+(code de sortie : 1)
+-- cargo test vi12_pointeurs::regles::
+   test vi12_pointeurs::regles::tests::port_offert ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

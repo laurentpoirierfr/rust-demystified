@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Un stock, deux paniers
+-- cargo test vi12_pointeurs::partage::
+   test vi12_pointeurs::partage::tests::deux_paniers_un_stock ... ok
+   test vi12_pointeurs::partage::tests::une_ecriture_pendant_une_lecture ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

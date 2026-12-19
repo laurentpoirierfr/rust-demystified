@@ -82,4 +82,5 @@ séparément.
   - **VI.9** [Les génériques](exercices/langage/generiques/)
   - **VI.10** [Les closures et les itérateurs](exercices/langage/iterateurs/)
   - **VI.11** [Les collections](exercices/langage/collections/)
+  - **VI.12** [Les pointeurs intelligents](exercices/langage/pointeurs/)
 - **[Annexes](annexes/)**
