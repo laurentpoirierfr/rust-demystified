@@ -1,0 +1,17 @@
+# Chapitre V.18 : Rust et une bibliothèque C++ existante, avec cxx, dans les
+# deux sens : Rust appelle le C++ des tarifs fournisseurs, qui appelle la
+# remise écrite en Rust.
+[package]
+name = "boutique-cpp"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+boutique-tarif = { path = "../boutique-tarif" }
+cxx = "1"
+
+[build-dependencies]
+cxx-build = "1"

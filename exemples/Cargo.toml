@@ -54,6 +54,10 @@ members = [
     "wasm/navigateur",
     "embarque/balance",
     "ia",
+    "langages/boutique-tarif",
+    "langages/boutique-py",
+    "langages/boutique-c",
+    "langages/boutique-cpp",
 ]
 # Le projet du chapitre I.4 fixe sa propre version de Rust : il reste hors de
 # l'espace de travail, et se construit dans un conteneur (voir son demo.sh).

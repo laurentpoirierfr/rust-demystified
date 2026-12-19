@@ -1,0 +1,19 @@
+# Chapitre V.18 : les règles de prix en bibliothèque C (statique et
+# dynamique), avec un en-tête généré par cbindgen à chaque compilation.
+[package]
+name = "boutique-c"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "boutique_c"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+boutique-tarif = { path = "../boutique-tarif" }
+
+[build-dependencies]
+cbindgen = { version = "0.29", default-features = false }

@@ -61,7 +61,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Partie V — Approfondissements
 
-- [ ] **V.18 Rust et les autres langages** (PyO3, C et C++, Go)
 
 ### Partie VI — Exercices corrigés
 
@@ -437,4 +436,10 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] V.17.1 Une crate : cibles découvertes par Cargo, `main.rs` mince, modules par métier, E0603 depuis `tests/`
   - [x] V.17.2 Un espace de travail : quand découper, 48 paquets contre 8, 8,2 s contre 3,4 s, incrémental inchangé
   - [x] V.17.3 Les conventions : `[workspace.package]`, dépendances et lints hérités, `cargo xtask architecture`, liste à reprendre
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **V.18 Rust et les autres langages** (`content/docs/approfondissements/langages/`)
+  - [x] Fil rouge : les règles de prix, écrites une fois, appelées par quatre langages
+  - [x] V.18.1 Python avec PyO3 : module abi3, exceptions, 68 ns par appel, 14 ns par élément sans copie
+  - [x] V.18.2 C et C++ : en-tête cbindgen, 1,9 ns par appel, fuite de 192 octets, cxx et son refus
+  - [x] V.18.3 Go avec cgo : 34 ns par appel contre 1,8 ns, appeler par lots, choisir
   - [x] Relecture, puis fusion dans `develop`

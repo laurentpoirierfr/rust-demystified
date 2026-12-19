@@ -1,0 +1,17 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25), Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+
+== 1. Python avec PyO3
+-- maturin develop --release : construit le module et l’installe dans un environnement virtuel
+   boutique_rs.abi3.so : 675824 octets, pour Python 3.14.4
+-- le module, vu de Python
+   boutique_rs.remise.__text_signature__ = (prix_centimes, quantite)
+   boutique_rs.remise.__doc__ = "La remise, en centimes, pour une quantité d'un produit."
+   remise(3490, 10) = 3490
+   panier.total = 31410
+   ValueError : référence invalide : "caf-42"
+-- un million de références
+   Python, expression régulière                 666666 valides,   203 ms,  203 ns par référence
+   Rust, un appel par référence                 666666 valides,    68 ms,   68 ns par référence
+   Rust, un appel, liste copiée en Vec<String>  666666 valides,    66 ms,   66 ns par référence
+   Rust, un appel, chaînes lues sans copie      666666 valides,    14 ms,   14 ns par référence
+
