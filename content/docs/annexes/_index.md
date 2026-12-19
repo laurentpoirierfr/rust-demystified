@@ -12,4 +12,5 @@ syntaxe et des commandes, et le glossaire français-anglais.
 - **A** [Aide-mémoire](aide-memoire/) : la syntaxe, les idiomes et les
   commandes de Rust sur trois pages, chaque extrait compilé et testé.
 
-*Le glossaire est en cours de rédaction.*
+- **B** [Glossaire](glossaire/) : les termes du livre et leurs équivalents
+  anglais, en une phrase chacun, avec le chapitre qui les explique.
