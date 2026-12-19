@@ -498,3 +498,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.11.2 Les commandes les plus urgentes : `BinaryHeap`, `Reverse`, ordre dérivé
   - [x] VI.11.3 Ce qui manque à l'entrepôt : `BTreeSet`, différence, intersection
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.12 Les pointeurs intelligents** (`content/docs/exercices/langage/pointeurs/`)
+  - [x] VI.12.1 Les règles de port offert : `Box`, type récursif, E0072
+  - [x] VI.12.2 Un stock, deux paniers : `Rc`, `RefCell`, `try_borrow_mut`
+  - [x] VI.12.3 L'arbre des catégories : `Weak`, `upgrade`, comptes de références
+  - [x] Relecture, puis fusion dans `develop`

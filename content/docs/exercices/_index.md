@@ -54,5 +54,9 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   avec `entry`, une file de préparation par `BinaryHeap` et `Reverse`, et
   les références à réapprovisionner par différence d'ensembles.
 
+- **VI.12** [Les pointeurs intelligents](langage/pointeurs/) : des règles de
+  port offert récursives avec `Box`, un stock partagé entre deux paniers par
+  `Rc<RefCell<_>>`, et un arbre de catégories sans fuite grâce à `Weak`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
