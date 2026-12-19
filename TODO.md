@@ -523,3 +523,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.16.2 Les types d'unités : `$nom:ident`, génération de types
   - [x] VI.16.3 La règle qui se cite : `stringify!`, `concat!`, hygiène, E0425
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.17 FFI, unsafe et Miri** (`content/docs/exercices/langage/ffi/`)
+  - [x] VI.17.1 L'enveloppe sûre : `unsafe`, E0133, `SAFETY`
+  - [x] VI.17.2 `strlen` de la libc : `extern "C"`, `CString`, `NulError`
+  - [x] VI.17.3 `qsort` et un rappel en Rust : `extern "C" fn`, pointeurs bruts, `c_void`
+  - [x] Relecture, puis fusion dans `develop`

@@ -17,3 +17,4 @@ pub mod vi13_concurrence;
 pub mod vi14_asynchrone;
 pub mod vi15_modules;
 pub mod vi16_macros;
+pub mod vi17_ffi;

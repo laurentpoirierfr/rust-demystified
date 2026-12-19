@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2.  de la libc
+-- cargo test vi17_ffi::chaines::
+   test vi17_ffi::chaines::tests::des_octets_pas_des_caracteres ... ok
+   test vi17_ffi::chaines::tests::octet_nul_refuse ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
