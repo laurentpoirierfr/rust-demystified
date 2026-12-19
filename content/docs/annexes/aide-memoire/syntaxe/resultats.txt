@@ -1,0 +1,15 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. la syntaxe
+-- cargo test -p aide-memoire syntaxe::
+   test syntaxe::tests::controle ... ok
+   test syntaxe::tests::enumerations ... ok
+   test syntaxe::tests::erreurs ... ok
+   test syntaxe::tests::fonctions ... ok
+   test syntaxe::tests::modules ... ok
+   test syntaxe::tests::structures ... ok
+   test syntaxe::tests::traits_et_generiques ... ok
+   test syntaxe::variables::types ... ok
+   test syntaxe::variables::variables ... ok
+   test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

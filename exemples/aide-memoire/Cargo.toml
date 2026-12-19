@@ -1,0 +1,10 @@
+# Annexe A : les extraits de l'aide-mémoire, compilés et testés
+# (cargo test -p aide-memoire). Les pages les recopient entre les marqueurs
+# ANCHOR et ANCHOR_END.
+[package]
+name = "aide-memoire"
+version = "0.1.0"
+edition = "2024"
+rust-version.workspace = true
+license.workspace = true
+publish = false

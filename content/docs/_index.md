@@ -98,3 +98,4 @@ séparément.
   - **VI.25** [Les tests](exercices/bibliotheque/tests/)
   - **VI.26** [Tour d'horizon](exercices/bibliotheque/horizon/)
 - **[Annexes](annexes/)**
+  - **A** [Aide-mémoire](annexes/aide-memoire/)
