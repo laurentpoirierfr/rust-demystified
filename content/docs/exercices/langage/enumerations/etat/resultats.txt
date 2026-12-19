@@ -1,0 +1,9 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. L'état d'une commande
+-- cargo test vi06_enumerations::etat::
+   test vi06_enumerations::etat::tests::annulation ... ok
+   test vi06_enumerations::etat::tests::on_n_expedie_pas_une_commande_impayee ... ok
+   test vi06_enumerations::etat::tests::payee_puis_expediee ... ok
+   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

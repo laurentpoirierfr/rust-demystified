@@ -104,7 +104,7 @@ devient un lien quand il est publié.
 - **VI.3** [La possession](docs/exercices/langage/possession/) : trois exercices du chapitre II.3.
 - **VI.4** [Les emprunts](docs/exercices/langage/emprunts/) : trois exercices du chapitre II.4.
 - **VI.5** [Les durées de vie](docs/exercices/langage/durees-de-vie/) : trois exercices du chapitre II.5.
-- **VI.6** Structures, énumérations et filtrage par motif : trois exercices du chapitre II.6.
+- **VI.6** [Structures, énumérations et filtrage par motif](docs/exercices/langage/enumerations/) : trois exercices du chapitre II.6.
 - **VI.7** La gestion des erreurs : trois exercices du chapitre II.7.
 - **VI.8** Les traits : trois exercices du chapitre II.8.
 - **VI.9** Les génériques : trois exercices du chapitre II.9.

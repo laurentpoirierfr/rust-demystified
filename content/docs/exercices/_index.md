@@ -28,5 +28,10 @@ Des exercices à la fin de chaque chapitre des parties II et III, avec leurs sol
   ce qu'on crée, annoter une fonction qui choisit entre deux références, et
   importer un fichier de prix sans copier le texte.
 
+- **VI.6** [Structures, énumérations et filtrage par
+  motif](langage/enumerations/) : des centimes qu'on ne confond pas avec des
+  quantités, l'état d'une commande sans états impossibles, et un code promo
+  lu par `let … else` et `@`.
+
 *Les chapitres suivants sont en cours de rédaction : voir la table des
 matières prévue dans la [préface](../../).*
