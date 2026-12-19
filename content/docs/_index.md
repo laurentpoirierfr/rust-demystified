@@ -99,3 +99,4 @@ séparément.
   - **VI.26** [Tour d'horizon](exercices/bibliotheque/horizon/)
 - **[Annexes](annexes/)**
   - **A** [Aide-mémoire](annexes/aide-memoire/)
+  - **B** [Glossaire](annexes/glossaire/)

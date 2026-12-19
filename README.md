@@ -131,6 +131,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.25 | `content/docs/exercices/bibliotheque/tests/table/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.26 | `content/docs/exercices/bibliotheque/horizon/ligne-de-commande/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | A | `content/docs/annexes/aide-memoire/syntaxe/demo.sh` | tests des extraits de l'aide-mémoire, versions des outils | cargo |
+| B | `—` | pas de démonstration : chaque terme renvoie au chapitre qui le démontre | — |
 
 ## Licence
 

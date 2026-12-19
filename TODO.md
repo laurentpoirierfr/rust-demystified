@@ -69,8 +69,6 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
 
 ### Annexes
 
-- [ ] **B Glossaire français-anglais** : possession (*ownership*), emprunt
-  (*borrow*), durée de vie (*lifetime*), trait, crate…
 
 ### Plus tard
 
@@ -576,4 +574,9 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] A.1 La syntaxe : variables, fonctions, structures, énumérations, boucles, fermetures, traits, erreurs, modules
   - [x] A.2 Les idiomes : conversions, texte, `Option` et `Result`, itérateurs, possession, quel pointeur choisir
   - [x] A.3 Les commandes : rustup, cargo, qualité, sécurité et publication, avec le chapitre de chacune
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **B Glossaire** (`content/docs/annexes/glossaire/`)
+  - [x] B.1 Le langage : possession, emprunts, types et filtrage, traits, génériques et macros
+  - [x] B.2 La mémoire et la concurrence : pile et tas, pointeurs, threads, asynchrone, `unsafe`
+  - [x] B.3 L'outillage et l'écosystème : Cargo, versions de Rust, tests, bibliothèques
   - [x] Relecture, puis fusion dans `develop`

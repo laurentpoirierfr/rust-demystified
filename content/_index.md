@@ -24,8 +24,8 @@ montre son message, et explique ce qu'il protège.
 
 ## Table des matières
 
-Le livre est en cours de rédaction. Voici le plan prévu ; chaque chapitre
-devient un lien quand il est publié.
+Six parties et deux annexes ; chaque titre mène au chapitre. La partie IV
+suit les nouvelles versions de Rust, et s'allongera avec elles.
 
 ### Partie I — Découvrir Rust
 
@@ -129,7 +129,7 @@ devient un lien quand il est publié.
 ### Annexes
 
 - **A** [Aide-mémoire](docs/annexes/aide-memoire/) : la syntaxe et les commandes de Rust sur quelques pages.
-- **B** Glossaire : les termes anglais de l'écosystème Rust et leur traduction dans ce livre.
+- **B** [Glossaire](docs/annexes/glossaire/) : les termes anglais de l'écosystème Rust et leur traduction dans ce livre.
 
 Chaque partie s'ouvre aussi depuis la [liste des chapitres](docs/).
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une
