@@ -68,5 +68,6 @@ séparément.
   - **V.14** [Kubernetes](approfondissements/kubernetes/)
   - **V.15** [Wasm et embarqué](approfondissements/wasm-embarque/)
   - **V.16** [Rust et l'IA](approfondissements/ia/)
+  - **V.17** [Organiser un projet](approfondissements/organisation/)
 - **[Partie VI — Exercices corrigés](exercices/)**
 - **[Annexes](annexes/)**

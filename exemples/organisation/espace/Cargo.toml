@@ -1,0 +1,30 @@
+# Chapitre V.17 : la boutique en espace de travail. Il a son propre Cargo.lock
+# et son propre target/ : il est exclu de l'espace de travail des exemples.
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+# Ce que chaque paquet hérite avec `version.workspace = true`, etc.
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+# Une version par dépendance, pour tout l'espace.
+[workspace.dependencies]
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower = { version = "0.5", features = ["util"] }
+boutique-domaine = { path = "crates/boutique-domaine" }
+
+# Les mêmes règles pour tous les paquets, avec `[lints] workspace = true`.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
