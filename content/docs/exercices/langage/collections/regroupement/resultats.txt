@@ -1,0 +1,8 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 1. Les ventes par catégorie
+-- cargo test vi11_collections::regroupement::
+   test vi11_collections::regroupement::tests::rapport_dans_l_ordre ... ok
+   test vi11_collections::regroupement::tests::totaux ... ok
+   test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+

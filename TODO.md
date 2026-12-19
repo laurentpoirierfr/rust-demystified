@@ -493,3 +493,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.10.2 Le premier produit disponible : paresse, `find`, closure en paramètre
   - [x] VI.10.3 Les créneaux de livraison : `impl Iterator`, `type Item`, `next`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.11 Les collections** (`content/docs/exercices/langage/collections/`)
+  - [x] VI.11.1 Les ventes par catégorie : `HashMap`, `entry`, `BTreeMap`
+  - [x] VI.11.2 Les commandes les plus urgentes : `BinaryHeap`, `Reverse`, ordre dérivé
+  - [x] VI.11.3 Ce qui manque à l'entrepôt : `BTreeSet`, différence, intersection
+  - [x] Relecture, puis fusion dans `develop`
