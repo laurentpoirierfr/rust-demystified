@@ -89,4 +89,5 @@ séparément.
   - **VI.16** [Les macros](exercices/langage/macros/)
   - **VI.17** [FFI, unsafe et Miri](exercices/langage/ffi/)
   - **VI.18** [Le texte](exercices/bibliotheque/texte/)
+  - **VI.19** [Fichiers et flux](exercices/bibliotheque/fichiers/)
 - **[Annexes](annexes/)**
