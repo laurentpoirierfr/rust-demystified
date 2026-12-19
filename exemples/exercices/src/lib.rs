@@ -10,3 +10,4 @@ pub mod vi06_enumerations;
 pub mod vi07_erreurs;
 pub mod vi08_traits;
 pub mod vi09_generiques;
+pub mod vi10_iterateurs;

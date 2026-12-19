@@ -80,4 +80,5 @@ séparément.
   - **VI.7** [La gestion des erreurs](exercices/langage/erreurs/)
   - **VI.8** [Les traits](exercices/langage/traits/)
   - **VI.9** [Les génériques](exercices/langage/generiques/)
+  - **VI.10** [Les closures et les itérateurs](exercices/langage/iterateurs/)
 - **[Annexes](annexes/)**
