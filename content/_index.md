@@ -120,7 +120,7 @@ devient un lien quand il est publié.
 - **VI.19** [Fichiers et flux](docs/exercices/bibliotheque/fichiers/) : trois exercices du chapitre III.2.
 - **VI.20** [Le temps](docs/exercices/bibliotheque/temps/) : trois exercices du chapitre III.3.
 - **VI.21** [La sérialisation](docs/exercices/bibliotheque/serialisation/) : trois exercices du chapitre III.4.
-- **VI.22** Tokio : trois exercices du chapitre III.5.
+- **VI.22** [Tokio](docs/exercices/bibliotheque/tokio/) : trois exercices du chapitre III.5.
 - **VI.23** HTTP : trois exercices du chapitre III.6.
 - **VI.24** Les traces : trois exercices du chapitre III.7.
 - **VI.25** Les tests : trois exercices du chapitre III.8.

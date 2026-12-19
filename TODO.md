@@ -548,3 +548,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.21.2 Le journal des événements : `tag`, `#[serde(other)]`, JSON par ligne
   - [x] VI.21.3 Un prix, deux écritures : `deserialize_with`, `untagged`, `de::Error::custom`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.22 Tokio** (`content/docs/exercices/bibliotheque/tokio/`)
+  - [x] VI.22.1 Le stock tenu par un acteur : `mpsc` borné, `oneshot`, poignée clonable
+  - [x] VI.22.2 La remise du jour : `watch`, `changed`, `borrow_and_update`
+  - [x] VI.22.3 L'arrêt propre du préparateur : `select!`, `biased`, délai de grâce
+  - [x] Relecture, puis fusion dans `develop`
