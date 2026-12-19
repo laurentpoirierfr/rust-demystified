@@ -111,6 +111,7 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | VI.5 | `content/docs/exercices/langage/durees-de-vie/libelle/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.6 | `content/docs/exercices/langage/enumerations/montants/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 | VI.7 | `content/docs/exercices/langage/erreurs/prix/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
+| VI.8 | `content/docs/exercices/langage/traits/paiement/demo.sh` | tests des solutions et refus à corriger (un `resultats.txt` par exercice) | cargo |
 
 ## Licence
 

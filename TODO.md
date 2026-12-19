@@ -478,3 +478,8 @@ Légende : `[ ]` à faire, `[~]` en cours, `[x]` fait.
   - [x] VI.7.2 Propager sans perdre la cause : `?`, `From`, `source()`
   - [x] VI.7.3 Avec thiserror : `#[derive(Error)]`, `#[error]`, `#[source]`
   - [x] Relecture, puis fusion dans `develop`
+- [x] **VI.8 Les traits** (`content/docs/exercices/langage/traits/`)
+  - [x] VI.8.1 Les moyens de paiement : trait, méthodes par défaut
+  - [x] VI.8.2 Le reçu, en texte ou en CSV : `dyn Trait`, E0038, `&mut dyn Write`
+  - [x] VI.8.3 Un produit bien élevé : `derive`, `Display`, `Ord`, `Hash`, `From`
+  - [x] Relecture, puis fusion dans `develop`

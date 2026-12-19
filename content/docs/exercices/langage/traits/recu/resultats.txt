@@ -1,0 +1,29 @@
+== rustc 1.100.1 (20ddd0171 2026-11-25)
+
+== 2. Le reçu, en texte ou en CSV
+-- rustc --edition 2024 refus/vi08_recu.rs
+error[E0038]: the trait `Recu` is not dyn compatible
+  --> refus/vi08_recu.rs:17:25
+   |
+17 |     let format: Box<dyn Recu> = Box::new(Texte);
+   |                         ^^^^ `Recu` is not dyn compatible
+   |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+  --> refus/vi08_recu.rs:5:8
+   |
+ 4 | trait Recu {
+   |       ---- this trait is not dyn compatible...
+ 5 |     fn ecrire<W: Write>(&self, total_centimes: u64, sortie: W) -> io::Result<()>;
+   |        ^^^^^^ ...because method `ecrire` has generic type parameters
+   = help: consider moving `ecrire` to another trait
+   = help: only type `Texte` implements `Recu`; consider using it directly instead.
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0038`.
+(code de sortie : 1)
+-- cargo test vi08_traits::recu::
+   test vi08_traits::recu::tests::le_format_choisi_a_l_execution ... ok
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; … filtered out; finished in …s
+
