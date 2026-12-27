@@ -133,6 +133,13 @@ Chaque script s'exécute seul et écrit la sortie citée dans la page
 | A | `content/docs/annexes/aide-memoire/syntaxe/demo.sh` | tests des extraits de l'aide-mémoire, versions des outils | cargo |
 | B | `—` | pas de démonstration : chaque terme renvoie au chapitre qui le démontre | — |
 
+## Soutenir
+
+Ce livre est gratuit. S'il vous a été utile, vous pouvez offrir un café à
+l'auteur : <https://buymeacoffee.com/laurentpoirierfr>.
+
+<a href="https://buymeacoffee.com/laurentpoirierfr"><img src="static/soutenir/bmc_qr.png" alt="QR code vers buymeacoffee.com/laurentpoirierfr" width="160"></a>
+
 ## Licence
 
 © 2026 Laurent Poirier. Le livre (textes, schémas, site, PDF) est sous licence
